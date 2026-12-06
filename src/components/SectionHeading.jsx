@@ -32,7 +32,7 @@ export default function SectionHeading({
           </p>
         )}
         {title && (
-          <h2 className="mt-2 font-heading text-[26px] font-bold leading-[34px] text-espresso lg:text-[34px] lg:leading-[44px] text-balance">
+          <h2 className="mt-2 font-heading text-[26px] font-semibold leading-[36px] text-espresso lg:text-[34px] lg:leading-[46px] text-balance">
             {title}
           </h2>
         )}
@@ -52,10 +52,15 @@ export default function SectionHeading({
           {link && (
             <Link
               to={link.to}
-              className="link-underline inline-flex items-center gap-1.5 text-sm font-semibold text-copper transition-colors duration-150 hover:text-espresso"
+              className="group link-underline inline-flex items-center gap-1.5 text-sm font-semibold text-copper transition-colors duration-150 hover:text-espresso"
             >
               <span>{link.label || 'مشاهده همه'}</span>
-              <ArrowLeft size={16} strokeWidth={1.8} aria-hidden />
+              <ArrowLeft
+                size={16}
+                strokeWidth={1.5}
+                aria-hidden
+                className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+              />
             </Link>
           )}
           {actions}

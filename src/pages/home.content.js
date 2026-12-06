@@ -15,7 +15,7 @@ export const homeContent = {
 
   hero: {
     eyebrow: 'NEW SEASON — ۱۴۰۵',
-    title: 'زیبایی،\nدر جزئیات است.',
+    title: 'زیبایی،\nدر جزئیات است',
     description:
       'روما مجموعه‌ای دست‌چین از طراحی، کیفیت و اصالت است — برای کسانی که می‌دانند چیزهای خوب هرگز تصادفی انتخاب نمی‌شوند.',
     primaryCta: {
@@ -194,6 +194,7 @@ export const homeContent = {
       label: 'مشاهده محصولات فروشگاه',
       to: '/shop',
     },
+    secondaryCtaLabel: 'داستان کامل روما',
     image: 'https://lh3.googleusercontent.com/aida/ALJJyrBwgpwWLmbbdxm-pPq-YutLmoKq2zQ4_Xa-ICDZBiQBqR5_xwPHQ5OnxKqgR4TDBE3cQgXb4jHFtcsBZ7-8OZZoGB8rcYU1Coem5H3xb5Io3xhYPif9IA2pBUl-jclwDjo7HJgAhxcC9K9Q3FAxqhJIokIFiInjI-cLlLn7cPAGf9HnljvN50L-LEANfdyxN0NqGuQ_22Q4zCHkcZnZD43mznf0qBwdbC-0IXK3wiG_c0xXAPuk5oJsH9R7',
   },
 
@@ -205,9 +206,9 @@ export const homeContent = {
   },
 
   seasonBanner: {
-    eyebrow: 'NEW SEASON — ۱۴۰۵',
+    eyebrow: 'کالکشن پاییز و زمستان',
     title: 'فصل نو، نگاه نو',
-    subtitle: 'کالکشن فصلی روما با تمرکز بر بافت‌های ارگانیک، خطوط آزاد و رنگ‌های خاکی و گرم.',
+    subtitle: 'کالکشن فصلی روما با تمرکز بر بافت‌های ارگانیک، خطوط آزاد و رنگ‌های خاکی و گرم',
     cta: {
       label: 'کشف کالکشن جدید',
       to: '/shop',
