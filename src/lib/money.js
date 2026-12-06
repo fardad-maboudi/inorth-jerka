@@ -6,6 +6,11 @@ const UNIT_FA = { IRR: 'ریال', IRT: 'تومان', TOMAN: 'تومان' };
 
 export const DEFAULT_CURRENCY = 'IRR';
 
+export function currencyUnit(currency) {
+  const code = String(currency || DEFAULT_CURRENCY).toUpperCase();
+  return UNIT_FA[code] || code;
+}
+
 /** ارقام فارسی — برای نمایش قیمت در تایپوگرافی سرصفحه و بدنه. */
 const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
 

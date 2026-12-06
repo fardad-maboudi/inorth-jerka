@@ -94,7 +94,7 @@ export default function ProductList() {
 
   // Read URL parameters
   const q = params.get('q') ?? '';
-  const categoryId = params.get('category') ?? '';
+  const categoryParam = params.get('category') ?? '';
   const sort = params.get('sort') ?? SORTS[0].value;
   const inStock = params.get('inStock') === 'true';
   const pageParam = parseInt(params.get('page') || '1', 10);
@@ -135,6 +135,19 @@ export default function ProductList() {
 
   // Categories query
   const { data: serverCategories = [] } = useCategories({ limit: 50 });
+
+  // Resolve URL `?category=` whether it is a MongoDB _id or a category slug (e.g. `living`)
+  const categoryId = useMemo(() => {
+    if (!categoryParam) return '';
+    const list = Array.isArray(serverCategories) ? serverCategories : [];
+    const key = categoryParam.toLowerCase();
+    const match = list.find(
+      (c) =>
+        String(c._id || c.id || '') === categoryParam ||
+        String(c.slug || '').toLowerCase() === key,
+    );
+    return match ? String(match._id || match.id) : categoryParam;
+  }, [serverCategories, categoryParam]);
 
   // Facets query
   const { data: facets = [] } = useQuery({

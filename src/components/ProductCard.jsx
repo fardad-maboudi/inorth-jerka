@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { Plus, Loader2, Check, Star } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { useCartDrawer } from '@/components/cart-drawer-context';
-import { formatNumber, formatMoney } from '@/lib/money';
+import { formatNumber, formatMoney, currencyUnit } from '@/lib/money';
 import { productRoute } from '@/lib/routes';
 import { resolveProductMedia } from '@/lib/product-media';
 import { EASE } from '@/lib/motion';
@@ -86,12 +86,16 @@ export default function ProductCard({ product, index = 0, priority = false }) {
   if (!id) return null;
 
   const { image } = resolveProductMedia(product);
-  const outOfStock =
-    Object.prototype.hasOwnProperty.call(product, 'stock') &&
-    Number(product.stock) <= 0;
+  const hasStock = Object.prototype.hasOwnProperty.call(product, 'stock');
+  const stockCount = hasStock ? Number(product.stock) : null;
+  const outOfStock = hasStock && stockCount <= 0;
+  const lowStock = hasStock && stockCount > 0 && stockCount <= 5;
 
   const comparePrice = product.compare_at_price ?? product.compareAtPrice ?? null;
   const hasComparePrice = comparePrice != null && Number(comparePrice) > Number(product.price || 0);
+  const discountPercent = hasComparePrice
+    ? Math.round(((Number(comparePrice) - Number(product.price || 0)) / Number(comparePrice)) * 100)
+    : 0;
 
   // Server-driven badges only
   const isNew = Boolean(product.is_new || product.isNew || (Array.isArray(product.tags) && product.tags.includes('new')));
@@ -161,7 +165,7 @@ export default function ProductCard({ product, index = 0, priority = false }) {
               <>
                 {isSale && (
                   <span className="rounded-full bg-clay px-3 py-1 text-[11px] font-bold text-white shadow-sm">
-                    تخفیف
+                    {discountPercent > 0 ? `٪${formatNumber(discountPercent)} تخفیف` : 'تخفیف'}
                   </span>
                 )}
                 {isNew && !isSale && (
@@ -194,13 +198,11 @@ export default function ProductCard({ product, index = 0, priority = false }) {
                 </span>
                 <Star size={13} className="fill-saffron text-saffron" />
               </div>
-            ) : (
-              <div className="flex items-center gap-1 text-muted">
-                <span className="text-[11px]">(۱۵)</span>
-                <span className="font-bold text-ink text-xs">۴٫۳</span>
-                <Star size={13} className="fill-saffron text-saffron" />
-              </div>
-            )}
+            ) : lowStock ? (
+              <span className="text-[11px] font-medium text-clay">
+                تنها {formatNumber(stockCount)} عدد
+              </span>
+            ) : null}
           </div>
 
           {/* Row 2: Title (uniform minimum height) */}
@@ -236,7 +238,7 @@ export default function ProductCard({ product, index = 0, priority = false }) {
             <span className="font-heading text-base sm:text-lg font-black text-ink">
               {formatNumber(product.price)}
             </span>
-            <span className="text-xs text-muted">تومان</span>
+            <span className="text-xs text-muted">{currencyUnit(product.currency)}</span>
           </div>
         </Link>
 
