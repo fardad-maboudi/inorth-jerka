@@ -3,6 +3,11 @@
  * APP_ID is injected at build/dev time via VITE_APP_ID (set from the preview container).
  */
 
+import {
+  createClient,
+  DEFAULT_SERVER_URL,
+  JoorchinError,
+} from "@joorchin/client-sdk";
 import { getAuthHeaders } from "./auth.js";
 
 /** @template T @typedef {T[] & {items:T[],data:T[],results:T[],rows:T[],records:T[],list:T[],total:number} & Record<string,any>} RowList */
@@ -10,11 +15,28 @@ import { getAuthHeaders } from "./auth.js";
 
 /** @type {string} */
 const APP_ID = import.meta.env.VITE_APP_ID;
+export const SERVER_URL = (
+  import.meta.env.VITE_JOORCHIN_SERVER_URL || DEFAULT_SERVER_URL
+).replace(/\/+$/, "");
 
 if (!APP_ID) {
   console.warn(
     "[joorchin] VITE_APP_ID is not set — entity API calls will fail",
   );
+}
+
+/** Shared `@joorchin/client-sdk` instance pointing directly at `SERVER_URL`. */
+export const joorchinClient = createClient({
+  appId: APP_ID,
+  serverUrl: SERVER_URL,
+  tokenStorageKey: `joorchin_user_token:${APP_ID}`,
+});
+
+/** Prefix relative `/api/...` paths with `SERVER_URL` so the browser calls the Joorchin backend directly. */
+export function resolveApiUrl(url) {
+  if (typeof url !== "string" || !url) return url;
+  if (/^https?:\/\//i.test(url)) return url;
+  return url.startsWith("/") ? `${SERVER_URL}${url}` : `${SERVER_URL}/${url}`;
 }
 
 /** Base URL for an entity collection, e.g. `/api/v1/apps/{appId}/entities/todo`.
@@ -274,10 +296,45 @@ function withClientHeader(init) {
  */
 export async function joorchinFetch(url, init) {
   try {
-    return await globalThis.fetch(url, withClientHeader(init));
+    return await globalThis.fetch(resolveApiUrl(url), withClientHeader(init));
   } catch (cause) {
     if (cause?.name === "AbortError") throw cause;
     throw createJoorchinNetworkError(cause);
+  }
+}
+
+function syncClientAuth() {
+  const auth = getAuthHeaders().Authorization;
+  const token =
+    typeof auth === "string" && auth.startsWith("Bearer ")
+      ? auth.slice(7)
+      : "";
+  joorchinClient.setToken(token);
+}
+
+async function runSdkCall(fn, { authenticated = true } = {}) {
+  if (authenticated) {
+    syncClientAuth();
+  } else {
+    joorchinClient.setToken("");
+  }
+  try {
+    return await fn();
+  } catch (err) {
+    if (err?.name === "AbortError") throw err;
+    if (err instanceof JoorchinError && err.status) {
+      const text =
+        typeof err.data === "string"
+          ? err.data
+          : err.data
+            ? JSON.stringify(err.data)
+            : err.message || "";
+      throw joorchinResponseError(err.status, text);
+    }
+    if (typeof err?.status === "number" && err.status > 0) {
+      throw joorchinResponseError(err.status, err.message || "");
+    }
+    throw createJoorchinNetworkError(err);
   }
 }
 
@@ -432,15 +489,11 @@ export function asRowList(value, total) {
  */
 export async function listEntities(entity, params = {}) {
   const args = normalizeEntityArgs(entity, params);
-  const search = new URLSearchParams();
-  if (args.filter) search.set("filter", JSON.stringify(args.filter));
-  if (args.sort) search.set("sort", args.sort);
-  if (args.limit != null) search.set("limit", String(args.limit));
-  if (args.skip != null) search.set("skip", String(args.skip));
-  if (args.envelope) search.set("envelope", "1");
-  const qs = search.toString();
-  const url = entitiesUrl(args.entity) + (qs ? `?${qs}` : "");
-  return asRowList(await parseResponse(await joorchinFetch(url, fetchOptions())));
+  const { entity: entityName, filter, sort, limit, skip } = args;
+  const rows = await runSdkCall(() =>
+    joorchinClient.entities[entityName].list({ filter, sort, limit, skip }),
+  );
+  return asRowList(rows);
 }
 
 /** @template {Record<string,unknown>} [T=Record<string,unknown>]
@@ -449,9 +502,7 @@ export async function listEntities(entity, params = {}) {
  */
 export async function getEntity(entity, id) {
   const args = normalizeEntityArgs(entity, { id });
-  return parseResponse(
-    await joorchinFetch(entitiesUrl(args.entity, args.id), fetchOptions()),
-  );
+  return runSdkCall(() => joorchinClient.entities[args.entity].get(args.id));
 }
 
 /** @template {Record<string,unknown>} [T=Record<string,unknown>]
@@ -460,13 +511,8 @@ export async function getEntity(entity, id) {
  */
 export async function createEntity(entity, data) {
   const args = normalizeEntityArgs(entity, { data });
-  return parseResponse(
-    await joorchinFetch(entitiesUrl(args.entity), {
-      ...fetchOptions(),
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...getAuthHeaders() },
-      body: JSON.stringify(args.data),
-    }),
+  return runSdkCall(() =>
+    joorchinClient.entities[args.entity].create(args.data),
   );
 }
 
@@ -476,13 +522,8 @@ export async function createEntity(entity, data) {
  */
 export async function updateEntity(entity, id, data) {
   const args = normalizeEntityArgs(entity, { id, data });
-  return parseResponse(
-    await joorchinFetch(entitiesUrl(args.entity, args.id), {
-      ...fetchOptions(),
-      method: "PUT",
-      headers: { "Content-Type": "application/json", ...getAuthHeaders() },
-      body: JSON.stringify(args.data),
-    }),
+  return runSdkCall(() =>
+    joorchinClient.entities[args.entity].update(args.id, args.data),
   );
 }
 
@@ -491,11 +532,8 @@ export async function updateEntity(entity, id, data) {
  */
 export async function deleteEntity(entity, id) {
   const args = normalizeEntityArgs(entity, { id });
-  return parseResponse(
-    await joorchinFetch(entitiesUrl(args.entity, args.id), {
-      ...fetchOptions(),
-      method: "DELETE",
-    }),
+  return runSdkCall(() =>
+    joorchinClient.entities[args.entity].delete(args.id),
   );
 }
 
@@ -520,15 +558,14 @@ export function pluginDataUrl(pluginId, entity, id) {
  *   `.results` / `.rows`, with `.total` — see `asRowList`.
  */
 export async function listPluginRecords(pluginId, entity, params = {}) {
-  const search = new URLSearchParams();
-  if (params.filter) search.set("filter", JSON.stringify(params.filter));
-  if (params.sort) search.set("sort", params.sort);
-  if (params.limit != null) search.set("limit", String(params.limit));
-  if (params.skip != null) search.set("skip", String(params.skip));
-  if (params.envelope) search.set("envelope", "1");
-  const qs = search.toString();
-  const url = pluginDataUrl(pluginId, entity) + (qs ? `?${qs}` : "");
-  return asRowList(await parseResponse(await joorchinFetch(url, fetchOptions())));
+  const { filter, sort, limit, skip } = params;
+  const rows = await runSdkCall(() =>
+    joorchinClient.site
+      .plugin(pluginId)
+      .records(entity)
+      .list({ filter, sort, limit, skip }),
+  );
+  return asRowList(rows);
 }
 
 /** One plugin row; the type follows `PluginRowMap` for known plugin entities.
@@ -537,8 +574,8 @@ export async function listPluginRecords(pluginId, entity, params = {}) {
  * @returns {Promise<PluginRow<P, E> & EntityMeta>}
  */
 export async function getPluginRecord(pluginId, entity, id) {
-  return parseResponse(
-    await joorchinFetch(pluginDataUrl(pluginId, entity, id), fetchOptions()),
+  return runSdkCall(() =>
+    joorchinClient.site.plugin(pluginId).records(entity).get(id),
   );
 }
 
@@ -547,13 +584,8 @@ export async function getPluginRecord(pluginId, entity, id) {
  * @returns {Promise<PluginRow<P, E> & EntityMeta>}
  */
 export async function createPluginRecord(pluginId, entity, data) {
-  return parseResponse(
-    await joorchinFetch(pluginDataUrl(pluginId, entity), {
-      ...fetchOptions(),
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...getAuthHeaders() },
-      body: JSON.stringify(data),
-    }),
+  return runSdkCall(() =>
+    joorchinClient.backoffice.plugin(pluginId).records(entity).create(data),
   );
 }
 
@@ -562,13 +594,11 @@ export async function createPluginRecord(pluginId, entity, data) {
  * @returns {Promise<PluginRow<P, E> & EntityMeta>}
  */
 export async function updatePluginRecord(pluginId, entity, id, data) {
-  return parseResponse(
-    await joorchinFetch(pluginDataUrl(pluginId, entity, id), {
-      ...fetchOptions(),
-      method: "PUT",
-      headers: { "Content-Type": "application/json", ...getAuthHeaders() },
-      body: JSON.stringify(data),
-    }),
+  return runSdkCall(() =>
+    joorchinClient.backoffice
+      .plugin(pluginId)
+      .records(entity)
+      .update(id, data),
   );
 }
 
@@ -576,11 +606,8 @@ export async function updatePluginRecord(pluginId, entity, id, data) {
  * @returns {Promise<unknown>}
  */
 export async function deletePluginRecord(pluginId, entity, id) {
-  return parseResponse(
-    await joorchinFetch(pluginDataUrl(pluginId, entity, id), {
-      ...fetchOptions(),
-      method: "DELETE",
-    }),
+  return runSdkCall(() =>
+    joorchinClient.backoffice.plugin(pluginId).records(entity).remove(id),
   );
 }
 
@@ -622,13 +649,13 @@ export async function postPublicPluginAction(pluginId, action, data) {
     .filter(Boolean)
     .map(encodeURIComponent)
     .join("/");
-  const url = `/api/v1/apps/${APP_ID}/plugins/${encodeURIComponent(pluginId)}/${path}`;
-  return parseResponse(
-    await joorchinFetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    }),
+  return runSdkCall(
+    () =>
+      joorchinClient.site.plugin(pluginId).action(path, {
+        method: "POST",
+        body: data,
+      }),
+    { authenticated: false },
   );
 }
 
@@ -672,27 +699,18 @@ export async function requestPluginAction(
     .filter(Boolean)
     .map(encodeURIComponent)
     .join("/");
-  const search = new URLSearchParams();
-  for (const [key, value] of Object.entries(query ?? {})) {
-    if (value == null) continue;
-    if (Array.isArray(value)) {
-      for (const item of value) search.append(key, String(item));
-    } else {
-      search.set(key, String(value));
-    }
-  }
-  const suffix = path ? `/${path}` : "";
-  const qs = search.toString();
-  const url = `/api/v1/apps/${APP_ID}/plugins/${encodeURIComponent(pluginId)}${suffix}${qs ? `?${qs}` : ""}`;
-  return parseResponse(
-    await joorchinFetch(url, {
-      method,
+  const sdkMethod = /** @type {"GET" | "POST" | "PUT" | "PATCH" | "DELETE"} */ (
+    String(method || "GET").toUpperCase()
+  );
+  return runSdkCall(() =>
+    joorchinClient.site.plugin(pluginId).action(path, {
+      method: sdkMethod,
+      query,
+      ...(data === undefined ? {} : { body: data }),
       headers: {
-        ...(data === undefined ? {} : { "Content-Type": "application/json" }),
         ...getAuthHeaders(),
         ...headers,
       },
-      ...(data === undefined ? {} : { body: JSON.stringify(data) }),
     }),
   );
 }

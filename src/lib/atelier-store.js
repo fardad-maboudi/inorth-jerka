@@ -4,7 +4,7 @@ import {
   formatIranianMobile,
   toLatinDigits,
 } from '@/api/auth';
-import { APP_ID } from '@/api/joorchin';
+import { APP_ID, resolveApiUrl } from '@/api/joorchin';
 import { PRODUCT_MEDIA_FALLBACKS } from '@/lib/product-media';
 import { homeContent } from '@/pages/home.content';
 
@@ -739,7 +739,7 @@ async function tryServerAuth(action, payload) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 1800);
   try {
-    const res = await fetch(`/api/v1/apps/${APP_ID}/plugins/auth/${action}`, {
+    const res = await fetch(resolveApiUrl(`/api/v1/apps/${APP_ID}/plugins/auth/${action}`), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
