@@ -28,6 +28,10 @@ const PRODUCT_DETAILS_BY_SLUG = {
       'پس از هر بار استفاده با دستمال نرم و مرطوب تمیز و بلافاصله خشک کنید.',
       'از شوینده‌های اسیدی، سفیدکننده و قرار دادن در ماشین ظرفشویی خودداری کنید.',
     ],
+    variants: [
+      { sku: 'RM-DEC-005-WHT', price: 76000000, stock: 5, attributes: { color: 'سفید' } },
+      { sku: 'RM-DEC-005-BLK', price: 79000000, stock: 4, attributes: { color: 'مشکی' } },
+    ],
   },
   'roma-boucle-lounge-chair': {
     subtitle: 'صندلی راحتی تک‌نفره با پارچه بوکله',
@@ -49,6 +53,11 @@ const PRODUCT_DETAILS_BY_SLUG = {
     care: [
       'گردگیری هفتگی با سری برس نرم جاروبرقی توصیه می‌شود.',
       'در صورت لکه‌شدن، با شامپو فرش ملایم و دستمال سفید بدون مالش شدید تمیز کنید.',
+    ],
+    variants: [
+      { sku: 'RM-LIV-001-CRM', price: 285000000, stock: 3, attributes: { color: 'کرم' } },
+      { sku: 'RM-LIV-001-GRY', price: 285000000, stock: 2, attributes: { color: 'طوسی' } },
+      { sku: 'RM-LIV-001-OLV', price: 295000000, stock: 1, attributes: { color: 'زیتونی' } },
     ],
   },
   'travertine-coffee-table': {
@@ -92,6 +101,10 @@ const PRODUCT_DETAILS_BY_SLUG = {
       'دور از تابش مستقیم آفتاب و منابع حرارتی مستقیم قرار گیرد.',
       'سالی یک بار با روغن مخصوص چوب یا واکس گیاهی تغذیه شود.',
     ],
+    variants: [
+      { sku: 'RM-LIV-003-M', price: 470000000, stock: 2, attributes: { size: 'M' } },
+      { sku: 'RM-LIV-003-L', price: 520000000, stock: 2, attributes: { size: 'L' } },
+    ],
   },
   'atelier-gold-hoop-earrings': {
     subtitle: 'گوشواره حلقه‌ای دست‌ساز آبکاری طلا',
@@ -132,6 +145,11 @@ const PRODUCT_DETAILS_BY_SLUG = {
     care: [
       'هنگام استحمام و ورزش خارج شود و با دستمال خشک جواهرات تمیز گردد.',
     ],
+    variants: [
+      { sku: 'RM-ACC-002-S', price: 52000000, stock: 5, attributes: { size: 'S' } },
+      { sku: 'RM-ACC-002-M', price: 52000000, stock: 6, attributes: { size: 'M' } },
+      { sku: 'RM-ACC-002-L', price: 54000000, stock: 3, attributes: { size: 'L' } },
+    ],
   },
   'nappa-leather-handbag': {
     subtitle: 'کیف دستی چرم طبیعی ناپا',
@@ -153,6 +171,11 @@ const PRODUCT_DETAILS_BY_SLUG = {
       'از واکس و کرم‌های مخصوص چرم طبیعی برای حفظ نرمی استفاده کنید.',
       'در کیسه پارچه‌ای تنفس‌پذیر و به دور از رطوبت نگهداری شود.',
     ],
+    variants: [
+      { sku: 'RM-LTH-001-BRN', price: 185000000, stock: 3, attributes: { color: 'قهوه‌ای' } },
+      { sku: 'RM-LTH-001-BLK', price: 185000000, stock: 2, attributes: { color: 'مشکی' } },
+      { sku: 'RM-LTH-001-CRM', price: 192000000, stock: 2, attributes: { color: 'کرم' } },
+    ],
   },
   'leather-cardholder-folio-set': {
     subtitle: 'ست هدیه کیف مدارک و جاکارتی چرم دست‌دوز',
@@ -171,6 +194,11 @@ const PRODUCT_DETAILS_BY_SLUG = {
     ],
     care: [
       'در معرض آب و حرارت مستقیم قرار نگیرد؛ با دستمال خشک تمیز شود.',
+    ],
+    variants: [
+      { sku: 'RM-LTH-002-BRN', price: 74000000, stock: 6, attributes: { color: 'قهوه‌ای' } },
+      { sku: 'RM-LTH-002-BLK', price: 74000000, stock: 5, attributes: { color: 'مشکی' } },
+      { sku: 'RM-LTH-002-OLV', price: 76000000, stock: 4, attributes: { color: 'زیتونی' } },
     ],
   },
   'sandalwood-vanilla-beeswax-candle': {
@@ -192,6 +220,10 @@ const PRODUCT_DETAILS_BY_SLUG = {
     care: [
       'پیش از هر بار روشن کردن، فتیله را تا ۵ میلی‌متر کوتاه کنید.',
       'در اولین استفاده حداقل ۲ ساعت روشن بماند تا سطح موم یکنواخت ذوب شود.',
+    ],
+    variants: [
+      { sku: 'RM-SCN-001-M', price: 36000000, stock: 14, attributes: { size: 'M' } },
+      { sku: 'RM-SCN-001-L', price: 54000000, stock: 8, attributes: { size: 'L' } },
     ],
   },
   'cedar-amber-reed-diffuser': {
@@ -231,6 +263,11 @@ const PRODUCT_DETAILS_BY_SLUG = {
     care: [
       'قابل شستشو با دست و ماشین ظرفشویی؛ از شوک حرارتی ناگهانی پرهیز شود.',
     ],
+    variants: [
+      { sku: 'RM-CER-001-CRM', price: 24000000, stock: 10, attributes: { color: 'کرم' } },
+      { sku: 'RM-CER-001-BRN', price: 24000000, stock: 8, attributes: { color: 'قهوه‌ای' } },
+      { sku: 'RM-CER-001-BLK', price: 25000000, stock: 6, attributes: { color: 'مشکی' } },
+    ],
   },
   'studio-ceramic-tableware-set': {
     subtitle: 'سرویس ۶ تکه ظروف سرامیکی دست‌ساز',
@@ -269,6 +306,10 @@ const PRODUCT_DETAILS_BY_SLUG = {
     ],
     care: [
       'پیش از تمیز کردن از برق بکشید و با دستمال خشک گردگیری کنید.',
+    ],
+    variants: [
+      { sku: 'RM-LMP-002-COP', price: 94000000, stock: 7, attributes: { color: 'مسی' } },
+      { sku: 'RM-LMP-002-BLK', price: 94000000, stock: 5, attributes: { color: 'مشکی' } },
     ],
   },
   'linen-floor-lamp': {
@@ -311,6 +352,10 @@ const PRODUCT_DETAILS_BY_SLUG = {
       'هفته‌ای یک بار با جاروبرقی بدون برس چرخان تمیز شود.',
       'برای شستشوی کامل به قالیشویی تخصصی فرش دستبافت سپرده شود.',
     ],
+    variants: [
+      { sku: 'RM-RUG-003-M', price: 320000000, stock: 2, attributes: { size: 'M' } },
+      { sku: 'RM-RUG-003-L', price: 410000000, stock: 2, attributes: { size: 'L' } },
+    ],
   },
   'organic-textured-linen-cushion': {
     subtitle: 'کوسن کتان ارگانیک شسته‌شده',
@@ -329,6 +374,11 @@ const PRODUCT_DETAILS_BY_SLUG = {
     ],
     care: [
       'کاور با آب سرد (۳۰ درجه) و شوینده ملایم شسته شود و در سایه خشک گردد.',
+    ],
+    variants: [
+      { sku: 'RM-TXT-006-CRM', price: 29000000, stock: 10, attributes: { color: 'کرم' } },
+      { sku: 'RM-TXT-006-SFR', price: 29000000, stock: 8, attributes: { color: 'خردلی' } },
+      { sku: 'RM-TXT-006-OLV', price: 29000000, stock: 7, attributes: { color: 'زیتونی' } },
     ],
   },
   'merino-wool-throw-blanket': {
@@ -349,6 +399,11 @@ const PRODUCT_DETAILS_BY_SLUG = {
     care: [
       'شستشو با دست در آب سرد و خشک کردن به‌صورت افقی توصیه می‌شود.',
     ],
+    variants: [
+      { sku: 'RM-TXT-007-CRM', price: 82000000, stock: 5, attributes: { color: 'کرم' } },
+      { sku: 'RM-TXT-007-BRN', price: 82000000, stock: 3, attributes: { color: 'قهوه‌ای' } },
+      { sku: 'RM-TXT-007-GRY', price: 82000000, stock: 3, attributes: { color: 'طوسی' } },
+    ],
   },
   'handmade-matte-ceramic-vase': {
     subtitle: 'گلدان سرامیکی مات مجسمه‌گون',
@@ -366,6 +421,11 @@ const PRODUCT_DETAILS_BY_SLUG = {
     ],
     care: [
       'با دستمال نرم و آب ولرم شسته شود.',
+    ],
+    variants: [
+      { sku: 'RM-DEC-004-S', price: 38000000, stock: 6, attributes: { size: 'S' } },
+      { sku: 'RM-DEC-004-M', price: 48000000, stock: 8, attributes: { size: 'M' } },
+      { sku: 'RM-DEC-004-L', price: 62000000, stock: 4, attributes: { size: 'L' } },
     ],
   },
 };
@@ -397,6 +457,7 @@ export function resolveProductDetails(product) {
       highlights: [],
       specs: [],
       care: [],
+      variants: [],
       faqs: DEFAULT_FAQS,
     };
   }
@@ -416,6 +477,7 @@ export function resolveProductDetails(product) {
     care: entry?.care || [
       'برای حفظ کیفیت متریال، با دستمال نرم و بدون مواد شوینده قوی تمیز شود.',
     ],
+    variants: Array.isArray(entry?.variants) ? entry.variants : [],
     faqs: entry?.faqs || DEFAULT_FAQS,
   };
 }

@@ -529,7 +529,9 @@ const VARIANT_COLOR_MAP = {
 function LoadedProduct({ product }) {
   const { add, items: cartItems = [] } = useCart();
   const { openDrawer } = useCartDrawer();
-  const variants = Array.isArray(product.variants) ? product.variants : [];
+  const details = useMemo(() => resolveProductDetails(product), [product]);
+  const hasServerVariants = Array.isArray(product.variants) && product.variants.length > 0;
+  const variants = hasServerVariants ? product.variants : details.variants;
   const [variant, setVariant] = useState(() => {
     if (variants.length === 0) return null;
     return variants.find((v) => v.stock == null || Number(v.stock) > 0) || variants[0];
@@ -559,11 +561,12 @@ function LoadedProduct({ product }) {
   const lowStock = hasStockField && stockCount > 0 && stockCount <= 5;
 
   const selectedVariantId = variant ? (variant.sku || variant._id || variant.id) : undefined;
+  const cartVariantId = hasServerVariants ? selectedVariantId : undefined;
   const inCartQty = useMemo(() => {
     return cartItems
-      .filter((item) => item.productId === productId && (!selectedVariantId || item.variantId === selectedVariantId))
+      .filter((item) => item.productId === productId && (!cartVariantId || item.variantId === cartVariantId))
       .reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
-  }, [cartItems, productId, selectedVariantId]);
+  }, [cartItems, productId, cartVariantId]);
 
   const maxAddable = hasStockField ? Math.max(1, stockCount - inCartQty) : 99;
 
@@ -576,7 +579,6 @@ function LoadedProduct({ product }) {
 
   const ratingValue = product.rating ?? product.rate ?? product.average_rating ?? null;
   const galleryImages = resolveProductGallery(product, variant);
-  const details = useMemo(() => resolveProductDetails(product), [product]);
 
   const isNew = Boolean(
     product.is_new ||
@@ -649,7 +651,7 @@ function LoadedProduct({ product }) {
     if (adding || outOfStock) return;
     setAdding(true);
     try {
-      await add(productId, qty, selectedVariantId);
+      await add(productId, qty, cartVariantId);
       setAdded(true);
       openDrawer();
       setTimeout(() => setAdded(false), 1800);

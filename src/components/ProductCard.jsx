@@ -7,6 +7,7 @@ import { useCartDrawer } from '@/components/cart-drawer-context';
 import { formatNumber, formatMoney, currencyUnit } from '@/lib/money';
 import { productRoute } from '@/lib/routes';
 import { resolveProductMedia } from '@/lib/product-media';
+import { resolveProductDetails } from '@/lib/product-details';
 import { EASE } from '@/lib/motion';
 
 /** Art-directed placeholder for products without imagery. */
@@ -67,9 +68,13 @@ export default function ProductCard({ product, index = 0, priority = false }) {
     if (Array.isArray(product.colors) && product.colors.length > 0) {
       return product.colors;
     }
-    if (Array.isArray(product.variants) && product.variants.length > 0) {
+    const variantSource =
+      Array.isArray(product.variants) && product.variants.length > 0
+        ? product.variants
+        : resolveProductDetails(product).variants;
+    if (Array.isArray(variantSource) && variantSource.length > 0) {
       const list = [];
-      for (const v of product.variants) {
+      for (const v of variantSource) {
         const colorVal = v.attributes?.['رنگ'] || v.attributes?.color;
         if (colorVal && !list.includes(colorVal)) list.push(colorVal);
       }
