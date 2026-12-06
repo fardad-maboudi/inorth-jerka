@@ -8,6 +8,7 @@ import { ROUTES } from '@/lib/routes';
 import CartDrawer from '@/components/CartDrawer';
 import { CartDrawerContext } from '@/components/cart-drawer-context';
 import { homeContent } from '@/pages/home.content';
+import { siteConfig } from '@/config/site';
 import EnamadSeal from '@/seo/EnamadSeal';
 
 const NAV_LINKS = [
@@ -22,24 +23,35 @@ function Wordmark({ tone = 'dark' }) {
   return (
     <Link
       to={ROUTES.home}
-      className="group flex flex-col items-center leading-none text-center"
+      className="group flex items-center gap-2.5 leading-none"
       aria-label="روما — صفحه اصلی"
     >
-      <span
-        className={`font-heading text-2xl font-bold transition-colors duration-150 ${
-          tone === 'light' ? 'text-on-espresso' : 'text-espresso'
-        } group-hover:text-copper`}
-      >
-        روما
-      </span>
-      <span
-        dir="ltr"
-        className={`mt-1 font-display text-[11px] tracking-[0.25em] transition-colors duration-150 ${
-          tone === 'light' ? 'text-on-espresso/60' : 'text-muted'
-        } group-hover:text-copper`}
-      >
-        RUMA
-      </span>
+      {siteConfig.logoUrl && (
+        <img
+          src={siteConfig.logoUrl}
+          alt="لوگوی روما"
+          width={44}
+          height={44}
+          className="size-10 sm:size-11 rounded-xl object-cover border border-line/70 bg-paper shrink-0 transition-transform duration-150 ease-out group-hover:scale-105"
+        />
+      )}
+      <div className="flex flex-col items-start">
+        <span
+          className={`font-heading text-xl sm:text-2xl font-bold transition-colors duration-150 ${
+            tone === 'light' ? 'text-on-espresso' : 'text-espresso'
+          } group-hover:text-copper`}
+        >
+          روما
+        </span>
+        <span
+          dir="ltr"
+          className={`mt-0.5 font-display text-[10px] tracking-[0.25em] transition-colors duration-150 ${
+            tone === 'light' ? 'text-on-espresso/60' : 'text-muted'
+          } group-hover:text-copper`}
+        >
+          RUMA
+        </span>
+      </div>
     </Link>
   );
 }
