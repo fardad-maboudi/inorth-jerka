@@ -7,6 +7,7 @@
 import { pageRoutePath } from '@/lib/page-routes';
 
 const SHOP_PAGE_FILES = {
+  shopIndex: 'src/pages/Shop/index.jsx',
   productList: 'src/pages/Shop/ProductList.jsx',
   productDetail: 'src/pages/Shop/ProductDetail/[id].jsx',
   cart: 'src/pages/Shop/Cart.jsx',
@@ -18,6 +19,7 @@ const ACCOUNT_PAGE_FILES = {
   login: 'src/pages/Login.jsx',
   profile: 'src/pages/Profile.jsx',
   admin: 'src/pages/Admin.jsx',
+  story: 'src/pages/Story.jsx',
 };
 
 function routeOf(file) {

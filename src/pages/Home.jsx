@@ -457,12 +457,19 @@ function BrandStory() {
             })}
           </div>
 
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               to={content.cta.to}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-saffron text-on-saffron px-6 py-3 text-sm font-semibold transition-[background-color,transform] duration-150 ease-out hover:bg-card active:scale-[0.98]"
             >
               <span>{content.cta.label}</span>
+              <ArrowLeft size={16} strokeWidth={1.8} aria-hidden />
+            </Link>
+            <Link
+              to={ROUTES.story}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-on-moss-band/25 px-6 py-3 text-sm font-semibold text-on-moss-band transition-[background-color,border-color,transform] duration-150 ease-out hover:border-saffron hover:bg-on-moss-band/10 active:scale-[0.98]"
+            >
+              <span>داستان کامل روما</span>
               <ArrowLeft size={16} strokeWidth={1.8} aria-hidden />
             </Link>
           </div>

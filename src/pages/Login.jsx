@@ -104,7 +104,7 @@ export default function Login() {
   const [otpPhone, setOtpPhone] = useState('');
   const [otpGuestName, setOtpGuestName] = useState('');
   const [otpMeta, setOtpMeta] = useState(null);
-  const [otpDigits, setOtpDigits] = useState(['', '', '', '', '']);
+  const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', '']);
   const [countdown, setCountdown] = useState(0);
   const otpRefs = useRef([]);
 
@@ -161,7 +161,7 @@ export default function Login() {
       const info = await requestOtpCode(otpPhone);
       setOtpMeta(info);
       setOtpStep('verify');
-      setOtpDigits(['', '', '', '', '']);
+      setOtpDigits(['', '', '', '', '', '']);
       setCountdown(info.expiresInSeconds || 120);
       setTimeout(() => {
         otpRefs.current[0]?.focus();
@@ -201,15 +201,15 @@ export default function Login() {
 
     // Handle multi-digit paste or autofill
     if (clean.length > 1) {
-      const chars = clean.slice(0, 5).split('');
-      const next = ['', '', '', '', ''];
+      const chars = clean.slice(0, 6).split('');
+      const next = ['', '', '', '', '', ''];
       chars.forEach((ch, idx) => {
         next[idx] = ch;
       });
       setOtpDigits(next);
-      const focusIdx = Math.min(chars.length, 4);
+      const focusIdx = Math.min(chars.length, 5);
       otpRefs.current[focusIdx]?.focus();
-      if (chars.length === 5) {
+      if (chars.length === 6) {
         void submitOtpCode(chars.join(''));
       }
       return;
@@ -218,11 +218,11 @@ export default function Login() {
     const next = [...otpDigits];
     next[index] = clean;
     setOtpDigits(next);
-    if (index < 4) {
+    if (index < 5) {
       otpRefs.current[index + 1]?.focus();
     }
     const combined = next.join('');
-    if (combined.length === 5 && !next.includes('')) {
+    if (combined.length === 6 && !next.includes('')) {
       void submitOtpCode(combined);
     }
   }
@@ -235,7 +235,7 @@ export default function Login() {
 
   function autofillPreviewCode() {
     if (!otpMeta?.previewCode) return;
-    const chars = String(otpMeta.previewCode).slice(0, 5).split('');
+    const chars = String(otpMeta.previewCode).slice(0, 6).split('');
     setOtpDigits(chars);
     void submitOtpCode(chars.join(''));
   }
@@ -592,7 +592,7 @@ export default function Login() {
                       {/* Phone summary & change button */}
                       <div className="flex items-center justify-between rounded-2xl border border-line/80 bg-sand/45 px-4 py-3 text-xs sm:text-sm">
                         <div>
-                          <span className="text-muted">کد ۵ رقمی ارسال شد به: </span>
+                          <span className="text-muted">کد ۶ رقمی ارسال شد به: </span>
                           <strong className="font-heading text-ink" dir="ltr">
                             {formatIranianMobile(otpMeta?.phone || otpPhone)}
                           </strong>
@@ -630,12 +630,12 @@ export default function Login() {
                         </div>
                       )}
 
-                      {/* 5 OTP Input Cells */}
+                      {/* 6 OTP Input Cells */}
                       <div>
                         <span className="mb-2.5 block text-xs sm:text-sm font-medium text-ink">
-                          کد تأیید ۵ رقمی
+                          کد تأیید ۶ رقمی
                         </span>
-                        <div className="flex items-center justify-center gap-2.5 sm:gap-3" dir="ltr">
+                        <div className="flex items-center justify-center gap-2 sm:gap-2.5" dir="ltr">
                           {otpDigits.map((digit, idx) => (
                             <input
                               key={idx}
@@ -644,12 +644,12 @@ export default function Login() {
                               }}
                               type="text"
                               inputMode="numeric"
-                              maxLength={5}
+                              maxLength={6}
                               aria-label={`رقم ${idx + 1} کد تأیید`}
                               value={digit ? formatNumber(digit) : ''}
                               onChange={(e) => handleOtpDigitChange(idx, e.target.value)}
                               onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                              className="size-12 sm:size-14 rounded-2xl border border-line bg-paper/70 text-center font-heading text-lg sm:text-xl font-bold text-ink transition-colors focus:border-brand-600 focus:bg-card"
+                              className="size-11 sm:size-13 rounded-2xl border border-line bg-paper/70 text-center font-heading text-lg sm:text-xl font-bold text-ink transition-colors focus:border-brand-600 focus:bg-card"
                             />
                           ))}
                         </div>
@@ -678,7 +678,7 @@ export default function Login() {
 
                       <button
                         type="submit"
-                        disabled={busy || otpDigits.join('').length < 5}
+                        disabled={busy || otpDigits.join('').length < 6}
                         className="btn-primary w-full rounded-2xl py-3.5 font-heading font-bold text-sm sm:text-base"
                       >
                         {busy ? (

@@ -21,10 +21,9 @@ import EnamadSeal from '@/seo/EnamadSeal';
 
 const NAV_LINKS = [
   { to: ROUTES.home, label: 'صفحه اصلی' },
-  { to: ROUTES.shop, label: 'فروشگاه' },
-  { to: '/#story', label: 'داستان روما', hash: true },
-  { to: ROUTES.profile, label: 'حساب کاربری' },
-  { to: ROUTES.admin, label: 'پنل مدیریت' },
+  { to: ROUTES.shopIndex, label: 'فروشگاه' },
+  { to: ROUTES.productList, label: 'محصولات' },
+  { to: ROUTES.story, label: 'داستان روما' },
 ];
 
 function Wordmark({ tone = 'dark' }) {
@@ -40,7 +39,7 @@ function Wordmark({ tone = 'dark' }) {
           alt="لوگوی روما"
           width={44}
           height={44}
-          className="size-10 sm:size-11 rounded-xl object-cover border border-line/70 bg-paper shrink-0 transition-transform duration-150 ease-out group-hover:scale-105"
+          className="size-10 sm:size-11 object-contain shrink-0 transition-transform duration-150 ease-out group-hover:scale-105"
         />
       )}
       <div className="flex flex-col items-start">
@@ -314,10 +313,10 @@ function Footer() {
     {
       title: 'روما',
       links: [
-        { label: 'داستان ما', to: '/#story', hash: true },
-        { label: 'هنرمندان', to: '/#story', hash: true },
-        { label: 'کارگاه‌ها', to: '/#story', hash: true },
-        { label: 'تماس', to: ROUTES.shop },
+        { label: 'داستان ما', to: ROUTES.story },
+        { label: 'هنرمندان', to: `${ROUTES.story}#pillars` },
+        { label: 'کارگاه‌ها', to: `${ROUTES.story}#atelier` },
+        { label: 'تماس', to: `${ROUTES.story}#atelier` },
       ],
     },
     {

@@ -6,8 +6,8 @@
  * so they stay in sync. The agent overwrites `logoUrl` after generating a logo.
  */
 export const siteConfig = {
-  /** Public asset URL of the active logo, e.g. "/logo/ruma_logo.jpeg". Empty = none. */
-  logoUrl: '/logo/ruma_logo.jpeg',
+  /** Public asset URL of the active logo, e.g. "/logo/ruma_logo.png". Empty = none. */
+  logoUrl: '/logo/ruma_logo.png',
 };
 
 export default siteConfig;
