@@ -109,6 +109,12 @@ const SAMPLE_PRODUCTS = [
     images: [
       "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80&auto=format&fit=crop",
     ],
+    attributes: { color: "کرم" },
+    variants: [
+      { sku: "RM-LIV-001-CRM", price: 285000000, stock: 3, attributes: { color: "کرم" } },
+      { sku: "RM-LIV-001-GRY", price: 285000000, stock: 2, attributes: { color: "طوسی" } },
+      { sku: "RM-LIV-001-OLV", price: 295000000, stock: 1, attributes: { color: "زیتونی" } },
+    ],
   },
   {
     title: "میز جلو مبلی سنگ تراورتن",
@@ -139,6 +145,11 @@ const SAMPLE_PRODUCTS = [
       "میز تحریر مینیمال ساخته شده از چوب گردوی طبیعی با پرداخت روغن گیاهی.",
     images: [
       "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=80&auto=format&fit=crop",
+    ],
+    attributes: { size: "M" },
+    variants: [
+      { sku: "RM-LIV-003-M", price: 470000000, stock: 2, attributes: { size: "M" } },
+      { sku: "RM-LIV-003-L", price: 520000000, stock: 2, attributes: { size: "L" } },
     ],
   },
 
@@ -173,6 +184,12 @@ const SAMPLE_PRODUCTS = [
     images: [
       "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=900&q=80&auto=format&fit=crop",
     ],
+    attributes: { size: "M" },
+    variants: [
+      { sku: "RM-ACC-002-S", price: 52000000, stock: 5, attributes: { size: "S" } },
+      { sku: "RM-ACC-002-M", price: 52000000, stock: 6, attributes: { size: "M" } },
+      { sku: "RM-ACC-002-L", price: 54000000, stock: 3, attributes: { size: "L" } },
+    ],
   },
 
   // leather — چرم و دست‌دوز
@@ -191,6 +208,12 @@ const SAMPLE_PRODUCTS = [
     images: [
       "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=80&auto=format&fit=crop",
     ],
+    attributes: { color: "قهوه‌ای" },
+    variants: [
+      { sku: "RM-LTH-001-BRN", price: 185000000, stock: 3, attributes: { color: "قهوه‌ای" } },
+      { sku: "RM-LTH-001-BLK", price: 185000000, stock: 2, attributes: { color: "مشکی" } },
+      { sku: "RM-LTH-001-CRM", price: 192000000, stock: 2, attributes: { color: "کرم" } },
+    ],
   },
   {
     title: "ست کیف مدارک و جاکارتی چرمی",
@@ -205,6 +228,12 @@ const SAMPLE_PRODUCTS = [
       "ست هدیه چرم دست‌دوز با دوخت موم‌زده و بسته‌بندی جعبه اختصاصی روما.",
     images: [
       "https://images.unsplash.com/photo-1627123424574-724758594e93?w=900&q=80&auto=format&fit=crop",
+    ],
+    attributes: { color: "قهوه‌ای" },
+    variants: [
+      { sku: "RM-LTH-002-BRN", price: 74000000, stock: 6, attributes: { color: "قهوه‌ای" } },
+      { sku: "RM-LTH-002-BLK", price: 74000000, stock: 5, attributes: { color: "مشکی" } },
+      { sku: "RM-LTH-002-OLV", price: 76000000, stock: 4, attributes: { color: "زیتونی" } },
     ],
   },
 
@@ -222,6 +251,11 @@ const SAMPLE_PRODUCTS = [
       "شمع دست‌ریز از موم زنبور عسل و اسانس چوب صندل و وانیل دودی با ۵۰ ساعت سوخت.",
     images: [
       "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=900&q=80&auto=format&fit=crop",
+    ],
+    attributes: { size: "M" },
+    variants: [
+      { sku: "RM-SCN-001-M", price: 36000000, stock: 14, attributes: { size: "M" } },
+      { sku: "RM-SCN-001-L", price: 54000000, stock: 8, attributes: { size: "L" } },
     ],
   },
   {
@@ -254,6 +288,12 @@ const SAMPLE_PRODUCTS = [
       "فنجان و نعلبکی سرامیکی پخته‌شده در کوره با لعاب مات خاکی.",
     images: [
       "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=900&q=80&auto=format&fit=crop",
+    ],
+    attributes: { color: "کرم" },
+    variants: [
+      { sku: "RM-CER-001-CRM", price: 24000000, stock: 10, attributes: { color: "کرم" } },
+      { sku: "RM-CER-001-BRN", price: 24000000, stock: 8, attributes: { color: "قهوه‌ای" } },
+      { sku: "RM-CER-001-BLK", price: 25000000, stock: 6, attributes: { color: "مشکی" } },
     ],
   },
   {
@@ -288,6 +328,11 @@ const SAMPLE_PRODUCTS = [
     images: [
       "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900&q=80&auto=format&fit=crop",
     ],
+    attributes: { color: "مسی" },
+    variants: [
+      { sku: "RM-LMP-002-COP", price: 94000000, stock: 7, attributes: { color: "مسی" } },
+      { sku: "RM-LMP-002-BLK", price: 94000000, stock: 5, attributes: { color: "مشکی" } },
+    ],
   },
   {
     title: "آباژور ایستاده پارچه‌ای کتان",
@@ -320,6 +365,11 @@ const SAMPLE_PRODUCTS = [
     images: [
       "https://images.unsplash.com/photo-1600166898405-da9535204843?w=900&q=80&auto=format&fit=crop",
     ],
+    attributes: { size: "L" },
+    variants: [
+      { sku: "RM-RUG-003-M", price: 320000000, stock: 2, attributes: { size: "M" } },
+      { sku: "RM-RUG-003-L", price: 410000000, stock: 2, attributes: { size: "L" } },
+    ],
   },
   {
     title: "کوسن کتان ارگانیک بافت‌دار",
@@ -335,6 +385,12 @@ const SAMPLE_PRODUCTS = [
     images: [
       "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80&auto=format&fit=crop",
     ],
+    attributes: { color: "کرم" },
+    variants: [
+      { sku: "RM-TXT-006-CRM", price: 29000000, stock: 10, attributes: { color: "کرم" } },
+      { sku: "RM-TXT-006-SFR", price: 29000000, stock: 8, attributes: { color: "خردلی" } },
+      { sku: "RM-TXT-006-OLV", price: 29000000, stock: 7, attributes: { color: "زیتونی" } },
+    ],
   },
   {
     title: "شال مبل پشم مرینوس با رنگرزی گیاهی",
@@ -349,6 +405,12 @@ const SAMPLE_PRODUCTS = [
       "شال مبل گرم و سبک با بافت دست و ریشه‌های تابیده‌شده.",
     images: [
       "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=900&q=80&auto=format&fit=crop",
+    ],
+    attributes: { color: "کرم" },
+    variants: [
+      { sku: "RM-TXT-007-CRM", price: 82000000, stock: 5, attributes: { color: "کرم" } },
+      { sku: "RM-TXT-007-BRN", price: 82000000, stock: 3, attributes: { color: "قهوه‌ای" } },
+      { sku: "RM-TXT-007-GRY", price: 82000000, stock: 3, attributes: { color: "طوسی" } },
     ],
   },
 
@@ -367,6 +429,12 @@ const SAMPLE_PRODUCTS = [
     images: [
       "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=900&q=80&auto=format&fit=crop",
     ],
+    attributes: { size: "M" },
+    variants: [
+      { sku: "RM-DEC-004-S", price: 38000000, stock: 6, attributes: { size: "S" } },
+      { sku: "RM-DEC-004-M", price: 48000000, stock: 8, attributes: { size: "M" } },
+      { sku: "RM-DEC-004-L", price: 62000000, stock: 4, attributes: { size: "L" } },
+    ],
   },
   {
     title: "سینی پذیرایی سنگ مرمر و برنج",
@@ -381,6 +449,11 @@ const SAMPLE_PRODUCTS = [
       "سینی دکوراتیو سنگ مرمر طبیعی با دسته‌های برنجی توپر.",
     images: [
       "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=900&q=80&auto=format&fit=crop",
+    ],
+    attributes: { color: "سفید" },
+    variants: [
+      { sku: "RM-DEC-005-WHT", price: 76000000, stock: 5, attributes: { color: "سفید" } },
+      { sku: "RM-DEC-005-BLK", price: 79000000, stock: 4, attributes: { color: "مشکی" } },
     ],
   },
 ];

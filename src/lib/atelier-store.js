@@ -1160,12 +1160,14 @@ export function saveAdminProduct(productInput) {
     compareAtPrice: productInput.compareAtPrice
       ? Math.max(0, Number(toLatinDigits(productInput.compareAtPrice)) || 0)
       : null,
-    currency: productInput.currency || 'IRT',
+    currency: productInput.currency || 'IRR',
     stock: Math.max(0, parseInt(toLatinDigits(productInput.stock), 10) || 0),
     active: productInput.active !== false,
     isNew: Boolean(productInput.isNew),
     color: String(productInput.color || 'کرم').trim(),
     material: String(productInput.material || '').trim(),
+    description: String(productInput.description || '').trim(),
+    variants: Array.isArray(productInput.variants) ? productInput.variants : [],
     image:
       String(productInput.image || '').trim() || STUDIO_MEDIA_PRESETS[0].url,
   };

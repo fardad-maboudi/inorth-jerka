@@ -58,9 +58,10 @@ import {
   updateStoreSettings,
   useAtelierStore,
 } from '@/lib/atelier-store';
-import { formatMoney, formatNumber } from '@/lib/money';
+import { formatMoney, formatNumber, currencyUnit } from '@/lib/money';
 import { EASE } from '@/lib/motion';
 import { resolveProductMedia } from '@/lib/product-media';
+import { resolveProductDetails } from '@/lib/product-details';
 import { ROUTES } from '@/lib/routes';
 
 const ADMIN_SECTIONS = [
@@ -187,20 +188,23 @@ export default function Admin() {
         const { image } = resolveProductMedia(sp);
         return {
           _id: sp._id || sp.id,
+          slug: sp.slug || '',
           sku: sp.sku || `SRV-${String(sp._id || sp.id).slice(-4).toUpperCase()}`,
           title: sp.title || 'محصول فروشگاه',
+          description: sp.description || '',
           category:
             sp.category?.title ||
             sp.category?.name ||
             (typeof sp.category === 'string' ? sp.category : 'دکور'),
           price: Number(sp.price) || 0,
           compareAtPrice: sp.compare_at_price ?? sp.compareAtPrice ?? null,
-          currency: sp.currency || 'IRT',
+          currency: sp.currency || 'IRR',
           stock: sp.stock != null ? Number(sp.stock) : 8,
           active: sp.active !== false,
           isNew: Boolean(sp.is_new || sp.isNew),
           color: sp.attributes?.color || 'کرم',
           material: sp.attributes?.material || '',
+          variants: Array.isArray(sp.variants) ? sp.variants : [],
           image,
         };
       });
@@ -302,12 +306,15 @@ export default function Admin() {
     _id: '',
     sku: '',
     title: '',
+    description: '',
     category: 'سفال و دکور',
-    price: '1850000',
+    price: '18500000',
     compareAtPrice: '',
+    currency: 'IRR',
     stock: '10',
     color: 'کرم',
     material: '',
+    variants: [],
     image: STUDIO_MEDIA_PRESETS[0].url,
     active: true,
     isNew: true,
@@ -318,12 +325,15 @@ export default function Admin() {
       _id: '',
       sku: `JRK-${Math.floor(200 + Math.random() * 799)}`,
       title: '',
+      description: '',
       category: 'سفال و دکور',
-      price: '1950000',
+      price: '19500000',
       compareAtPrice: '',
+      currency: 'IRR',
       stock: '8',
       color: 'کرم',
       material: 'ساخت دست در کارگاه روما',
+      variants: [],
       image: STUDIO_MEDIA_PRESETS[0].url,
       active: true,
       isNew: true,
@@ -336,12 +346,15 @@ export default function Admin() {
       _id: prod._id || prod.id,
       sku: prod.sku || '',
       title: prod.title || '',
+      description: prod.description || '',
       category: prod.category || 'سفال و دکور',
       price: String(prod.price || 0),
       compareAtPrice: prod.compareAtPrice ? String(prod.compareAtPrice) : '',
+      currency: prod.currency || 'IRR',
       stock: String(prod.stock ?? 0),
       color: prod.color || 'کرم',
       material: prod.material || '',
+      variants: Array.isArray(prod.variants) ? prod.variants : [],
       image: prod.image || STUDIO_MEDIA_PRESETS[0].url,
       active: prod.active !== false,
       isNew: Boolean(prod.isNew),
@@ -354,21 +367,23 @@ export default function Admin() {
     if (!productDraft.title.trim()) return;
     const isEdit = Boolean(productDraft._id);
     const saved = saveAdminProduct(productDraft);
+    const serverPayload = {
+      title: saved.title,
+      sku: saved.sku,
+      description: saved.description,
+      price: saved.price,
+      ...(saved.compareAtPrice ? { compareAtPrice: saved.compareAtPrice } : {}),
+      currency: saved.currency,
+      stock: saved.stock,
+      active: saved.active,
+      ...(saved.variants.length > 0 ? { variants: saved.variants } : {}),
+    };
     // Attempt optional server sync when owner session is active
     if (isEdit) {
-      updatePluginRecord('ecommerce', 'product', saved._id, {
-        title: saved.title,
-        price: saved.price,
-        stock: saved.stock,
-        active: saved.active,
-      }).catch(() => {});
+      updatePluginRecord('ecommerce', 'product', saved._id, serverPayload).catch(() => {});
     } else {
       createPluginRecord('ecommerce', 'product', {
-        title: saved.title,
-        price: saved.price,
-        currency: saved.currency,
-        stock: saved.stock,
-        active: saved.active,
+        ...serverPayload,
         images: [saved.image],
       }).catch(() => {});
     }
@@ -1235,6 +1250,12 @@ export default function Admin() {
                   const id = prod._id || prod.id;
                   const out = Number(prod.stock) <= 0;
                   const low = Number(prod.stock) > 0 && Number(prod.stock) <= 3;
+                  const hasDiscount = Number(prod.compareAtPrice) > Number(prod.price || 0);
+                  const discountPct = hasDiscount
+                    ? Math.round(((Number(prod.compareAtPrice) - Number(prod.price || 0)) / Number(prod.compareAtPrice)) * 100)
+                    : 0;
+                  const prodDetails = resolveProductDetails(prod);
+                  const prodVariants = Array.isArray(prod.variants) ? prod.variants : [];
 
                   return (
                     <article
@@ -1263,15 +1284,30 @@ export default function Admin() {
                                 جدید
                               </span>
                             )}
+                            {hasDiscount && discountPct > 0 && (
+                              <span className="rounded-full bg-clay px-2 py-0.5 text-[10px] font-bold text-white">
+                                ٪{formatNumber(discountPct)} تخفیف
+                              </span>
+                            )}
+                            {prodVariants.length > 0 && (
+                              <span className="rounded-full bg-sand px-2 py-0.5 text-[10px] font-semibold text-ink">
+                                {formatNumber(prodVariants.length)} تنوع
+                              </span>
+                            )}
                           </div>
                           <h3 className="mt-1.5 truncate font-heading text-sm sm:text-base font-bold text-ink">
                             {prod.title}
                           </h3>
-                          <div className="mt-1 flex flex-wrap items-center gap-3 text-xs">
+                          {(prod.description || prodDetails.subtitle) && (
+                            <p className="mt-0.5 text-xs text-muted line-clamp-1">
+                              {prod.description || prodDetails.subtitle}
+                            </p>
+                          )}
+                          <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs">
                             <strong className="font-heading text-sm text-ink">
                               {formatMoney(prod.price, prod.currency)}
                             </strong>
-                            {prod.compareAtPrice > prod.price && (
+                            {hasDiscount && (
                               <span className="text-muted line-through">
                                 {formatMoney(prod.compareAtPrice, prod.currency)}
                               </span>
@@ -1954,7 +1990,9 @@ export default function Admin() {
 
                   <div className="grid grid-cols-3 gap-3">
                     <label className="block">
-                      <span className="mb-1 block text-xs font-medium text-ink">قیمت (تومان)</span>
+                      <span className="mb-1 block text-xs font-medium text-ink">
+                        قیمت ({currencyUnit(productDraft.currency)})
+                      </span>
                       <input
                         type="text"
                         required
@@ -2008,6 +2046,117 @@ export default function Admin() {
                       className="w-full rounded-2xl border border-line bg-paper/60 px-3.5 py-2.5 text-xs text-ink"
                     />
                   </label>
+
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-medium text-ink">توضیحات محصول</span>
+                    <textarea
+                      rows={3}
+                      value={productDraft.description}
+                      onChange={(e) =>
+                        setProductDraft((d) => ({ ...d, description: e.target.value }))
+                      }
+                      placeholder="معرفی کوتاه، ویژگی‌های متریال و کاربرد محصول…"
+                      className="w-full rounded-2xl border border-line bg-paper/60 px-3.5 py-2.5 text-xs leading-6 text-ink"
+                    />
+                  </label>
+
+                  {/* Variants Editor */}
+                  <div className="rounded-2xl border border-line/70 bg-paper/50 p-3.5 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-ink">
+                        تنوع‌های کالا (رنگ / سایز)
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setProductDraft((d) => ({
+                            ...d,
+                            variants: [
+                              ...(d.variants || []),
+                              {
+                                sku: `${d.sku || 'RM'}-V${(d.variants?.length || 0) + 1}`,
+                                price: Number(d.price) || 0,
+                                stock: 5,
+                                attributes: { color: 'کرم' },
+                              },
+                            ],
+                          }))
+                        }
+                        className="inline-flex items-center gap-1 rounded-xl bg-sand px-2.5 py-1 text-[11px] font-bold text-ink hover:bg-brand-50 cursor-pointer"
+                      >
+                        <Plus size={12} />
+                        افزودن تنوع
+                      </button>
+                    </div>
+                    {(productDraft.variants || []).length > 0 && (
+                      <div className="space-y-2">
+                        {productDraft.variants.map((vr, idx) => (
+                          <div key={vr.sku || idx} className="grid grid-cols-[1fr_1fr_0.8fr_auto] gap-2 items-center">
+                            <input
+                              type="text"
+                              value={vr.attributes?.color || vr.attributes?.size || ''}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setProductDraft((d) => ({
+                                  ...d,
+                                  variants: d.variants.map((item, i) =>
+                                    i === idx ? { ...item, attributes: { ...item.attributes, color: val } } : item
+                                  ),
+                                }));
+                              }}
+                              placeholder="رنگ یا سایز"
+                              className="rounded-xl border border-line bg-card px-2.5 py-1.5 text-[11px] text-ink"
+                            />
+                            <input
+                              type="text"
+                              dir="ltr"
+                              value={vr.price ?? ''}
+                              onChange={(e) => {
+                                const val = Number(e.target.value) || 0;
+                                setProductDraft((d) => ({
+                                  ...d,
+                                  variants: d.variants.map((item, i) =>
+                                    i === idx ? { ...item, price: val } : item
+                                  ),
+                                }));
+                              }}
+                              placeholder="قیمت"
+                              className="rounded-xl border border-line bg-card px-2.5 py-1.5 text-left text-[11px] text-ink"
+                            />
+                            <input
+                              type="text"
+                              dir="ltr"
+                              value={vr.stock ?? 0}
+                              onChange={(e) => {
+                                const val = parseInt(e.target.value, 10) || 0;
+                                setProductDraft((d) => ({
+                                  ...d,
+                                  variants: d.variants.map((item, i) =>
+                                    i === idx ? { ...item, stock: val } : item
+                                  ),
+                                }));
+                              }}
+                              placeholder="موجودی"
+                              className="rounded-xl border border-line bg-card px-2.5 py-1.5 text-left text-[11px] text-ink"
+                            />
+                            <button
+                              type="button"
+                              aria-label="حذف تنوع"
+                              onClick={() =>
+                                setProductDraft((d) => ({
+                                  ...d,
+                                  variants: d.variants.filter((_, i) => i !== idx),
+                                }))
+                              }
+                              className="grid size-7 place-items-center rounded-lg text-muted hover:text-state-error-ink cursor-pointer"
+                            >
+                              <X size={13} />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
 
                   <div>
                     <span className="mb-1.5 block text-xs font-medium text-ink">
@@ -2071,8 +2220,13 @@ export default function Admin() {
                         <h4 className="mt-1 font-heading text-sm font-bold text-ink line-clamp-1">
                           {productDraft.title || 'عنوان اثر شما'}
                         </h4>
+                        {productDraft.description && (
+                          <p className="mt-1 text-[11px] text-muted line-clamp-2">
+                            {productDraft.description}
+                          </p>
+                        )}
                         <p className="mt-2 font-heading text-sm font-bold text-ink">
-                          {formatMoney(Number(productDraft.price) || 0, 'IRT')}
+                          {formatMoney(Number(productDraft.price) || 0, productDraft.currency || 'IRR')}
                         </p>
                       </div>
                     </div>

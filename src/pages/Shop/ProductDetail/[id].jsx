@@ -511,10 +511,29 @@ const DETAIL_TABS = [
   { id: 'faq', label: 'پرسش‌های متداول', icon: HelpCircle },
 ];
 
+const VARIANT_COLOR_MAP = {
+  مسی: 'bg-brand-600',
+  آجری: 'bg-clay',
+  خردلی: 'bg-saffron',
+  زیتونی: 'bg-moss-800',
+  سبز: 'bg-moss-800',
+  کرم: 'bg-[#f0e6d6]',
+  قهوه‌ای: 'bg-[#6d4c38]',
+  چوب: 'bg-[#8c6747]',
+  مشکی: 'bg-[#222222]',
+  آبی: 'bg-[#4a6b82]',
+  سفید: 'bg-[#ffffff]',
+  طوسی: 'bg-[#9e9e9e]',
+};
+
 function LoadedProduct({ product }) {
   const { add, items: cartItems = [] } = useCart();
   const { openDrawer } = useCartDrawer();
-  const [variant, setVariant] = useState(null);
+  const variants = Array.isArray(product.variants) ? product.variants : [];
+  const [variant, setVariant] = useState(() => {
+    if (variants.length === 0) return null;
+    return variants.find((v) => v.stock == null || Number(v.stock) > 0) || variants[0];
+  });
   const [qty, setQty] = useState(1);
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
@@ -531,7 +550,6 @@ function LoadedProduct({ product }) {
   const { data: relatedData } = useRelated(product);
 
   const productId = product._id || product.id;
-  const variants = Array.isArray(product.variants) ? product.variants : [];
   const priceable = variant?.price != null ? variant : product;
   const activeCurrency = priceable.currency || storefront?.settings?.currency || 'IRR';
 
@@ -851,12 +869,22 @@ function LoadedProduct({ product }) {
             {/* Variants selector */}
             {variants.length > 0 && (
               <motion.div variants={fadeUp} className="mt-6">
-                <h2 className="mb-3 font-heading text-xs font-bold uppercase tracking-wider text-muted">
-                  انتخاب گزینه و تنوع
-                </h2>
+                <div className="mb-3 flex items-center justify-between">
+                  <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-muted">
+                    انتخاب گزینه و تنوع
+                  </h2>
+                  {variant?.sku && (
+                    <span className="text-[11px] font-mono text-muted" dir="ltr">
+                      {variant.sku}
+                    </span>
+                  )}
+                </div>
                 <div className="flex flex-wrap gap-2.5">
                   {variants.map((vr, i) => {
                     const isSelected = variant === vr;
+                    const vrOut = vr.stock != null && Number(vr.stock) <= 0;
+                    const colorVal = vr.attributes?.['رنگ'] || vr.attributes?.color;
+                    const swatchClass = colorVal ? VARIANT_COLOR_MAP[colorVal] : null;
                     const label =
                       Object.values(vr.attributes || {}).join(' / ') ||
                       vr.sku ||
@@ -865,20 +893,31 @@ function LoadedProduct({ product }) {
                       <button
                         key={vr.sku || i}
                         type="button"
-                        onClick={() => setVariant(isSelected ? null : vr)}
+                        disabled={vrOut}
+                        onClick={() => {
+                          setVariant(vr);
+                          setQty(1);
+                        }}
                         aria-pressed={isSelected}
-                        className={`rounded-xl border px-4 py-2.5 text-sm transition-all duration-200 active:scale-95 ${
+                        className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm transition-all duration-200 active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed ${
                           isSelected
                             ? 'border-espresso bg-espresso text-cream font-medium shadow-sm'
                             : 'border-line/80 bg-card text-ink hover:border-brand-400 shadow-2xs'
                         }`}
                       >
+                        {swatchClass && (
+                          <span
+                            className={`size-3.5 rounded-full ring-1 ring-black/15 shrink-0 ${swatchClass}`}
+                          />
+                        )}
                         <span>{label}</span>
-                        {vr.price != null && (
-                          <span className="ms-2 font-heading text-xs opacity-75">
+                        {vrOut ? (
+                          <span className="text-[11px] opacity-75">(ناموجود)</span>
+                        ) : vr.price != null ? (
+                          <span className="ms-1 font-heading text-xs opacity-75">
                             {formatMoney(vr.price, activeCurrency)}
                           </span>
-                        )}
+                        ) : null}
                       </button>
                     );
                   })}
