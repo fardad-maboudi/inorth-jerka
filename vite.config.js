@@ -20,13 +20,13 @@ export default defineConfig(async ({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const base = env.VITE_BASE || process.env.VITE_BASE || "/";
   const appId =
-    env.VITE_APP_ID || process.env.VITE_APP_ID || "6af94b7c9d74546f10baf82f";
+    env.VITE_APP_ID || process.env.VITE_APP_ID || "6b14f904f6a9633ff9b67eff";
   const serverTarget =
     env.VITE_JOORCHIN_SERVER_URL ||
     process.env.VITE_JOORCHIN_SERVER_URL ||
     env.JOORCHIN_CORE_URL ||
     process.env.JOORCHIN_CORE_URL ||
-    "https://api.joorchin.site";
+    "https://api.joorchin.ai";
 
   return {
     base,
