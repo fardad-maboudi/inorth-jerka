@@ -159,7 +159,7 @@ export default function Checkout() {
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-sand/50 px-5 py-4 text-xs sm:text-sm">
           <div className="flex items-center gap-2.5 text-ink">
             <User size={16} className="text-brand-600 shrink-0" />
-            <span>عضو باشگاه ژرکا هستید؟ برای انتخاب سریع نشانی‌های ذخیره‌شده وارد شوید.</span>
+            <span>عضو باشگاه روما هستید؟ برای انتخاب سریع نشانی‌های ذخیره‌شده وارد شوید.</span>
           </div>
           <Link
             to={`${ROUTES.login}?redirect=${encodeURIComponent(ROUTES.checkout)}`}

@@ -1,0 +1,588 @@
+[
+  {
+    "name": "user",
+    "schemaDefinition": {
+      "label": "کاربران و مشتریان",
+      "description": "اطلاعات حساب کاربری، مشتریان باشگاه و مدیران فروشگاه ژرکا",
+      "required": [
+        "name",
+        "phone"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "label": "نقش کاربری",
+          "description": "سطح دسترسی کاربر در سامانه",
+          "enum": [
+            "customer",
+            "admin"
+          ],
+          "enumLabels": {
+            "customer": "مشتری",
+            "admin": "مدیر"
+          },
+          "default": "customer"
+        },
+        "name": {
+          "type": "string",
+          "label": "نام و نام خانوادگی",
+          "description": "نام کامل کاربر",
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "label": "ایمیل",
+          "description": "نشانی پست الکترونیک کاربر"
+        },
+        "phone": {
+          "type": "string",
+          "label": "شماره موبایل",
+          "description": "شماره تماس استاندارد ایران (نمونه: +989123456789)",
+          "minLength": 1
+        },
+        "password": {
+          "type": "string",
+          "label": "رمز عبور",
+          "description": "رمز عبور حساب کاربری"
+        },
+        "tier": {
+          "type": "string",
+          "label": "سطح عضویت",
+          "description": "رده عضویت کاربر در باشگاه مشتریان ژرکا",
+          "enum": [
+            "نقره‌ای",
+            "مسی",
+            "طلایی",
+            "مدیر ارشد"
+          ],
+          "default": "نقره‌ای"
+        },
+        "points": {
+          "type": "number",
+          "label": "امتیاز باشگاه",
+          "description": "مجموع امتیازهای کسب‌شده در باشگاه مشتریان",
+          "default": 0
+        },
+        "walletBalance": {
+          "type": "number",
+          "label": "موجودی کیف پول",
+          "description": "اعتبار کیف پول کاربر به تومان",
+          "default": 0
+        },
+        "nationalCode": {
+          "type": "string",
+          "label": "کد ملی",
+          "description": "کد ملی ده رقمی کاربر"
+        },
+        "city": {
+          "type": "string",
+          "label": "شهر",
+          "description": "شهر محل سکونت کاربر"
+        },
+        "iban": {
+          "type": "string",
+          "label": "شماره شبا",
+          "description": "شماره شبا بانکی برای استرداد وجه"
+        },
+        "bio": {
+          "type": "string",
+          "label": "معرفی",
+          "description": "توضیحات یا علاقه‌مندی‌های کاربر"
+        },
+        "joinedAt": {
+          "type": "string",
+          "label": "تاریخ عضویت",
+          "description": "تاریخ عضویت کاربر به فرمت شمسی"
+        },
+        "newsletter": {
+          "type": "boolean",
+          "label": "عضویت خبرنامه",
+          "description": "دریافت خبرنامه و معرفی کلکسیون‌های جدید",
+          "default": true
+        },
+        "smsAlerts": {
+          "type": "boolean",
+          "label": "اطلاع‌رسانی پیامکی",
+          "description": "دریافت پیامک وضعیت سفارش‌ها",
+          "default": true
+        },
+        "vipOffers": {
+          "type": "boolean",
+          "label": "پیشنهادهای ویژه VIP",
+          "description": "دریافت دعوت‌نامه و کدهای تخفیف اختصاصی",
+          "default": true
+        },
+        "rewardCode": {
+          "type": "string",
+          "label": "کد تخفیف اختصاصی",
+          "description": "کد هدیه یا باشگاه متصل به کاربر"
+        },
+        "adminNote": {
+          "type": "string",
+          "label": "یادداشت مدیر",
+          "description": "یادداشت داخلی تیم پشتیبانی و مدیریت درباره مشتری"
+        }
+      }
+    }
+  },
+  {
+    "name": "address",
+    "schemaDefinition": {
+      "label": "نشانی‌های مشتریان",
+      "description": "دفترچه نشانی‌های ثبت‌شده برای ارسال سفارش‌های مشتریان",
+      "required": [
+        "name",
+        "phone",
+        "province",
+        "city",
+        "line1"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "label": "عنوان نشانی",
+          "description": "برچسب نشانی مانند منزل یا استودیو",
+          "default": "منزل"
+        },
+        "name": {
+          "type": "string",
+          "label": "نام گیرنده",
+          "description": "نام و نام خانوادگی تحویل‌گیرنده",
+          "minLength": 1
+        },
+        "phone": {
+          "type": "string",
+          "label": "شماره تماس",
+          "description": "شماره موبایل تحویل‌گیرنده",
+          "minLength": 1
+        },
+        "province": {
+          "type": "string",
+          "label": "استان",
+          "description": "نام استان مقصد",
+          "minLength": 1
+        },
+        "city": {
+          "type": "string",
+          "label": "شهر",
+          "description": "نام شهر مقصد",
+          "minLength": 1
+        },
+        "line1": {
+          "type": "string",
+          "label": "نشانی کامل",
+          "description": "خیابان، کوچه، پلاک، طبقه و واحد",
+          "minLength": 1
+        },
+        "postalCode": {
+          "type": "string",
+          "label": "کد پستی",
+          "description": "کد پستی ده رقمی"
+        },
+        "isDefault": {
+          "type": "boolean",
+          "label": "نشانی پیش‌فرض",
+          "description": "تعیین به عنوان نشانی پیش‌فرض هنگام تسویه‌حساب",
+          "default": false
+        }
+      }
+    }
+  },
+  {
+    "name": "product",
+    "schemaDefinition": {
+      "label": "محصولات",
+      "description": "کاتالوگ آثار، کالاهای دکوراتیو و موجودی انبار فروشگاه ژرکا",
+      "required": [
+        "sku",
+        "title",
+        "category",
+        "price"
+      ],
+      "properties": {
+        "sku": {
+          "type": "string",
+          "label": "کد کالا (SKU)",
+          "description": "شناسه یکتای انبارداری محصول",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "label": "عنوان محصول",
+          "description": "نام نمایشی محصول در فروشگاه",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "label": "دسته‌بندی",
+          "description": "گروه محصول در ویترین فروشگاه",
+          "enum": [
+            "سفال و دکور",
+            "نورپردازی",
+            "منسوجات",
+            "دکور",
+            "نشیمن",
+            "روایح و شمع"
+          ],
+          "default": "دکور"
+        },
+        "price": {
+          "type": "number",
+          "label": "قیمت فروش",
+          "description": "قیمت فعلی محصول به تومان"
+        },
+        "compareAtPrice": {
+          "type": "number",
+          "label": "قیمت قبل از تخفیف",
+          "description": "قیمت خط‌خورده محصول در صورت وجود تخفیف"
+        },
+        "currency": {
+          "type": "string",
+          "label": "واحد پول",
+          "description": "کد واحد پولی قیمت محصول",
+          "default": "IRT"
+        },
+        "stock": {
+          "type": "number",
+          "label": "موجودی انبار",
+          "description": "تعداد قابل فروش در انبار",
+          "default": 0
+        },
+        "active": {
+          "type": "boolean",
+          "label": "فعال در ویترین",
+          "description": "وضعیت انتشار و نمایش محصول در فروشگاه",
+          "default": true
+        },
+        "isNew": {
+          "type": "boolean",
+          "label": "محصول جدید",
+          "description": "نمایش برچسب تازه‌ها روی کارت محصول",
+          "default": false
+        },
+        "color": {
+          "type": "string",
+          "label": "رنگ",
+          "description": "رنگ غالب محصول"
+        },
+        "material": {
+          "type": "string",
+          "label": "جنس و متریال",
+          "description": "توضیح مواد اولیه و ساخت محصول"
+        },
+        "image": {
+          "type": "string",
+          "label": "تصویر محصول",
+          "description": "نشانی تصویر اصلی محصول"
+        }
+      }
+    }
+  },
+  {
+    "name": "savedPiece",
+    "schemaDefinition": {
+      "label": "منتخب‌های مشتری",
+      "description": "آثار و محصولات ذخیره‌شده در فهرست علاقه‌مندی‌های مشتری",
+      "required": [
+        "title",
+        "price"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "عنوان محصول",
+          "description": "نام محصول ذخیره‌شده",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "label": "دسته‌بندی",
+          "description": "دسته‌بندی محصول منتخب"
+        },
+        "price": {
+          "type": "number",
+          "label": "قیمت",
+          "description": "قیمت محصول به تومان"
+        },
+        "currency": {
+          "type": "string",
+          "label": "واحد پول",
+          "description": "کد واحد پولی",
+          "default": "IRT"
+        },
+        "image": {
+          "type": "string",
+          "label": "تصویر",
+          "description": "نشانی تصویر محصول"
+        },
+        "inStock": {
+          "type": "boolean",
+          "label": "موجود در انبار",
+          "description": "وضعیت موجودی محصول در زمان ذخیره",
+          "default": true
+        }
+      }
+    }
+  },
+  {
+    "name": "order",
+    "schemaDefinition": {
+      "label": "سفارش‌ها",
+      "description": "سفارش‌های ثبت‌شده مشتریان، وضعیت پردازش و اطلاعات ارسال",
+      "required": [
+        "customerName",
+        "addressLine",
+        "total"
+      ],
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "label": "نام مشتری",
+          "description": "نام و نام خانوادگی خریدار",
+          "minLength": 1
+        },
+        "customerPhone": {
+          "type": "string",
+          "label": "تلفن مشتری",
+          "description": "شماره تماس خریدار"
+        },
+        "city": {
+          "type": "string",
+          "label": "شهر مقصد",
+          "description": "شهر تحویل سفارش"
+        },
+        "addressLine": {
+          "type": "string",
+          "label": "نشانی ارسال",
+          "description": "نشانی کامل تحویل سفارش",
+          "minLength": 1
+        },
+        "postalCode": {
+          "type": "string",
+          "label": "کد پستی",
+          "description": "کد پستی نشانی تحویل"
+        },
+        "status": {
+          "type": "string",
+          "label": "وضعیت سفارش",
+          "description": "وضعیت فعلی پردازش و ارسال سفارش",
+          "enum": [
+            "pending",
+            "processing",
+            "shipped",
+            "delivered",
+            "cancelled"
+          ],
+          "enumLabels": {
+            "pending": "در انتظار بررسی",
+            "processing": "آماده‌سازی در کارگاه",
+            "shipped": "تحویل به پست / پیک",
+            "delivered": "تحویل شده",
+            "cancelled": "لغو شده"
+          },
+          "default": "pending"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "label": "وضعیت پرداخت",
+          "description": "وضعیت تسویه مالی سفارش",
+          "enum": [
+            "paid",
+            "pending",
+            "failed",
+            "refunded"
+          ],
+          "enumLabels": {
+            "paid": "پرداخت‌شده",
+            "pending": "در انتظار پرداخت",
+            "failed": "ناموفق",
+            "refunded": "بازگشت‌داده‌شده"
+          },
+          "default": "paid"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "label": "روش پرداخت",
+          "description": "درگاه یا شیوه پرداخت انتخاب‌شده"
+        },
+        "shippingMethod": {
+          "type": "string",
+          "label": "روش ارسال",
+          "description": "شیوه ارسال مرسوله"
+        },
+        "trackingNumber": {
+          "type": "string",
+          "label": "کد رهگیری مرسوله",
+          "description": "شماره پیگیری پست یا پیک"
+        },
+        "eta": {
+          "type": "string",
+          "label": "زمان تخمینی تحویل",
+          "description": "بازه یا تاریخ پیش‌بینی‌شده تحویل"
+        },
+        "currency": {
+          "type": "string",
+          "label": "واحد پول",
+          "description": "کد واحد پولی سفارش",
+          "default": "IRT"
+        },
+        "subtotal": {
+          "type": "number",
+          "label": "جمع کل اقلام",
+          "description": "مجموع مبلغ اقلام پیش از تخفیف و هزینه ارسال"
+        },
+        "discount": {
+          "type": "number",
+          "label": "مبلغ تخفیف",
+          "description": "میزان تخفیف اعمال‌شده روی سفارش",
+          "default": 0
+        },
+        "shippingCost": {
+          "type": "number",
+          "label": "هزینه ارسال",
+          "description": "هزینه حمل‌ونقل سفارش",
+          "default": 0
+        },
+        "total": {
+          "type": "number",
+          "label": "مبلغ نهایی",
+          "description": "مبلغ قابل پرداخت نهایی سفارش"
+        },
+        "items": {
+          "type": "array",
+          "label": "اقلام سفارش",
+          "description": "فهرست محصولات و تعداد هر قلم در سفارش"
+        }
+      }
+    }
+  },
+  {
+    "name": "coupon",
+    "schemaDefinition": {
+      "label": "کدهای تخفیف",
+      "description": "کدهای تخفیف درصدی و مبلغ ثابت قابل استفاده در سبد خرید",
+      "required": [
+        "code",
+        "type",
+        "value"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "label": "کد تخفیف",
+          "description": "کد لاتین واردشده توسط مشتری",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "label": "عنوان کمپین",
+          "description": "توضیح یا نام مناسبت کد تخفیف"
+        },
+        "type": {
+          "type": "string",
+          "label": "نوع تخفیف",
+          "description": "نحوه محاسبه تخفیف",
+          "enum": [
+            "percent",
+            "fixed"
+          ],
+          "enumLabels": {
+            "percent": "درصدی",
+            "fixed": "مبلغ ثابت"
+          },
+          "default": "percent"
+        },
+        "value": {
+          "type": "number",
+          "label": "مقدار تخفیف",
+          "description": "درصد تخفیف یا مبلغ ثابت به تومان"
+        },
+        "usedCount": {
+          "type": "number",
+          "label": "تعداد استفاده",
+          "description": "تعداد دفعات استفاده‌شده تاکنون",
+          "default": 0
+        },
+        "maxUses": {
+          "type": "number",
+          "label": "سقف استفاده",
+          "description": "حداکثر دفعات مجاز استفاده از کد",
+          "default": 50
+        },
+        "active": {
+          "type": "boolean",
+          "label": "فعال",
+          "description": "وضعیت فعال یا غیرفعال بودن کد تخفیف",
+          "default": true
+        }
+      }
+    }
+  },
+  {
+    "name": "storeSetting",
+    "schemaDefinition": {
+      "label": "تنظیمات فروشگاه",
+      "description": "پیکربندی عمومی، اطلاعات تماس، ارسال رایگان و درگاه‌های پرداخت ژرکا",
+      "required": [
+        "storeName"
+      ],
+      "properties": {
+        "storeName": {
+          "type": "string",
+          "label": "نام فروشگاه",
+          "description": "عنوان رسمی فروشگاه و برند",
+          "minLength": 1
+        },
+        "announcementText": {
+          "type": "string",
+          "label": "متن نوار اطلاعیه",
+          "description": "پیام نمایش‌داده‌شده در نوار بالای سایت"
+        },
+        "supportPhone": {
+          "type": "string",
+          "label": "تلفن پشتیبانی",
+          "description": "شماره تماس پشتیبانی مشتریان"
+        },
+        "supportEmail": {
+          "type": "string",
+          "label": "ایمیل پشتیبانی",
+          "description": "نشانی ایمیل رسمی پشتیبانی"
+        },
+        "studioAddress": {
+          "type": "string",
+          "label": "نشانی گالری",
+          "description": "نشانی حضوری استودیو و گالری ژرکا"
+        },
+        "freeShippingThreshold": {
+          "type": "number",
+          "label": "حداقل خرید ارسال رایگان",
+          "description": "حداقل مبلغ سبد خرید برای ارسال رایگان به تومان"
+        },
+        "onlineGateway": {
+          "type": "boolean",
+          "label": "درگاه پرداخت آنلاین",
+          "description": "فعال‌سازی پرداخت اینترنتی شاپرک",
+          "default": true
+        },
+        "cardToCard": {
+          "type": "boolean",
+          "label": "پرداخت کارت‌به‌کارت",
+          "description": "فعال‌سازی روش ثبت فیش کارت‌به‌کارت",
+          "default": true
+        },
+        "codEnabled": {
+          "type": "boolean",
+          "label": "پرداخت در محل",
+          "description": "فعال‌سازی تسویه هنگام تحویل سفارش",
+          "default": false
+        },
+        "giftWrapAvailable": {
+          "type": "boolean",
+          "label": "بسته‌بندی هدیه",
+          "description": "امکان انتخاب بسته‌بندی هدیه امضادار ژرکا",
+          "default": true
+        }
+      }
+    }
+  }
+]

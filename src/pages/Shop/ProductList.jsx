@@ -81,7 +81,7 @@ const CATEGORY_IMAGES = {
 };
 
 /**
- * Editorial Catalog Page with Layered Color Architecture (Jerka Color Refresh):
+ * Editorial Catalog Page with Layered Color Architecture (Ruma Color Refresh):
  * - Deep textured Moss Hero Band with lifestyle imagery and stats
  * - Overlapping category tiles straddling the hero band boundary
  * - Sticky translucent toolbar with search and tactile segmented sort
@@ -347,7 +347,7 @@ export default function ProductList() {
               <div className="relative aspect-5/4 w-full overflow-hidden rounded-2xl border border-cream/20 shadow-2xl">
                 <img
                   src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=900&q=80&auto=format&fit=crop"
-                  alt="فضای نشیمن پاییزی با محصولات دست‌ساز ژرکا"
+                  alt="فضای نشیمن پاییزی با محصولات دست‌ساز روما"
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-moss-950/60 via-transparent to-transparent" />
@@ -840,7 +840,7 @@ export default function ProductList() {
                   نمی‌دانید چه سبکی به فضای خانه‌تان می‌آید؟
                 </h4>
                 <p className="mt-2 text-xs leading-6 text-cream/80">
-                  مشاوره‌ی رایگان چیدمان با طراحان ژرکا؛ هماهنگ با ابعاد و پالت نور خانه شما.
+                  مشاوره‌ی رایگان چیدمان با طراحان روما؛ هماهنگ با ابعاد و پالت نور خانه شما.
                 </p>
                 <Link
                   to={ROUTES.shop}
@@ -924,7 +924,7 @@ export default function ProductList() {
                           <div className="relative aspect-16/9 md:aspect-5/3 w-full overflow-hidden rounded-xl border border-cream/15 shadow-md">
                             <img
                               src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=1000&q=80&auto=format&fit=crop"
-                              alt="نشیمن پاییزی ژرکا"
+                              alt="نشیمن پاییزی روما"
                               className="h-full w-full object-cover"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent" />
@@ -938,7 +938,7 @@ export default function ProductList() {
                       <div className="col-span-full sm:col-span-2 xl:col-span-2 rounded-2xl bg-saffron-mist p-6 border border-saffron/30 flex flex-col justify-between shadow-sm my-2">
                         <div>
                           <Quote size={28} className="fill-saffron text-saffron" />
-                          <p className="mt-2 text-xs font-bold text-brand-900">نکته‌ی چیدمان ژرکا</p>
+                          <p className="mt-2 text-xs font-bold text-brand-900">نکته‌ی چیدمان روما</p>
                           <p className="mt-3 font-heading text-base sm:text-lg font-bold text-espresso leading-7">
                             «قانون سه‌تایی در دکوراسیون: یک بافت طبیعی (چوب یا کتان)، یک متریال دست‌ساز (سفال)
                             و یک فلز با انعکاس گرم مثل برنج یا مس.»
@@ -952,7 +952,7 @@ export default function ProductList() {
                           />
                           <div>
                             <p className="text-xs font-bold text-ink">نگار صادقی</p>
-                            <p className="text-[11px] text-muted">طراح داخلی و مشاور دکوراسیون ژرکا</p>
+                            <p className="text-[11px] text-muted">طراح داخلی و مشاور دکوراسیون روما</p>
                           </div>
                         </div>
                       </div>

@@ -102,8 +102,8 @@ export default defineConfig(async ({ command, mode }) => {
           "offline.html",
         ],
         manifest: {
-          name: pwaConfig.name || "JERKA",
-          short_name: pwaConfig.shortName || "JERKA",
+          name: pwaConfig.name || "RUMA",
+          short_name: pwaConfig.shortName || "RUMA",
           description: pwaConfig.description || "Luxury Storefront",
           theme_color: pwaConfig.themeColor || "#99002e",
           background_color: pwaConfig.backgroundColor || "#ffffff",

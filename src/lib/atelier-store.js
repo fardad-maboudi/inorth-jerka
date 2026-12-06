@@ -8,7 +8,7 @@ import { APP_ID } from '@/api/joorchin';
 import { PRODUCT_MEDIA_FALLBACKS } from '@/lib/product-media';
 import { homeContent } from '@/pages/home.content';
 
-const STORAGE_KEY = `jerka_atelier_v1:${APP_ID || 'default'}`;
+const STORAGE_KEY = `ruma_atelier_v1:${APP_ID || 'default'}`;
 const USER_TOKEN_KEY = `joorchin_user_token:${APP_ID || ''}`;
 
 export const IRAN_PROVINCES_FALLBACK = [
@@ -100,9 +100,9 @@ const INITIAL_USERS = [
     id: 'usr_sara',
     role: 'customer',
     name: 'سارا رادمهر',
-    email: 'sara@jerka.ir',
+    email: 'sara@ruma.ir',
     phone: '+989123456789',
-    password: 'jerka1405',
+    password: 'ruma1405',
     tier: 'طلایی',
     points: 1850,
     walletBalance: 650000,
@@ -121,7 +121,7 @@ const INITIAL_USERS = [
     id: 'usr_admin',
     role: 'admin',
     name: 'فرهاد ستوده',
-    email: 'admin@jerka.ir',
+    email: 'admin@ruma.ir',
     phone: '+989120000000',
     password: 'admin1405',
     tier: 'مدیر ارشد',
@@ -130,13 +130,13 @@ const INITIAL_USERS = [
     nationalCode: '۰۰۶۲۹۱۸۴۵۳',
     city: 'تهران',
     iban: 'IR440120020000008899112233',
-    bio: 'مدیر هنری و سرپرست کارگاه مرکزی ژرکا',
+    bio: 'مدیر هنری و سرپرست کارگاه مرکزی روما',
     joinedAt: 'فروردین ۱۴۰۴',
     newsletter: true,
     smsAlerts: true,
     vipOffers: true,
     rewardCode: 'ATELIER-VIP',
-    adminNote: 'حساب مدیریتی کارگاه و ویترین آنلاین ژرکا',
+    adminNote: 'حساب مدیریتی کارگاه و ویترین آنلاین روما',
   },
   {
     id: 'usr_kaveh',
@@ -144,7 +144,7 @@ const INITIAL_USERS = [
     name: 'کاوه نیک‌پور',
     email: 'kaveh.nik@example.ir',
     phone: '+989128814420',
-    password: 'jerka1405',
+    password: 'ruma1405',
     tier: 'مسی',
     points: 940,
     walletBalance: 150000,
@@ -165,7 +165,7 @@ const INITIAL_USERS = [
     name: 'پریسا بهرامی',
     email: 'parisa.b@example.ir',
     phone: '+989354119022',
-    password: 'jerka1405',
+    password: 'ruma1405',
     tier: 'طلایی',
     points: 2310,
     walletBalance: 420000,
@@ -186,7 +186,7 @@ const INITIAL_USERS = [
     name: 'آرمان شمس',
     email: 'arman.shams@example.ir',
     phone: '+989153207741',
-    password: 'jerka1405',
+    password: 'ruma1405',
     tier: 'نقره‌ای',
     points: 520,
     walletBalance: 0,
@@ -396,7 +396,7 @@ const INITIAL_ORDERS = [
     status: 'shipped',
     paymentStatus: 'paid',
     paymentMethod: 'درگاه آنلاین شاپرک',
-    shippingMethod: 'پیک اختصاصی گالری ژرکا',
+    shippingMethod: 'پیک اختصاصی گالری روما',
     trackingNumber: 'TPX-948201746',
     eta: 'تحویل امروز بازه ۱۶ تا ۲۰',
     currency: 'IRT',
@@ -474,7 +474,7 @@ const INITIAL_ORDERS = [
     status: 'delivered',
     paymentStatus: 'paid',
     paymentMethod: 'درگاه آنلاین شاپرک',
-    shippingMethod: 'پیک اختصاصی گالری ژرکا',
+    shippingMethod: 'پیک اختصاصی گالری روما',
     trackingNumber: 'JRK-DLV-44109',
     eta: 'تحویل شده در ۱۹ آبان ۱۴۰۵',
     currency: 'IRT',
@@ -552,7 +552,7 @@ const INITIAL_ORDERS = [
     status: 'delivered',
     paymentStatus: 'paid',
     paymentMethod: 'درگاه آنلاین شاپرک',
-    shippingMethod: 'پیک اختصاصی گالری ژرکا',
+    shippingMethod: 'پیک اختصاصی گالری روما',
     trackingNumber: 'JRK-DLV-39081',
     eta: 'تحویل شده در ۳۰ مهر ۱۴۰۵',
     currency: 'IRT',
@@ -576,7 +576,7 @@ const INITIAL_ORDERS = [
 const INITIAL_COUPONS = [
   {
     id: 'cpn_1',
-    code: 'JERKA1405',
+    code: 'RUMA1405',
     title: 'تخفیف کلکسیون پاییز و زمستان',
     type: 'percent',
     value: 15,
@@ -607,11 +607,11 @@ const INITIAL_COUPONS = [
 ];
 
 const INITIAL_STORE_SETTINGS = {
-  storeName: 'ژرکا — آتلیه طراحی و خانه',
+  storeName: 'روما — آتلیه طراحی و خانه',
   announcementText: homeContent.announcement.text,
   supportPhone: '۰۲۱-۲۲۶۵۸۴۱۰',
-  supportEmail: 'atelier@jerka.ir',
-  studioAddress: 'تهران، الهیه، خیابان فرشته، پلاک ۲۴، گالری ژرکا',
+  supportEmail: 'atelier@ruma.ir',
+  studioAddress: 'تهران، الهیه، خیابان فرشته، پلاک ۲۴، گالری روما',
   freeShippingThreshold: 5000000,
   onlineGateway: true,
   cardToCard: true,
@@ -837,7 +837,7 @@ export async function verifyOtpCode({ phone, code, name }) {
     signedUser = {
       id: 'usr_' + Math.random().toString(36).slice(2, 9),
       role: 'customer',
-      name: (name && name.trim()) || 'مهمان عزیز ژرکا',
+      name: (name && name.trim()) || 'مهمان عزیز روما',
       email: '',
       phone: canonical,
       password: '',
@@ -924,7 +924,7 @@ export async function registerAccount({ name, phone, email, password }) {
 
   const state = readInitialState();
   if (state.users.some((u) => u.phone === canonicalPhone)) {
-    throw new Error('این شماره موبایل پیش‌تر در ژرکا ثبت شده است. لطفاً از بخش ورود اقدام کنید.');
+    throw new Error('این شماره موبایل پیش‌تر در روما ثبت شده است. لطفاً از بخش ورود اقدام کنید.');
   }
   if (cleanEmail && state.users.some((u) => u.email?.toLowerCase() === cleanEmail)) {
     throw new Error('این ایمیل پیش‌تر ثبت شده است.');
@@ -961,7 +961,7 @@ export async function registerAccount({ name, phone, email, password }) {
     smsAlerts: true,
     vipOffers: true,
     rewardCode: 'WELCOME10',
-    adminNote: 'عضو جدید وب‌سایت ژرکا',
+    adminNote: 'عضو جدید وب‌سایت روما',
   };
 
   commitState((prev) => ({
@@ -1113,7 +1113,7 @@ export function recordCustomerOrder(orderPayload) {
     const order = {
       id: orderPayload.id || `JRK-1405-${Math.floor(9000 + Math.random() * 900)}`,
       userId: ownerId,
-      customerName: orderPayload.customerName || 'مشتری ژرکا',
+      customerName: orderPayload.customerName || 'مشتری روما',
       customerPhone: orderPayload.customerPhone || '',
       city: orderPayload.city || 'تهران',
       addressLine: orderPayload.addressLine || '',
@@ -1122,7 +1122,7 @@ export function recordCustomerOrder(orderPayload) {
       status: 'pending',
       paymentStatus: 'paid',
       paymentMethod: orderPayload.paymentMethod || 'درگاه آنلاین شاپرک',
-      shippingMethod: orderPayload.shippingMethod || 'ارسال استاندارد ژرکا',
+      shippingMethod: orderPayload.shippingMethod || 'ارسال استاندارد روما',
       trackingNumber: '',
       eta: 'در انتظار پردازش کارگاه',
       currency: orderPayload.currency || 'IRT',
@@ -1225,7 +1225,7 @@ export function saveAdminCoupon(couponInput) {
   const record = {
     id,
     code,
-    title: String(couponInput.title || 'کد تخفیف ویژه ژرکا').trim(),
+    title: String(couponInput.title || 'کد تخفیف ویژه روما').trim(),
     type: couponInput.type === 'fixed' ? 'fixed' : 'percent',
     value: Math.max(1, Number(toLatinDigits(couponInput.value)) || 10),
     usedCount: Number(couponInput.usedCount) || 0,

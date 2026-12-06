@@ -1,4 +1,4 @@
-# JERKA (ژرکا) — design.md
+# RUMA (روما) — design.md
 
 Design source of truth for the storefront UI refinement. Agents must read this before touching any UI file.
 Scope: **Home page**, **Product List page (`/shop/products`)**, **Product Detail page (`/shop/productdetail/:id`)**, **Cart page (`/shop/cart`)**, **Cart Drawer overlay**, and the shared components (`Header`, `Footer`, `ProductCard`, `ProductGrid`, `ProductSlider`, `Pagination`).
@@ -24,7 +24,7 @@ Stack (do not change): React 19, Vite 7, Tailwind CSS v4 (`@theme` / `@utility` 
 |---|---|---|
 | **Aurelie** (accessories) | Ivory canvas; sand-tinted tiles; curated blocks with title + link; trending row with arrows; dark espresso footer; seasonal full-bleed banner | Latin-only serif everywhere, centered-everything headings, fake Instagram/UGC |
 | **Brewly** (coffee) | Deep-green contrast band for hero/brand story; trust-icon row; clean product cards with descriptors; warm copper CTAs | Harsh shadows, star ratings unless server sends real data |
-| **Jerka Color Refresh** (Lovable concept) | Rich moss hero band with lifestyle interior visual and stat pills; overlapping category cards; layered sand sidebar; harmonic pastels behind media; mid-grid espresso editorial break & saffron tip card; round copper action buttons | Cluttered icon strips, extraneous wishlist overlays on cards, nested passepartout borders around photos |
+| **Ruma Color Refresh** (Lovable concept) | Rich moss hero band with lifestyle interior visual and stat pills; overlapping category cards; layered sand sidebar; harmonic pastels behind media; mid-grid espresso editorial break & saffron tip card; round copper action buttons | Cluttered icon strips, extraneous wishlist overlays on cards, nested passepartout borders around photos |
 
 Resulting mood: **warm ivory paper + deep espresso ink + burnished copper, with deep pine/moss contrast bands** and earthy terracotta, saffron, and sand accents.
 
@@ -164,7 +164,7 @@ Redesigned based on user reference and Lovable Color Refresh specifications:
   - *Editorial Badges:* Rounded pill badges pinned to top-start (`bg-clay text-white` for sale, `bg-moss-900 text-on-moss` for new, `bg-espresso/90 text-cream` for out of stock).
 - **Buy Box & Details Hierarchy:**
   - *Breadcrumbs:* Clean Persian breadcrumb trail with saffron chevrons (`ChevronLeft size={13}`).
-  - *Eyebrow in Latin serif:* `JERKA ATELIER` (`dir="ltr"`).
+  - *Eyebrow in Latin serif:* `RUMA ATELIER` (`dir="ltr"`).
   - *Heading:* Estedad font, `text-wrap: balance`, zero `tracking-tight`.
   - *Rating:* Saffron star (`fill-saffron text-saffron`) with Persian digits and review count in a warm pill.
   - *Price Card:* Bold Estedad numerals + `تومان`, compare-at price struck through if present, and sale pill.
@@ -183,13 +183,13 @@ Refined based on user screenshot and editorial guidelines:
 - **Cart Drawer (`CartDrawer.jsx`):**
   - *Geometry & Docking:* Anchored to `end-0` (left in RTL), `max-w-[430px] sm:max-w-[450px]`, `bg-card border-s border-line/80 shadow-2xl` with `EASE` slide-in.
   - *Header:* Bold Estedad heading ("سبد خرید") with rounded sand counter chip (`bg-sand/70 text-brand-700 border border-line/60 rounded-full px-2.5 py-0.5 text-xs font-bold`) and tactile circular close button (`size-9 rounded-full bg-sand/40 hover:bg-sand text-muted hover:text-ink active:scale-90 border border-line/50`).
-  - *Value-Add Strip:* Warm sand ribbon with `Truck` icon ("ارسال سریع و بسته‌بندی نفیس ژرکا به سراسر کشور").
+  - *Value-Add Strip:* Warm sand ribbon with `Truck` icon ("ارسال سریع و بسته‌بندی نفیس روما به سراسر کشور").
   - *Item Tiles:* Elevated warm cards (`rounded-2xl bg-paper/50 border border-line/70 hover:border-brand-400/50 hover:bg-card p-3`). Rounded thumbnail with smooth scale hover (`rounded-xl overflow-hidden bg-sand/35 border border-line/60`).
   - *Item Stepper:* Organic pill stepper (`rounded-xl border border-line/80 bg-card p-0.5 shadow-2xs`) with tactile plus/minus buttons (`size-6 sm:size-7 rounded-lg active:scale-90`) and Persian bold digits.
   - *Item Trash:* Tactile soft button with hover red state (`size-7 rounded-lg text-muted/70 hover:text-state-error-ink hover:bg-rose-50 active:scale-90`).
   - *Footer:* Elevated white card footer (`border-t border-line/80 bg-card p-5 sm:p-6 shadow-lg space-y-4`). Total formatted with `formatMoney` and Persian numerals. Two tactile action buttons: "مشاهده سبد" (`btn-outline rounded-2xl py-3 active:scale-[0.98]`) on start (right in RTL) and "تسویه حساب" (`btn-primary rounded-2xl py-3 bg-espresso hover:bg-brand-600 text-cream active:scale-[0.98]`) on end (left in RTL). Reassurance strip at bottom ("ضمانت اصالت و امکان بازگشت ۷ روزه سفارش").
 - **Cart Page (`Cart.jsx`):**
-  - *Hero & Breadcrumbs:* Saffron chevron breadcrumbs (`خانه` > `فروشگاه` > `سبد خرید`), Latin serif eyebrow (`JERKA SHOPPING BAG`), Estedad H1 without `tracking-tight`, count summary, and quick "خالی کردن سبد" action.
+  - *Hero & Breadcrumbs:* Saffron chevron breadcrumbs (`خانه` > `فروشگاه` > `سبد خرید`), Latin serif eyebrow (`RUMA SHOPPING BAG`), Estedad H1 without `tracking-tight`, count summary, and quick "خالی کردن سبد" action.
   - *2-Column Layout:* Responsive grid on desktop (`grid lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_420px] gap-8`).
   - *Main Column:* Spacious item cards (`rounded-3xl bg-card border border-line/70 p-4 sm:p-6 shadow-xs`) with enlarged rounded photo, bold title, unit price, stock badge ("آماده ارسال"), tactile pill stepper, bold Persian line total, and delete action. Bottom assurance row with 3 warm sand tiles (ShieldCheck, Truck, RefreshCcw).
   - *Order Summary Column:* Sticky sidebar (`rounded-3xl bg-sand/40 border border-line/70 p-6 sm:p-7 shadow-sm space-y-6 lg:sticky lg:top-28`). Rounded coupon code box with "اعمال کد" button and active tag pill. Dotted separator (`rule-dots`). Cost breakdown (`dl`) with subtotal, discounts in terracotta (`text-clay`), taxes, and final total in bold Estedad digits. Primary checkout CTA (`btn-primary w-full rounded-2xl py-4 font-bold text-base bg-espresso hover:bg-brand-600`) with arrow.

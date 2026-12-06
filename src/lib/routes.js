@@ -1,5 +1,5 @@
 /**
- * JERKA route table — DERIVED from the page files by the same pageRoutePath
+ * RUMA route table — DERIVED from the page files by the same pageRoutePath
  * the platform entry uses (src/lib/page-routes.js), so a hand-typed path can
  * never drift from the mounted route (the /shop/order-success vs
  * /shop/ordersuccess class of bug — see be/core scaffold routes.ts).
@@ -22,7 +22,7 @@ const ACCOUNT_PAGE_FILES = {
 
 function routeOf(file) {
   const path = pageRoutePath(file);
-  if (!path) throw new Error(`jerka routes: ${file} is not a routable page`);
+  if (!path) throw new Error(`ruma routes: ${file} is not a routable page`);
   return path;
 }
 

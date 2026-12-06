@@ -80,7 +80,7 @@ function Hero() {
           <source srcSet={heroBannerWebp} type="image/webp" />
           <img
             src={heroBannerWebp}
-            alt="ژرکا"
+            alt="روما"
             fetchPriority="high"
             width={1920}
             height={1080}
@@ -239,7 +239,7 @@ function CategoryTiles() {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center text-brand-700/40 font-display text-sm tracking-widest">
-                        JERKA
+                        RUMA
                       </div>
                     )}
                   </div>
@@ -476,7 +476,7 @@ function BrandStory() {
           <div className="relative aspect-4/5 overflow-hidden rounded-[2px] bg-moss-950">
             <img
               src={content.image}
-              alt="بوتیک و استودیوی ژرکا"
+              alt="بوتیک و استودیوی روما"
               loading="lazy"
               width={800}
               height={1000}
@@ -540,7 +540,7 @@ function SeasonBanner() {
       {/* Background imagery */}
       <img
         src={content.image}
-        alt="کالکشن فصلی ژرکا"
+        alt="کالکشن فصلی روما"
         loading="lazy"
         width={1920}
         height={600}

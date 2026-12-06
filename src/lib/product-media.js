@@ -1,5 +1,5 @@
 /**
- * Curated editorial product photography catalog for JERKA.
+ * Curated editorial product photography catalog for RUMA.
  * Provides high-resolution Unsplash photography with secondary hover images
  * when products lack photography or use interim seed SVGs.
  */

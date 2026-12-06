@@ -132,7 +132,7 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
   if (!images.length) {
     return (
       <div className="flex aspect-4/5 w-full items-center justify-center rounded-2xl border border-line bg-sand/50">
-        <span className="font-display text-4xl tracking-[0.35em] text-brand-700/40">JERKA</span>
+        <span className="font-display text-4xl tracking-[0.35em] text-brand-700/40">RUMA</span>
       </div>
     );
   }
@@ -436,7 +436,7 @@ export default function ProductDetail() {
     error,
     isLoading,
   } = useQuery({
-    queryKey: ['jerka', 'product', id],
+    queryKey: ['ruma', 'product', id],
     queryFn: () => getProduct(id),
     staleTime: 60 * 1000,
   });
@@ -566,7 +566,7 @@ function LoadedProduct({ product }) {
       openDrawer();
       setTimeout(() => setAdded(false), 1800);
     } catch (err) {
-      console.error('[jerka] add to cart failed:', err?.message || err);
+      console.error('[ruma] add to cart failed:', err?.message || err);
     } finally {
       setAdding(false);
     }
@@ -646,7 +646,7 @@ function LoadedProduct({ product }) {
           <div>
             {/* Atelier Eyebrow */}
             <motion.p variants={fadeUp} className="eyebrow" dir="ltr">
-              JERKA ATELIER
+              RUMA ATELIER
             </motion.p>
 
             {/* Title: Estedad font, balanced wrap, strictly NO tracking-tight */}
@@ -845,12 +845,12 @@ function LoadedProduct({ product }) {
               <Accordion title="جزئیات و مشخصات کامل کالا" defaultOpen icon={Sparkles}>
                 <p>{product.description || 'توضیحات تکمیلی برای این کالا ثبت نشده است.'}</p>
               </Accordion>
-              <Accordion title="ارسال و بسته‌بندی ویژه ژرکا" icon={Truck}>
-                سفارش‌های ثبت‌شده حداکثر ظرف ۲۴ الی ۴۸ ساعت کاری در بسته‌بندی ایمن و اختصاصی ژرکا آماده‌سازی
+              <Accordion title="ارسال و بسته‌بندی ویژه روما" icon={Truck}>
+                سفارش‌های ثبت‌شده حداکثر ظرف ۲۴ الی ۴۸ ساعت کاری در بسته‌بندی ایمن و اختصاصی روما آماده‌سازی
                 و ارسال می‌شوند. برای سفارش‌های بالای ۱ میلیون تومان، ارسال در سراسر کشور رایگان خواهد بود.
               </Accordion>
               <Accordion title="ضمانت اصالت و بازگشت ۷ روزه" icon={ShieldCheck}>
-                تمام کالاهای ارائه‌شده در ژرکا دارای ضمانت اصالت فیزیکی هستند. در صورت مغایرت یا وجود هرگونه
+                تمام کالاهای ارائه‌شده در روما دارای ضمانت اصالت فیزیکی هستند. در صورت مغایرت یا وجود هرگونه
                 ایراد، تا ۷ روز پس از تحویل امکان بازگشت کامل وجه یا تعویض کالا برای خریدار محترم فراهم است.
               </Accordion>
             </motion.div>
@@ -866,7 +866,7 @@ function LoadedProduct({ product }) {
           </span>
           <div>
             <h4 className="font-heading font-bold text-base sm:text-lg">نیاز به مشاوره در خرید دارید؟</h4>
-            <p className="text-xs sm:text-sm text-cream/80 mt-0.5">کارشناسان ژرکا آماده راهنمایی شما در انتخاب بهترین محصول هستند.</p>
+            <p className="text-xs sm:text-sm text-cream/80 mt-0.5">کارشناسان روما آماده راهنمایی شما در انتخاب بهترین محصول هستند.</p>
           </div>
         </div>
         <Link
@@ -905,7 +905,7 @@ function useRelated(product) {
   const categoryId = product?.categoryId;
   const enabled = Boolean(product);
   return useQuery({
-    queryKey: ['jerka', 'related', categoryId ?? product?._id ?? product?.id].filter(Boolean),
+    queryKey: ['ruma', 'related', categoryId ?? product?._id ?? product?.id].filter(Boolean),
     queryFn: () =>
       searchProducts({ categoryId: categoryId || undefined, limit: 8 }).catch(() => ({ items: [] })),
     enabled,

@@ -1,7 +1,7 @@
-# JERKA — ژرکا
+# RUMA — روما
 
 A standalone, hand-crafted luxury ecommerce storefront built on the Joorchin
-generated-site stack. JERKA is a **fork of the platform template
+generated-site stack. RUMA is a **fork of the platform template
 (`be/vps/generated-site/`) that is deliberately outside the platform sync
 loop**: it owns its files, its design system, and its tooling. Nothing under
 `be/vps` knows about it, and nothing Joorchin-owned is duplicated or modified.
@@ -38,7 +38,7 @@ Production build: `pnpm build` (PWA service worker included). Lint: `pnpm lint`.
   on published sites nginx/ingress does the same — no API base URL env var.
 - `src/api/joorchin.js` — platform helper (entity + plugin-data CRUD, Persian
   toast for owner-actionable errors like plugin-not-installed).
-- `src/api/plugins/ecommerce.js` — JERKA's copy of the platform scaffold's
+- `src/api/plugins/ecommerce.js` — RUMA's copy of the platform scaffold's
   ecommerce client: catalog search/facets, server-owned cart (`x-cart-session`
   guest sessions), coupons, delivery methods, checkout → payment → confirm,
   order tracking. **The browser never computes money** — the server reprices
@@ -48,9 +48,9 @@ Production build: `pnpm build` (PWA service worker included). Lint: `pnpm lint`.
 
 ## Ownership boundary (read before editing)
 
-JERKA started as a copy of `be/vps/generated-site/` and was then **cut loose**:
+RUMA started as a copy of `be/vps/generated-site/` and was then **cut loose**:
 
-- **JERKA owns:** everything under `src/pages/**`, `src/components/**` (Layout,
+- **RUMA owns:** everything under `src/pages/**`, `src/components/**` (Layout,
   CartDrawer, ProductCard, ProductGrid, Reveal), `src/theme.css` design tokens
   (appended to `src/index.css` after the template's default `@theme` — same
   merge mechanism as the platform's per-app `set_theme`), `src/api/plugins/`,
@@ -82,9 +82,9 @@ never hardcode a path literal (use `src/lib/routes.js`):
 
 ## Notes
 
-- `todos/JERKA_STANDALONE_ECOMMERCE_SITE_TODO.md` is the plan this
+- `todos/RUMA_STANDALONE_ECOMMERCE_SITE_TODO.md` is the plan this
   implementation followed (guardrails, phases, done-when criteria).
-- The design system lives in `src/index.css` (search for "JERKA design
+- The design system lives in `src/index.css` (search for "RUMA design
   system"): brand/neutral ramps, paper/espresso/line surfaces, `btn-primary`,
   `btn-outline`, `eyebrow`, `link-underline`, marquee + hover-zoom motion.
 - `src/sections/**` (booking scaffolds) is carried over from the template but

@@ -50,7 +50,7 @@ const MEMBER_PILLARS = [
   {
     icon: Sparkles,
     title: 'دسترسی پیش از موعد به کلکسیون‌ها',
-    text: 'اعضای ژرکا پیش از رونمایی عمومی، آثار دست‌ساز فصل تازه را مشاهده و رزرو می‌کنند.',
+    text: 'اعضای روما پیش از رونمایی عمومی، آثار دست‌ساز فصل تازه را مشاهده و رزرو می‌کنند.',
   },
   {
     icon: MapPin,
@@ -305,7 +305,7 @@ export default function Login() {
             <li aria-hidden className="text-saffron">
               <ChevronLeft size={13} />
             </li>
-            <li className="font-semibold text-ink">ورود و عضویت در ژرکا</li>
+            <li className="font-semibold text-ink">ورود و عضویت در روما</li>
           </ol>
         </nav>
 
@@ -313,7 +313,7 @@ export default function Login() {
           {/* Editorial Moss Atelier Column */}
           <motion.section
             {...cardMotion}
-            aria-label="معرفی باشگاه اعضای ژرکا"
+            aria-label="معرفی باشگاه اعضای روما"
             className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-moss-band p-7 sm:p-10 md:p-12 text-on-moss shadow-md"
           >
             {/* Subtle editorial background photograph */}
@@ -333,16 +333,16 @@ export default function Login() {
               <div className="inline-flex items-center gap-2 rounded-full border border-on-moss/15 bg-on-moss/8 px-3.5 py-1.5 backdrop-blur-xs">
                 <Sparkles size={13} className="text-saffron" />
                 <span className="eyebrow text-saffron!" dir="ltr">
-                  JERKA MEMBER ATELIER
+                  RUMA MEMBER ATELIER
                 </span>
               </div>
 
               <h1 className="mt-6 font-heading text-2xl sm:text-3xl md:text-4xl font-bold leading-[1.38] text-on-moss text-balance">
-                به خانه‌ی طراحی، مکث و اصالت ژرکا خوش آمدید.
+                به خانه‌ی طراحی، مکث و اصالت روما خوش آمدید.
               </h1>
 
               <p className="mt-4 max-w-lg text-sm sm:text-base leading-8 text-on-moss/80">
-                با ورود به حساب کاربری ژرکا، تمام سفارش‌های دست‌ساز، نشانی‌های منتخب و امتیازهای باشگاه مشتریان شما در فضایی آرام و یکپارچه در دسترس خواهد بود.
+                با ورود به حساب کاربری روما، تمام سفارش‌های دست‌ساز، نشانی‌های منتخب و امتیازهای باشگاه مشتریان شما در فضایی آرام و یکپارچه در دسترس خواهد بود.
               </p>
 
               <div className="mt-9 space-y-4 border-t border-on-moss/12 pt-8">
@@ -398,11 +398,11 @@ export default function Login() {
                         {currentUser.name?.slice(0, 1) || 'ژ'}
                       </span>
                       <div>
-                        <p className="text-xs text-muted">نشست فعال شما در ژرکا</p>
+                        <p className="text-xs text-muted">نشست فعال شما در روما</p>
                         <p className="font-heading text-sm sm:text-base font-bold text-ink">
                           {currentUser.name}
                           <span className="ms-2 rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-medium text-brand-800">
-                            {currentUser.role === 'admin' ? 'مدیر ارشد' : `عضو ${currentUser.tier || 'ژرکا'}`}
+                            {currentUser.role === 'admin' ? 'مدیر ارشد' : `عضو ${currentUser.tier || 'روما'}`}
                           </span>
                         </p>
                       </div>
@@ -444,7 +444,7 @@ export default function Login() {
                 <h2 className="mt-2 font-heading text-2xl sm:text-3xl font-bold text-ink text-balance">
                   {activeTab === 'register'
                     ? 'ایجاد حساب کاربری تازه'
-                    : 'ورود به حساب کاربری ژرکا'}
+                    : 'ورود به حساب کاربری روما'}
                 </h2>
                 <p className="mt-1.5 text-xs sm:text-sm text-muted">
                   {activeTab === 'otp' &&
@@ -452,7 +452,7 @@ export default function Login() {
                   {activeTab === 'password' &&
                     'با شماره موبایل یا پست الکترونیک و رمز عبور خود وارد شوید.'}
                   {activeTab === 'register' &&
-                    'اطلاعات خود را ثبت کنید و به جمع اعضای باشگاه مشتریان ژرکا بپیوندید.'}
+                    'اطلاعات خود را ثبت کنید و به جمع اعضای باشگاه مشتریان روما بپیوندید.'}
                 </p>
               </div>
 
@@ -613,7 +613,7 @@ export default function Login() {
                       {otpMeta?.previewCode && (
                         <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-saffron/40 bg-saffron-mist px-4 py-3 text-xs text-ink">
                           <div>
-                            <span className="font-semibold text-brand-800">پیش‌نمایش پیامک ژرکا: </span>
+                            <span className="font-semibold text-brand-800">پیش‌نمایش پیامک روما: </span>
                             <span>کد تأیید آزمایشی شما </span>
                             <strong className="mx-1 rounded-lg bg-card px-2 py-0.5 font-heading text-sm text-espresso border border-line">
                               {formatNumber(otpMeta.previewCode)}
@@ -712,7 +712,7 @@ export default function Login() {
                       autoComplete="username"
                       value={identifier}
                       onChange={(e) => setIdentifier(e.target.value)}
-                      placeholder="sara@jerka.ir / 09123456789"
+                      placeholder="sara@ruma.ir / 09123456789"
                       className="w-full rounded-2xl border border-line bg-paper/60 px-4 py-3.5 text-left text-sm text-ink placeholder:text-muted/55 transition-colors focus:border-brand-600 focus:bg-card"
                     />
                   </label>
@@ -755,12 +755,12 @@ export default function Login() {
 
                   <div className="rounded-2xl border border-line/70 bg-sand/35 px-3.5 py-2.5 text-[11px] leading-6 text-muted">
                     <span>نمونه حساب مشتری: </span>
-                    <code className="font-mono text-ink" dir="ltr">sara@jerka.ir</code>
+                    <code className="font-mono text-ink" dir="ltr">sara@ruma.ir</code>
                     <span> با رمز </span>
-                    <code className="font-mono text-ink" dir="ltr">jerka1405</code>
+                    <code className="font-mono text-ink" dir="ltr">ruma1405</code>
                     <span className="mx-1.5">|</span>
                     <span>مدیر: </span>
-                    <code className="font-mono text-ink" dir="ltr">admin@jerka.ir</code>
+                    <code className="font-mono text-ink" dir="ltr">admin@ruma.ir</code>
                     <span> با رمز </span>
                     <code className="font-mono text-ink" dir="ltr">admin1405</code>
                   </div>
@@ -777,7 +777,7 @@ export default function Login() {
                       </>
                     ) : (
                       <>
-                        <span>ورود به حساب ژرکا</span>
+                        <span>ورود به حساب روما</span>
                         <ArrowLeft size={16} strokeWidth={2} />
                       </>
                     )}

@@ -13,7 +13,7 @@ import EnamadSeal from '@/seo/EnamadSeal';
 const NAV_LINKS = [
   { to: ROUTES.home, label: 'صفحه اصلی' },
   { to: ROUTES.shop, label: 'فروشگاه' },
-  { to: '/#story', label: 'داستان ژرکا', hash: true },
+  { to: '/#story', label: 'داستان روما', hash: true },
   { to: ROUTES.profile, label: 'حساب کاربری' },
   { to: ROUTES.admin, label: 'پنل مدیریت' },
 ];
@@ -23,21 +23,21 @@ function Wordmark({ tone = 'dark' }) {
     <Link
       to={ROUTES.home}
       className="group flex flex-col items-center leading-none text-center"
-      aria-label="ژرکا — صفحه اصلی"
+      aria-label="روما — صفحه اصلی"
     >
       <span
         className={`font-heading text-2xl md:text-2.5xl font-bold tracking-tight transition-colors ${
           tone === 'light' ? 'text-on-espresso' : 'text-ink'
         } group-hover:text-brand-600`}
       >
-        ژرکا
+        روما
       </span>
       <span
         className={`mt-1 font-display text-[10px] tracking-[0.45em] transition-colors ${
           tone === 'light' ? 'text-neutral-400' : 'text-muted'
         } group-hover:text-brand-600`}
       >
-        JERKA
+        RUMA
       </span>
     </Link>
   );
@@ -137,7 +137,7 @@ function Header({ drawer }) {
                 className="flex items-center gap-2 rounded-full border border-line/80 bg-sand/75 py-1.5 ps-2 pe-3.5 text-xs sm:text-sm font-heading font-bold text-ink transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-brand-600 hover:bg-sand active:scale-95"
               >
                 <span className="grid size-6 place-items-center rounded-full bg-brand-600 text-[11px] font-bold text-cream">
-                  {currentUser.name?.slice(0, 1) || 'ژ'}
+                  {currentUser.name?.slice(0, 1) || 'ر'}
                 </span>
                 <span className="hidden sm:inline max-w-28 truncate leading-none">
                   {currentUser.name}
@@ -146,7 +146,7 @@ function Header({ drawer }) {
             ) : (
               <Link
                 to={ROUTES.login}
-                aria-label="ورود یا ثبت‌نام در ژرکا"
+                aria-label="ورود یا ثبت‌نام در روما"
                 className="flex items-center gap-1.5 rounded-full border border-line/80 bg-card/85 py-2 px-3 sm:py-2.5 sm:px-3.5 text-xs sm:text-sm font-heading font-bold text-ink backdrop-blur-xs transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-brand-600 hover:text-brand-700 active:scale-95"
               >
                 <User size={15} strokeWidth={1.9} className="text-brand-600" />
@@ -219,7 +219,7 @@ function Header({ drawer }) {
                     onClick={() => setMenuOpen(false)}
                     className="block py-3 text-sm font-bold text-brand-700"
                   >
-                    {isAuthenticated ? 'مدیریت نشست / تغییر حساب' : 'ورود و ثبت‌نام در ژرکا'}
+                    {isAuthenticated ? 'مدیریت نشست / تغییر حساب' : 'ورود و ثبت‌نام در روما'}
                   </Link>
                 </li>
               </ul>
@@ -257,7 +257,7 @@ function Footer() {
       ],
     },
     {
-      title: 'ژرکا',
+      title: 'روما',
       links: [
         { label: 'داستان ما', to: '/#story', hash: true },
         { label: 'هنرمندان', to: '/#story', hash: true },
@@ -284,7 +284,7 @@ function Footer() {
           {/* Right (start): Eyebrow + Heading */}
           <div className="text-start">
             <span className="text-[#d49a62] text-xs sm:text-sm font-medium tracking-normal">
-              خبرنامه‌ی ژرکا
+              خبرنامه‌ی روما
             </span>
             <h2 className="mt-2.5 font-heading text-xl sm:text-2xl md:text-3xl lg:text-[1.95rem] font-bold text-white leading-snug">
               اولین نفری باشید که مجموعه‌ی تازه را می‌بیند.
@@ -366,10 +366,10 @@ function Footer() {
           ))}
         </div>
 
-        {/* Bottom Giant Watermark "JERKA" */}
+        {/* Bottom Giant Watermark "RUMA" */}
         <div className="relative mt-8 sm:mt-12 -mb-4 sm:-mb-8 md:-mb-12 lg:-mb-14 select-none pointer-events-none overflow-hidden text-center">
           <span className="block font-display text-[5.5rem] sm:text-[9.5rem] md:text-[13.5rem] lg:text-[17rem] xl:text-[20rem] font-bold tracking-[0.04em] leading-none text-white/[0.04] uppercase">
-            JERKA
+            RUMA
           </span>
         </div>
       </div>
@@ -377,11 +377,11 @@ function Footer() {
       {/* Subtle Trust & Copyright strip */}
       <div className="relative z-10 border-t border-white/5 py-5 text-xs text-neutral-400/50">
         <div className="container-max flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start">
-          <p>© {year.toLocaleString('fa-IR', { useGrouping: false })} ژرکا — تمام حقوق محفوظ است.</p>
+          <p>© {year.toLocaleString('fa-IR', { useGrouping: false })} روما — تمام حقوق محفوظ است.</p>
           <div className="flex items-center gap-6">
             <EnamadSeal />
             <span className="font-display tracking-[0.25em] text-[10px] text-neutral-400/40">
-              JERKA · CRAFTED WITH CARE
+              RUMA · CRAFTED WITH CARE
             </span>
           </div>
         </div>

@@ -323,7 +323,7 @@ export default function Admin() {
       compareAtPrice: '',
       stock: '8',
       color: 'کرم',
-      material: 'ساخت دست در کارگاه ژرکا',
+      material: 'ساخت دست در کارگاه روما',
       image: STUDIO_MEDIA_PRESETS[0].url,
       active: true,
       isNew: true,
@@ -373,7 +373,7 @@ export default function Admin() {
       }).catch(() => {});
     }
     setProductModalOpen(false);
-    notify(isEdit ? 'مشخصات محصول به‌روزرسانی شد.' : 'محصول جدید به ویترین ژرکا افزوده شد.');
+    notify(isEdit ? 'مشخصات محصول به‌روزرسانی شد.' : 'محصول جدید به ویترین روما افزوده شد.');
   }
 
   function handleRemoveProduct(prod) {
@@ -474,7 +474,7 @@ export default function Admin() {
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-heading text-lg font-bold text-on-espresso">ژرکا</span>
+                <span className="font-heading text-lg font-bold text-on-espresso">روما</span>
                 <span className="rounded-full bg-saffron/20 px-2 py-0.5 font-heading text-[10px] font-bold text-saffron">
                   مدیریت
                 </span>
@@ -718,7 +718,7 @@ export default function Admin() {
                   <div>
                     <div className="inline-flex items-center gap-1.5 text-xs font-medium text-saffron">
                       <Sparkles size={14} />
-                      <span>گزارش لحظه‌ای کارگاه و ویترین آنلاین ژرکا</span>
+                      <span>گزارش لحظه‌ای کارگاه و ویترین آنلاین روما</span>
                     </div>
                     <h2 className="mt-2 font-heading text-xl sm:text-2xl md:text-3xl font-bold text-on-moss text-balance">
                       فروش کلکسیون پاییز ۱۸٫۴٪ بالاتر از هدف ماهانه است.
@@ -866,7 +866,7 @@ export default function Admin() {
                         margin={{ top: 10, right: 12, left: 4, bottom: 0 }}
                       >
                         <defs>
-                          <linearGradient id="jerkaCopperFill" x1="0" y1="0" x2="0" y2="1">
+                          <linearGradient id="rumaCopperFill" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="5%" stopColor="#a05c2c" stopOpacity={0.32} />
                             <stop offset="95%" stopColor="#a05c2c" stopOpacity={0.02} />
                           </linearGradient>
@@ -892,7 +892,7 @@ export default function Admin() {
                           stroke="#a05c2c"
                           strokeWidth={2.6}
                           fillOpacity={1}
-                          fill="url(#jerkaCopperFill)"
+                          fill="url(#rumaCopperFill)"
                         />
                       </AreaChart>
                     </ResponsiveContainer>
@@ -903,7 +903,7 @@ export default function Admin() {
                 <section className="flex flex-col justify-between rounded-3xl border border-line/70 bg-card p-5 sm:p-7 shadow-xs">
                   <div>
                     <h3 className="font-heading text-base sm:text-lg font-bold text-ink">
-                      سهم فروش دسته‌بندی‌های ژرکا
+                      سهم فروش دسته‌بندی‌های روما
                     </h3>
                     <p className="mt-0.5 text-xs text-muted">
                       محبوب‌ترین گروه‌های کالایی در ۳۰ روز گذشته
@@ -1468,7 +1468,7 @@ export default function Admin() {
                     مدیریت کدهای تخفیف
                   </h2>
                   <p className="mt-1 text-xs text-muted">
-                    تعریف کدهای کمپین فصلی و هدیه اعضای باشگاه مشتریان ژرکا
+                    تعریف کدهای کمپین فصلی و هدیه اعضای باشگاه مشتریان روما
                   </p>
                 </div>
 
@@ -1665,7 +1665,7 @@ export default function Admin() {
                     },
                     {
                       key: 'giftWrapAvailable',
-                      label: 'بسته‌بندی هدیه امضادار ژرکا در مرحله تسویه‌حساب',
+                      label: 'بسته‌بندی هدیه امضادار روما در مرحله تسویه‌حساب',
                     },
                   ].map((item) => (
                     <div
@@ -1886,10 +1886,10 @@ export default function Admin() {
               <div className="flex items-center justify-between border-b border-line pb-4 mb-6">
                 <div>
                   <span className="eyebrow" dir="ltr">
-                    JERKA CATALOG STUDIO
+                    RUMA CATALOG STUDIO
                   </span>
                   <h3 className="mt-1 font-heading text-lg sm:text-xl font-bold text-ink">
-                    {productDraft._id ? 'ویرایش اثر در ویترین' : 'افزودن اثر تازه به ویترین ژرکا'}
+                    {productDraft._id ? 'ویرایش اثر در ویترین' : 'افزودن اثر تازه به ویترین روما'}
                   </h3>
                 </div>
                 <button
@@ -2047,7 +2047,7 @@ export default function Admin() {
                 <div className="rounded-3xl border border-line/70 bg-sand/50 p-4 flex flex-col justify-between">
                   <div>
                     <span className="block text-[11px] font-heading font-bold text-muted mb-3">
-                      پیش‌نمایش کارت در ویترین ژرکا
+                      پیش‌نمایش کارت در ویترین روما
                     </span>
                     <div className="rounded-3xl border border-line/70 bg-card p-3 shadow-xs">
                       <div className="relative aspect-4/5 overflow-hidden rounded-2xl bg-sand">
@@ -2153,7 +2153,7 @@ export default function Admin() {
 
               <label className="block">
                 <span className="mb-1.5 block text-xs font-medium text-ink">
-                  سطح عضویت باشگاه مشتریان ژرکا
+                  سطح عضویت باشگاه مشتریان روما
                 </span>
                 <select
                   value={selectedCustomer.tier || 'نقره‌ای'}

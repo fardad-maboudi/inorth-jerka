@@ -3,8 +3,8 @@ import { pwaConfig } from '../config/pwa';
 
 /** Default SEO + OG tags for generated apps. Agent should customize title/description. */
 export function SeoHead({
-  title = 'My Site',
-  description = 'Built with Joorchin',
+  title = 'روما | RUMA',
+  description = 'روما — بوتیک مدرن؛ انتخابی از بهترین‌ها برای سبک زندگی شما.',
   ogImage,
   canonical,
 }) {

@@ -13,7 +13,7 @@ import { EASE } from '@/lib/motion';
 function MediaFallback({ title }) {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-sand p-4 text-center">
-      <span className="font-display text-2xl tracking-[0.35em] text-brand-700/40">JERKA</span>
+      <span className="font-display text-2xl tracking-[0.35em] text-brand-700/40">RUMA</span>
       {title && (
         <span className="max-w-[85%] truncate text-xs text-muted" dir="rtl">
           {title}
@@ -119,7 +119,7 @@ export default function ProductCard({ product, index = 0, priority = false }) {
       setTimeout(() => setAdded(false), 1600);
       openDrawer();
     } catch (err) {
-      console.error('[jerka] add to cart failed:', err?.message || err);
+      console.error('[ruma] add to cart failed:', err?.message || err);
     } finally {
       setAdding(false);
     }

@@ -1,5 +1,5 @@
 /**
- * JERKA is a standalone site — this manifest is owned here, not synced from the
+ * RUMA is a standalone site — this manifest is owned here, not synced from the
  * platform. The ecommerce plugin activates the platform CartProvider in App.jsx;
  * i18n stays off (the storefront is Persian-first, copy is hardcoded fa).
  */

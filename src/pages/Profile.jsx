@@ -450,7 +450,7 @@ export default function Profile() {
               </div>
               <div>
                 <p className="eyebrow text-saffron!" dir="ltr">
-                  JERKA CLIENTELE · PRIVATE ACCOUNT
+                  RUMA CLIENTELE · PRIVATE ACCOUNT
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
                   <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-on-moss text-balance">
@@ -458,7 +458,7 @@ export default function Profile() {
                   </h1>
                   <span className="inline-flex items-center gap-1 rounded-full border border-saffron/40 bg-saffron/15 px-3 py-1 font-heading text-xs font-bold text-saffron">
                     <Award size={13} />
-                    <span>عضو {user.tier || 'ژرکا'}</span>
+                    <span>عضو {user.tier || 'روما'}</span>
                   </span>
                 </div>
                 <p className="mt-1.5 text-xs sm:text-sm text-on-moss/70">
@@ -592,7 +592,7 @@ export default function Profile() {
               نیاز به راهنمایی برای هماهنگی رنگ و بافت با فضای خانه‌تان دارید؟
             </h3>
             <p className="mt-2 text-xs leading-6 text-cream/85">
-              طراحان داخلی آتلیه ژرکا به صورت رایگان برای اعضای باشگاه پیشنهاد اختصاصی آماده می‌کنند.
+              طراحان داخلی آتلیه روما به صورت رایگان برای اعضای باشگاه پیشنهاد اختصاصی آماده می‌کنند.
             </p>
             <Link
               to={ROUTES.shop}
@@ -719,7 +719,7 @@ export default function Profile() {
                   <div className="max-w-lg">
                     <div className="inline-flex items-center gap-1.5 text-xs font-medium text-saffron">
                       <Wallet size={15} />
-                      <span>باشگاه وفاداری مشتریان ژرکا</span>
+                      <span>باشگاه وفاداری مشتریان روما</span>
                     </div>
                     <h3 className="mt-2 font-heading text-xl font-bold text-on-espresso text-balance">
                       کد هدیه اختصاصی فصل شما فعال است
@@ -733,12 +733,12 @@ export default function Profile() {
                     <div className="rounded-2xl border border-on-espresso/15 bg-on-espresso/8 px-4 py-3 text-center">
                       <span className="block text-[10px] text-on-espresso/60">کد اختصاصی عضویت</span>
                       <strong className="mt-0.5 block font-mono text-sm font-bold text-saffron" dir="ltr">
-                        {user.rewardCode || 'JERKA1405'}
+                        {user.rewardCode || 'RUMA1405'}
                       </strong>
                     </div>
                     <button
                       type="button"
-                      onClick={() => copyText('reward', user.rewardCode || 'JERKA1405')}
+                      onClick={() => copyText('reward', user.rewardCode || 'RUMA1405')}
                       className="inline-flex items-center gap-1.5 rounded-2xl bg-brand-600 px-4 py-3.5 font-heading text-xs font-bold text-cream transition-colors hover:bg-brand-700 active:scale-95 cursor-pointer"
                     >
                       {copiedKey === 'reward' ? (
@@ -857,7 +857,7 @@ export default function Profile() {
 
                   <div className="mt-4 flex items-center gap-2 text-[11px] text-muted">
                     <ShieldCheck size={14} className="text-brand-600 shrink-0" />
-                    <span>اطلاعات هویتی و بانکی شما نزد ژرکا محرمانه است.</span>
+                    <span>اطلاعات هویتی و بانکی شما نزد روما محرمانه است.</span>
                   </div>
                 </div>
               </div>
@@ -918,7 +918,7 @@ export default function Profile() {
                     to={ROUTES.shop}
                     className="btn-primary mt-6 rounded-2xl px-6 py-3 font-heading text-xs font-bold"
                   >
-                    <span>مشاهده فروشگاه ژرکا</span>
+                    <span>مشاهده فروشگاه روما</span>
                     <ArrowLeft size={15} />
                   </Link>
                 </div>
@@ -1144,7 +1144,7 @@ export default function Profile() {
             <motion.div key="favorites" {...panelMotion} className="space-y-6">
               <div>
                 <h2 className="font-heading text-xl sm:text-2xl font-bold text-ink">
-                  منتخب‌های من در ژرکا
+                  منتخب‌های من در روما
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-muted">
                   آثاری که برای بررسی دوباره یا تکمیل چیدمان منزل خود نشان کرده‌اید.
@@ -1347,7 +1347,7 @@ export default function Profile() {
 
                   <label className="block sm:col-span-2">
                     <span className="mb-2 block text-xs font-medium text-ink">
-                      یادداشت سلیقه چیدمان (برای مشاوره اختصاصی ژرکا)
+                      یادداشت سلیقه چیدمان (برای مشاوره اختصاصی روما)
                     </span>
                     <textarea
                       rows={2}
@@ -1387,7 +1387,7 @@ export default function Profile() {
                     onChange={(val) =>
                       setSettingsDraft((d) => ({ ...d, vipOffers: val }))
                     }
-                    label="دعوت‌نامه نمایشگاه‌های حضوری گالری ژرکا"
+                    label="دعوت‌نامه نمایشگاه‌های حضوری گالری روما"
                     description="اطلاع از رویدادهای خصوصی تهران و فروش محدود کارگاهی"
                   />
                 </div>
@@ -1434,7 +1434,7 @@ export default function Profile() {
               <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
                 <div>
                   <p className="eyebrow" dir="ltr">
-                    JERKA ORDER INVOICE
+                    RUMA ORDER INVOICE
                   </p>
                   <h3 className="mt-1 font-heading text-xl font-bold text-ink" dir="ltr">
                     {inspectedOrder.id}

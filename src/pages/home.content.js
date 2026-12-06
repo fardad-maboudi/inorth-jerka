@@ -1,5 +1,5 @@
 /**
- * Static editorial content for the JERKA storefront home page.
+ * Static editorial content for the RUMA storefront home page.
  * Single source of truth for home marketing copy, editorial imagery, and curated blocks.
  *
  * Rules:
@@ -17,16 +17,16 @@ export const homeContent = {
     eyebrow: 'NEW SEASON — ۱۴۰۵',
     title: 'زیبایی،\nدر جزئیات است.',
     description:
-      'ژرکا مجموعه‌ای دست‌چین از طراحی، کیفیت و اصالت است — برای کسانی که می‌دانند چیزهای خوب هرگز تصادفی انتخاب نمی‌شوند.',
+      'روما مجموعه‌ای دست‌چین از طراحی، کیفیت و اصالت است — برای کسانی که می‌دانند چیزهای خوب هرگز تصادفی انتخاب نمی‌شوند.',
     primaryCta: {
       label: 'مشاهده فروشگاه',
       to: '/shop',
     },
     secondaryCta: {
-      label: 'داستان ژرکا',
+      label: 'داستان روما',
       to: '#story',
     },
-    watermark: 'JERKA',
+    watermark: 'RUMA',
     est: 'EST. ۱۴۰۴',
     location: 'تهران · تهران',
     images: {
@@ -65,7 +65,7 @@ export const homeContent = {
   categories: {
     eyebrow: 'COLLECTIONS',
     title: 'دسته‌بندی‌های برگزیده',
-    subtitle: 'کاوش در میان مجموعه‌های اصیل و دست‌چین ژرکا',
+    subtitle: 'کاوش در میان مجموعه‌های اصیل و دست‌چین روما',
     viewAllLabel: 'همه مجموعه‌ها',
     fallbacks: [
       {
@@ -177,7 +177,7 @@ export const homeContent = {
 
   trending: {
     eyebrow: 'TRENDING NOW',
-    title: 'محبوب‌ترین‌های ژرکا',
+    title: 'محبوب‌ترین‌های روما',
     subtitle: 'آثاری که توجه و علاقه بیشتری را به خود جلب کرده‌اند',
     viewAllLabel: 'مشاهده همه',
   },
@@ -214,14 +214,14 @@ export const homeContent = {
   newArrivals: {
     eyebrow: 'JUST ARRIVED',
     title: 'تازه‌ترین رسیده‌ها',
-    subtitle: 'جدیدترین دست‌سازه‌ها و قطعات افزوده‌شده به گالری ژرکا',
+    subtitle: 'جدیدترین دست‌سازه‌ها و قطعات افزوده‌شده به گالری روما',
     viewAllLabel: 'مشاهده همه',
   },
 
   seasonBanner: {
     eyebrow: 'NEW SEASON — ۱۴۰۵',
     title: 'فصل نو، نگاه نو',
-    subtitle: 'کالکشن فصلی ژرکا با تمرکز بر بافت‌های ارگانیک، خطوط آزاد و رنگ‌های خاکی و گرم.',
+    subtitle: 'کالکشن فصلی روما با تمرکز بر بافت‌های ارگانیک، خطوط آزاد و رنگ‌های خاکی و گرم.',
     cta: {
       label: 'کشف کالکشن جدید',
       to: '/shop',
@@ -231,8 +231,8 @@ export const homeContent = {
 
   testimonials: {
     eyebrow: 'CLIENT VOICES',
-    title: 'روایت همراهان ژرکا',
-    subtitle: 'دیدگاه کسانی که به ژرکا اعتماد کرده‌اند',
+    title: 'روایت همراهان روما',
+    subtitle: 'دیدگاه کسانی که به روما اعتماد کرده‌اند',
     items: [
       {
         id: 't1',
@@ -245,7 +245,7 @@ export const homeContent = {
       {
         id: 't2',
         quote:
-          'خرید از ژرکا درست مانند قدم زدن در یک بوتیک دنج با نور ملایم است؛ دقیق، بی‌هیاهو و سرشار از سلیقه.',
+          'خرید از روما درست مانند قدم زدن در یک بوتیک دنج با نور ملایم است؛ دقیق، بی‌هیاهو و سرشار از سلیقه.',
         author: 'علیرضا شمس',
         city: 'اصفهان',
         verified: true,
