@@ -7,11 +7,11 @@
  */
 export const pwaConfig = {
   enabled: true,
-  name: 'My Site',
-  shortName: 'Site',
-  description: 'Built with Joorchin',
-  themeColor: '#99002e',
-  backgroundColor: '#ffffff',
+  name: 'روما | RUMA',
+  shortName: 'روما',
+  description: 'روما — بوتیک مدرن؛ انتخابی از بهترین‌ها برای سبک زندگی شما.',
+  themeColor: '#1c2a22',
+  backgroundColor: '#f7f3ec',
   display: 'standalone',
   lang: 'fa',
   dir: 'rtl',

@@ -394,7 +394,7 @@
 }
 
 /* ============================================================================
-   JERKA design system — luxury boutique layer.
+   RUMA design system — luxury boutique layer.
    Loaded after index.css so every token here OVERRIDES the scaffold default
    (same merge semantics as the platform's per-app set_theme).
 
@@ -450,7 +450,7 @@
   --color-moss-mist: #eef3ef;
   --color-on-moss: #f3eee4;
 
-  /* Harmonic warm accents (Jerka Color Refresh) */
+  /* Harmonic warm accents (Ruma Color Refresh) */
   --color-clay: #c86a4b;
   --color-clay-mist: #f7ede8;
   --color-saffron: #d99130;
@@ -822,7 +822,7 @@ body {
 }
 
 /* Marquee band (trust strip) */
-@keyframes jerka-marquee {
+@keyframes ruma-marquee {
   from {
     transform: translateX(0);
   }
@@ -832,7 +832,7 @@ body {
 }
 
 @utility animate-marquee {
-  animation: jerka-marquee 30s linear infinite;
+  animation: ruma-marquee 30s linear infinite;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;

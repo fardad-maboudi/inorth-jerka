@@ -82,7 +82,7 @@ export default function CartDrawer({ open, onClose }) {
               {/* Sub-header Assurance Banner */}
               <div className="bg-sand/30 border-t border-line/40 px-6 py-2 flex items-center gap-2 text-[11px] font-medium text-muted">
                 <Truck size={13} className="text-brand-600 shrink-0" />
-                <span>ارسال سریع و بسته‌بندی نفیس ژرکا به سراسر کشور</span>
+                <span>ارسال سریع و بسته‌بندی نفیس روما به سراسر کشور</span>
               </div>
             </header>
 
@@ -101,7 +101,7 @@ export default function CartDrawer({ open, onClose }) {
                     سبد خرید شما هنوز خالی است
                   </h3>
                   <p className="text-xs sm:text-sm leading-6 text-muted max-w-xs">
-                    مجموعه آثار دست‌ساز و دست‌چین‌های ژرکا را بررسی کنید و خانه خود را بیارایید.
+                    مجموعه آثار دست‌ساز و دست‌چین‌های روما را بررسی کنید و خانه خود را بیارایید.
                   </p>
                 </div>
                 <Link

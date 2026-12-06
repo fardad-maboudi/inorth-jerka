@@ -150,14 +150,14 @@ export default function Cart() {
               سبد خرید شما در حال حاضر خالی است
             </h1>
             <p className="mt-3 text-sm leading-7 text-muted max-w-md mx-auto">
-              هنوز اثری به سبد خود اضافه نکرده‌اید. با گشت‌وگذار در میان دست‌چین‌ها و آثار هنری ژرکا، وسایل خاص خانه خود را انتخاب کنید.
+              هنوز اثری به سبد خود اضافه نکرده‌اید. با گشت‌وگذار در میان دست‌چین‌ها و آثار هنری روما، وسایل خاص خانه خود را انتخاب کنید.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
                 to={ROUTES.shop}
                 className="btn-primary rounded-2xl py-3.5 px-8 text-sm font-heading font-bold shadow-md hover:shadow-lg active:scale-[0.98] transition-all flex items-center gap-2"
               >
-                <span>مشاهده فروشگاه ژرکا</span>
+                <span>مشاهده فروشگاه روما</span>
                 <ArrowLeft size={16} />
               </Link>
             </div>
@@ -216,7 +216,7 @@ export default function Cart() {
         <header className="mb-8 sm:mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow" dir="ltr">
-              JERKA SHOPPING BAG
+              RUMA SHOPPING BAG
             </p>
             <h1 className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-ink">
               سبد خرید شما

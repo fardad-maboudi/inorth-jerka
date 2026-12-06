@@ -1,5 +1,5 @@
 /**
- * JERKA route table — DERIVED from the page files by the same pageRoutePath
+ * RUMA route table — DERIVED from the page files by the same pageRoutePath
  * the platform entry uses (src/lib/page-routes.js), so a hand-typed path can
  * never drift from the mounted route (the /shop/order-success vs
  * /shop/ordersuccess class of bug — see be/core scaffold routes.ts).
@@ -14,9 +14,15 @@ const SHOP_PAGE_FILES = {
   orderSuccess: 'src/pages/Shop/OrderSuccess.jsx',
 };
 
+const ACCOUNT_PAGE_FILES = {
+  login: 'src/pages/Login.jsx',
+  profile: 'src/pages/Profile.jsx',
+  admin: 'src/pages/Admin.jsx',
+};
+
 function routeOf(file) {
   const path = pageRoutePath(file);
-  if (!path) throw new Error(`jerka routes: ${file} is not a routable page`);
+  if (!path) throw new Error(`ruma routes: ${file} is not a routable page`);
   return path;
 }
 
@@ -28,6 +34,9 @@ export const ROUTES = {
   shop: routeOf(SHOP_PAGE_FILES.productList),
   ...Object.fromEntries(
     Object.entries(SHOP_PAGE_FILES).map(([key, file]) => [key, routeOf(file)]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(ACCOUNT_PAGE_FILES).map(([key, file]) => [key, routeOf(file)]),
   ),
 };
 

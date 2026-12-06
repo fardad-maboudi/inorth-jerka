@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 
 /**
- * Editorial Section Heading conforming to JERKA design principles.
+ * Editorial Section Heading conforming to RUMA design principles.
  * Eyebrow (Latin, Playfair, tracked) -> Persian title (Estedad) -> optional subtitle (muted).
  * Supports start-aligned (default) and centered variant (Aurelie look), plus optional action link or custom controls.
  */

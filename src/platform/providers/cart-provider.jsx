@@ -62,7 +62,7 @@ export function CartProvider({ children }) {
   }, []);
 
   const add = useCallback(
-    (productId, qty = 1) => run(() => apiAdd(productId, qty)),
+    (productId, qty = 1, variantId) => run(() => apiAdd(productId, qty, variantId)),
     [run],
   );
   const update = useCallback(

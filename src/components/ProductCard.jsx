@@ -4,16 +4,17 @@ import { motion } from 'framer-motion';
 import { Plus, Loader2, Check, Star } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { useCartDrawer } from '@/components/cart-drawer-context';
-import { formatNumber, formatMoney } from '@/lib/money';
+import { formatNumber, formatMoney, currencyUnit } from '@/lib/money';
 import { productRoute } from '@/lib/routes';
 import { resolveProductMedia } from '@/lib/product-media';
+import { resolveProductDetails } from '@/lib/product-details';
 import { EASE } from '@/lib/motion';
 
 /** Art-directed placeholder for products without imagery. */
 function MediaFallback({ title }) {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-sand p-4 text-center">
-      <span className="font-display text-2xl tracking-[0.35em] text-brand-700/40">JERKA</span>
+      <span className="font-display text-2xl tracking-[0.35em] text-brand-700/40">RUMA</span>
       {title && (
         <span className="max-w-[85%] truncate text-xs text-muted" dir="rtl">
           {title}
@@ -67,9 +68,13 @@ export default function ProductCard({ product, index = 0, priority = false }) {
     if (Array.isArray(product.colors) && product.colors.length > 0) {
       return product.colors;
     }
-    if (Array.isArray(product.variants) && product.variants.length > 0) {
+    const variantSource =
+      Array.isArray(product.variants) && product.variants.length > 0
+        ? product.variants
+        : resolveProductDetails(product).variants;
+    if (Array.isArray(variantSource) && variantSource.length > 0) {
       const list = [];
-      for (const v of product.variants) {
+      for (const v of variantSource) {
         const colorVal = v.attributes?.['رنگ'] || v.attributes?.color;
         if (colorVal && !list.includes(colorVal)) list.push(colorVal);
       }
@@ -86,12 +91,16 @@ export default function ProductCard({ product, index = 0, priority = false }) {
   if (!id) return null;
 
   const { image } = resolveProductMedia(product);
-  const outOfStock =
-    Object.prototype.hasOwnProperty.call(product, 'stock') &&
-    Number(product.stock) <= 0;
+  const hasStock = Object.prototype.hasOwnProperty.call(product, 'stock');
+  const stockCount = hasStock ? Number(product.stock) : null;
+  const outOfStock = hasStock && stockCount <= 0;
+  const lowStock = hasStock && stockCount > 0 && stockCount <= 5;
 
   const comparePrice = product.compare_at_price ?? product.compareAtPrice ?? null;
   const hasComparePrice = comparePrice != null && Number(comparePrice) > Number(product.price || 0);
+  const discountPercent = hasComparePrice
+    ? Math.round(((Number(comparePrice) - Number(product.price || 0)) / Number(comparePrice)) * 100)
+    : 0;
 
   // Server-driven badges only
   const isNew = Boolean(product.is_new || product.isNew || (Array.isArray(product.tags) && product.tags.includes('new')));
@@ -119,7 +128,7 @@ export default function ProductCard({ product, index = 0, priority = false }) {
       setTimeout(() => setAdded(false), 1600);
       openDrawer();
     } catch (err) {
-      console.error('[jerka] add to cart failed:', err?.message || err);
+      console.error('[ruma] add to cart failed:', err?.message || err);
     } finally {
       setAdding(false);
     }
@@ -161,7 +170,7 @@ export default function ProductCard({ product, index = 0, priority = false }) {
               <>
                 {isSale && (
                   <span className="rounded-full bg-clay px-3 py-1 text-[11px] font-bold text-white shadow-sm">
-                    تخفیف
+                    {discountPercent > 0 ? `٪${formatNumber(discountPercent)} تخفیف` : 'تخفیف'}
                   </span>
                 )}
                 {isNew && !isSale && (
@@ -194,13 +203,11 @@ export default function ProductCard({ product, index = 0, priority = false }) {
                 </span>
                 <Star size={13} className="fill-saffron text-saffron" />
               </div>
-            ) : (
-              <div className="flex items-center gap-1 text-muted">
-                <span className="text-[11px]">(۱۵)</span>
-                <span className="font-bold text-ink text-xs">۴٫۳</span>
-                <Star size={13} className="fill-saffron text-saffron" />
-              </div>
-            )}
+            ) : lowStock ? (
+              <span className="text-[11px] font-medium text-clay">
+                تنها {formatNumber(stockCount)} عدد
+              </span>
+            ) : null}
           </div>
 
           {/* Row 2: Title (uniform minimum height) */}
@@ -236,7 +243,7 @@ export default function ProductCard({ product, index = 0, priority = false }) {
             <span className="font-heading text-base sm:text-lg font-black text-ink">
               {formatNumber(product.price)}
             </span>
-            <span className="text-xs text-muted">تومان</span>
+            <span className="text-xs text-muted">{currencyUnit(product.currency)}</span>
           </div>
         </Link>
 

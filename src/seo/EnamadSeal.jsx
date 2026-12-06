@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { getPublicSettings } from "../api/joorchin.js";
+import { getPublicSettings, resolveApiUrl } from "../api/joorchin.js";
 
 /** Preview nginx proxies `/api/`, not `/assets/`. Serve uploads through the API. */
 function storefrontAssetUrl(url) {
   if (typeof url !== "string" || !url) return url;
-  return url.startsWith("/assets/") ? `/api/v1${url}` : url;
+  return url.startsWith("/assets/") ? resolveApiUrl(`/api/v1${url}`) : url;
 }
 
 /**

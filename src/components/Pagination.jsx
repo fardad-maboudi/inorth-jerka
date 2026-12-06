@@ -31,7 +31,7 @@ function createPageWindow(current, total, siblings = 1) {
 }
 
 /**
- * Editorial Pagination Component (JERKA Design System)
+ * Editorial Pagination Component (RUMA Design System)
  * - 2px corner radius, hairline borders, warm paper/card surfaces
  * - RTL-first directional navigation (Previous points right, Next points left)
  * - Persian digits formatted via `formatNumber`
