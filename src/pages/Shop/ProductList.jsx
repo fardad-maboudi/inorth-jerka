@@ -73,11 +73,11 @@ const CATEGORY_TONE_PATS = [
 ];
 
 const CATEGORY_IMAGES = {
-  living: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80&auto=format&fit=crop',
-  lighting: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=300&q=80&auto=format&fit=crop',
-  textile: 'https://images.unsplash.com/photo-1600166898405-da9535204843?w=300&q=80&auto=format&fit=crop',
-  decor: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=300&q=80&auto=format&fit=crop',
-  default: 'https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=300&q=80&auto=format&fit=crop',
+  living: 'https://lh3.googleusercontent.com/aida/ALJJyrBwgpwWLmbbdxm-pPq-YutLmoKq2zQ4_Xa-ICDZBiQBqR5_xwPHQ5OnxKqgR4TDBE3cQgXb4jHFtcsBZ7-8OZZoGB8rcYU1Coem5H3xb5Io3xhYPif9IA2pBUl-jclwDjo7HJgAhxcC9K9Q3FAxqhJIokIFiInjI-cLlLn7cPAGf9HnljvN50L-LEANfdyxN0NqGuQ_22Q4zCHkcZnZD43mznf0qBwdbC-0IXK3wiG_c0xXAPuk5oJsH9R7',
+  lighting: 'https://lh3.googleusercontent.com/aida/ALJJyrAK-VMUaOl-6WyB9zi7SlhpyJ0gOtT6Bjc8vWvyeRcOs9Y6lqB7lkAadk-JFebSLilIRboZ1W1DSsKP4O-r78bAaqCkEmuL2y05IzIk0EBXphgZB80b9Okibq285f7iXmBSirNBUDF6b5E_-5daubsDB2Dlcih11z0hfVx0cg0ePVrB0cR-EdLzpcde3xRfASnNcxFSOZ8MkNsvX3_wC2-_YIyWU3JQn_u3e3ZPS9AlTvIF_2kHdyEddA',
+  textile: 'https://lh3.googleusercontent.com/aida/ALJJyrAveFSwkwYMJskD3tXUp-a732z2O1cF32midAbd3XzB1ZMiWCqKZfK2dbE5mFP4p-i7VHIv_HAljYXIe8eteb58ACE-ADtpLrqe3TlmA_PMzREvlpFcpkeDfMjCfoAcItfvYvB-NZx8tVylnI0nADj3pVsyNd5Hw4vEICgET0OLiCegxiNAdtcSGU7bc16dwgai7NwHopmE_aQ1GwE7XNk2LLLVc1BLCXPPsQK6pWXGXc54ufVSNuoVzpEF7Qs',
+  decor: 'https://lh3.googleusercontent.com/aida/ALJJyrDZAoJCuGMxVubOalo33-y717NpQsC4-lTKZ9LkbTd31X4J5p-Mk1lJfGE2J3MUKf7ilteDW3qz5uywL4HCtWAzSjLu1j1DO4bodknl1GCDNqYRGKUiczyRoGqUlD4hFTl5KcO0OFzT8QYTv4bUA61iP8euRVYXCvCZ1Y80Zf07aXeIjcEzNuol29A8praSy1bLDA21_fi2vtJkfMveCZ_i6SVmMLuNsk9g2OdHcluelDTi0UNGSaSe7Bc',
+  default: 'https://lh3.googleusercontent.com/aida/ALJJyrAKGwKCTaLkvZQhs1N7NypZfVTENY87011qlLskvrvELyesTV4QBpb_BIIQDSAr5DJRol4QNTEV98DE-9P6JOpOjAo1TjfSH7qN79JqiY3a16B5yakBwJzX_syKuuZ0AzBtZbOp4kee5zDYHJ21LXHKJ6tEzJ3HqQw257r5oHrWn9-5Seh0c-c3LyMa2W3IGP_X55m2MSRdA3Crv6PadyUSo6NKdqJ_nfV7H8R_JPOzH8glQibPNO0nC3JuiA',
 };
 
 /**
@@ -306,51 +306,51 @@ export default function ProductList() {
           <div className="relative z-10 grid gap-8 md:grid-cols-[1.25fr_1fr] md:items-center">
             <div>
               {/* Breadcrumbs inside hero */}
-              <nav aria-label="مسیر راهنما" className="flex items-center gap-1.5 text-xs text-cream/70">
-                <Link to={ROUTES.home} className="transition-colors hover:text-cream">
+              <nav aria-label="مسیر راهنما" className="flex items-center gap-1.5 text-xs text-on-moss-band/75">
+                <Link to={ROUTES.home} className="transition-colors hover:text-saffron">
                   خانه
                 </Link>
                 <ChevronLeft size={13} className="text-saffron" />
-                <Link to={ROUTES.shop} className="transition-colors hover:text-cream">
+                <Link to={ROUTES.shop} className="transition-colors hover:text-saffron">
                   فروشگاه
                 </Link>
                 {activeCategory && (
                   <>
                     <ChevronLeft size={13} className="text-saffron" />
-                    <span className="text-saffron font-medium">{activeCategory.title}</span>
+                    <span className="text-saffron font-semibold">{activeCategory.title}</span>
                   </>
                 )}
               </nav>
 
               {/* Eyebrow */}
-              <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-saffron">
+              <p className="mt-5 text-xs font-semibold text-saffron">
                 مجموعه‌ی پاییز و زمستان ۱۴۰۵
               </p>
 
               {/* Title */}
-              <h1 className="mt-3 font-heading text-3xl font-bold leading-tight sm:text-4xl md:text-5xl text-cream text-wrap-balance">
+              <h1 className="mt-2.5 font-heading text-[32px] font-extrabold leading-[42px] lg:text-[44px] lg:leading-[56px] text-on-moss-band text-balance">
                 {activeCategory ? activeCategory.title : 'همه محصولات'}
               </h1>
 
               {/* Narrative description */}
-              <p className="mt-4 max-w-lg text-xs leading-7 text-cream/80 sm:text-sm">
+              <p className="mt-4 max-w-xl text-sm sm:text-base leading-7 text-on-moss-band/85">
                 اشیایی دست‌ساز از چوب، کتان و سفال؛ آراسته با رنگ‌های خاک، مس و زعفران برای خانه‌ای که
                 گرم، آرام و ماندگار است.
               </p>
 
               {/* Stat badges */}
-              <dl className="mt-8 flex flex-wrap gap-2.5 sm:gap-3">
-                <div className="rounded-xl bg-cream/10 px-4 py-2.5 backdrop-blur-md border border-cream/15">
-                  <dt className="font-display text-xl font-bold text-cream">{formatNumber(totalProductsCount)}</dt>
-                  <dd className="text-[11px] text-cream/70">کالای منتخب</dd>
+              <dl className="mt-7 flex flex-wrap gap-3">
+                <div className="rounded-2xl bg-on-moss-band/10 px-4 py-2.5 backdrop-blur-md border border-on-moss-band/15 flex items-center gap-2.5">
+                  <dt className="font-heading text-lg font-bold text-saffron tabular-nums">{formatNumber(totalProductsCount)}</dt>
+                  <dd className="text-[11px] font-medium text-on-moss-band/85">کالای منتخب</dd>
                 </div>
-                <div className="rounded-xl bg-cream/10 px-4 py-2.5 backdrop-blur-md border border-cream/15">
-                  <dt className="font-display text-xl font-bold text-cream">{formatNumber(categories.length || 4)}</dt>
-                  <dd className="text-[11px] text-cream/70">دسته‌بندی اصلی</dd>
+                <div className="rounded-2xl bg-on-moss-band/10 px-4 py-2.5 backdrop-blur-md border border-on-moss-band/15 flex items-center gap-2.5">
+                  <dt className="font-heading text-lg font-bold text-saffron tabular-nums">{formatNumber(categories.length || 4)}</dt>
+                  <dd className="text-[11px] font-medium text-on-moss-band/85">دسته‌بندی اصلی</dd>
                 </div>
-                <div className="rounded-xl bg-cream/10 px-4 py-2.5 backdrop-blur-md border border-cream/15">
-                  <dt className="font-display text-xl font-bold text-saffron">۱۰۰٪</dt>
-                  <dd className="text-[11px] text-cream/70">ضمانت اصالت و سلامت</dd>
+                <div className="rounded-2xl bg-on-moss-band/10 px-4 py-2.5 backdrop-blur-md border border-on-moss-band/15 flex items-center gap-2.5">
+                  <dt className="font-heading text-lg font-bold text-saffron tabular-nums">۱۰۰٪</dt>
+                  <dd className="text-[11px] font-medium text-on-moss-band/85">ضمانت اصالت و سلامت</dd>
                 </div>
               </dl>
             </div>
@@ -359,7 +359,7 @@ export default function ProductList() {
             <div className="relative hidden md:block">
               <div className="relative aspect-5/4 w-full overflow-hidden rounded-2xl border border-cream/20 shadow-2xl">
                 <img
-                  src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=900&q=80&auto=format&fit=crop"
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrBwgpwWLmbbdxm-pPq-YutLmoKq2zQ4_Xa-ICDZBiQBqR5_xwPHQ5OnxKqgR4TDBE3cQgXb4jHFtcsBZ7-8OZZoGB8rcYU1Coem5H3xb5Io3xhYPif9IA2pBUl-jclwDjo7HJgAhxcC9K9Q3FAxqhJIokIFiInjI-cLlLn7cPAGf9HnljvN50L-LEANfdyxN0NqGuQ_22Q4zCHkcZnZD43mznf0qBwdbC-0IXK3wiG_c0xXAPuk5oJsH9R7"
                   alt="فضای نشیمن پاییزی با محصولات دست‌ساز روما"
                   className="h-full w-full object-cover"
                 />
@@ -663,15 +663,37 @@ export default function ProductList() {
         )}
 
         {/* 5. Main Catalog Layout: Layered Sand Sidebar + Products Grid */}
-        <div id="catalog-results" className="grid gap-8 lg:grid-cols-[260px_1fr] items-start">
+        <div id="catalog-results" className="grid gap-8 lg:grid-cols-[290px_1fr] items-start">
           {/* Desktop Layered Sand Filter Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24 space-y-5">
+            <div className="sticky top-24 space-y-6">
               {/* Main Sand Filter Container */}
-              <div className="rounded-3xl bg-sand/75 p-6 border border-line/70 shadow-sm space-y-5">
+              <div className="rounded-3xl bg-sand/75 p-6 border border-line space-y-5">
+                {/* Sidebar Editorial Header */}
+                <div className="flex items-center justify-between">
+                  <div className="flex flex-col">
+                    <span dir="ltr" className="font-display text-[11px] font-medium tracking-[3px] text-copper uppercase">
+                      CURATE
+                    </span>
+                    <h2 className="font-heading text-lg font-bold text-espresso">فیلترهای گالری</h2>
+                  </div>
+                  {hasFilters && (
+                    <button
+                      type="button"
+                      onClick={handleClearAllFilters}
+                      className="text-xs font-medium text-muted hover:text-copper transition-colors duration-150"
+                    >
+                      بازنشانی
+                    </button>
+                  )}
+                </div>
+
                 {/* 1. In-Stock Elevated Switch Card */}
-                <div className="flex items-center justify-between rounded-2xl bg-card px-4 py-3.5 shadow-sm border border-line/60">
-                  <span className="text-sm font-bold text-ink">فقط کالاهای موجود</span>
+                <div className="flex items-center justify-between rounded-2xl bg-card px-4 py-3.5 border border-line">
+                  <div>
+                    <span className="block text-sm font-semibold text-espresso">فقط کالاهای موجود</span>
+                    <span className="text-xs text-muted">آماده ارسال فوری</span>
+                  </div>
                   <button
                     type="button"
                     role="switch"
@@ -696,24 +718,27 @@ export default function ProductList() {
 
                 <div className="rule-dots" />
 
-                {/* 2. Real Store Categories */}
-                <div>
-                  <h4 className="mb-3 font-heading text-sm font-bold text-ink">
+                {/* 2. Real Store Categories — Full-width editorial list rows matching screenshot */}
+                <div className="flex flex-col gap-2.5">
+                  <h4 className="font-heading text-[15px] font-semibold text-espresso">
                     دسته‌بندی‌ها
                   </h4>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-col gap-1.5">
                     <button
                       type="button"
                       onClick={() => updateParams((next) => next.delete('category'))}
-                      className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 active:scale-95 cursor-pointer ${
+                      className={`w-full rounded-full px-4 py-2.5 flex items-center justify-between text-xs font-semibold transition-colors duration-150 cursor-pointer ${
                         !categoryId
-                          ? 'bg-espresso text-cream shadow-sm font-bold'
-                          : 'bg-card text-ink shadow-xs border border-line/60 hover:bg-cream hover:border-brand-400/50'
+                          ? 'bg-espresso text-on-espresso'
+                          : 'bg-card/70 hover:bg-card text-espresso border border-transparent hover:border-line'
                       }`}
                     >
-                      <span>همه محصولات</span>
-                      <span className="ms-1.5 text-[11px] opacity-70">
-                        ({formatNumber(totalProductsCount)})
+                      <span className="inline-flex items-center gap-2">
+                        {!categoryId && <span className="size-1.5 rounded-full bg-saffron shrink-0" />}
+                        <span>همه محصولات</span>
+                      </span>
+                      <span className={`text-[11px] tabular-nums ${!categoryId ? 'text-saffron' : 'text-muted'}`}>
+                        {formatNumber(totalProductsCount)}
                       </span>
                     </button>
                     {categories
@@ -732,16 +757,19 @@ export default function ProductList() {
                                 else next.set('category', id);
                               })
                             }
-                            className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 active:scale-95 cursor-pointer ${
+                            className={`w-full rounded-full px-4 py-2 flex items-center justify-between text-xs font-semibold transition-colors duration-150 cursor-pointer ${
                               active
-                                ? 'bg-espresso text-cream shadow-sm font-bold'
-                                : 'bg-card text-ink shadow-xs border border-line/60 hover:bg-cream hover:border-brand-400/50'
+                                ? 'bg-espresso text-on-espresso'
+                                : 'bg-card/70 hover:bg-card text-espresso border border-transparent hover:border-line'
                             }`}
                           >
-                            <span>{title}</span>
+                            <span className="inline-flex items-center gap-2">
+                              {active && <span className="size-1.5 rounded-full bg-saffron shrink-0" />}
+                              <span>{title}</span>
+                            </span>
                             {c.count != null && (
-                              <span className="ms-1.5 text-[11px] opacity-70">
-                                ({formatNumber(c.count)})
+                              <span className={`text-[11px] tabular-nums ${active ? 'text-saffron' : 'text-muted'}`}>
+                                {formatNumber(c.count)}
                               </span>
                             )}
                           </button>
@@ -753,6 +781,7 @@ export default function ProductList() {
                 {/* 3. Real Server Attributes / Facets */}
                 {facets.map((facet) => {
                   const isColor = facet.key === 'color' || facet.key === 'رنگ';
+                  const isSize = facet.key === 'size' || facet.key === 'سایز' || facet.key === 'ابعاد';
                   const localizedHeading = attributeLabel(facet.key);
                   const activeVals = attributes[facet.key]
                     ? Array.isArray(attributes[facet.key])
@@ -763,13 +792,13 @@ export default function ProductList() {
                   return (
                     <div key={facet.key}>
                       <div className="rule-dots mb-4" />
-                      <h4 className="mb-3 font-heading text-sm font-bold text-ink">
+                      <h4 className="mb-3 font-heading text-[15px] font-semibold text-espresso">
                         {localizedHeading}
                       </h4>
 
                       {isColor ? (
                         <div className="grid grid-cols-3 gap-y-4 gap-x-2">
-                          {facet.values.map(({ value, count }) => {
+                          {facet.values.map(({ value }) => {
                             const active = activeVals.includes(value);
                             const swatch = COLOR_SWATCH_MAP[value] || { bg: 'bg-[#b8a898]', textLight: true };
                             return (
@@ -780,21 +809,21 @@ export default function ProductList() {
                                 className="group flex flex-col items-center gap-1.5 cursor-pointer"
                               >
                                 <span
-                                  className={`grid size-10 place-items-center rounded-full ring-1 ring-espresso/15 transition-all duration-200 group-hover:scale-105 active:scale-95 ${swatch.bg} ${
-                                    active ? 'ring-2 ring-espresso ring-offset-2 ring-offset-sand scale-105 shadow-sm' : ''
+                                  className={`grid size-9 place-items-center rounded-full border border-line transition-transform duration-150 group-hover:scale-105 active:scale-95 ${swatch.bg} ${
+                                    active ? 'border-2 border-espresso ring-2 ring-espresso/20 scale-105' : ''
                                   }`}
                                 >
                                   {active && (
                                     <Check
-                                      size={16}
+                                      size={15}
                                       strokeWidth={2.5}
-                                      className={swatch.textLight ? 'text-cream' : 'text-espresso'}
+                                      className={swatch.textLight ? 'text-on-espresso' : 'text-espresso'}
                                     />
                                   )}
                                 </span>
                                 <span
-                                  className={`text-xs transition-colors duration-150 ${
-                                    active ? 'font-bold text-ink' : 'text-muted group-hover:text-ink'
+                                  className={`text-[11px] font-medium transition-colors duration-150 ${
+                                    active ? 'font-semibold text-espresso' : 'text-muted group-hover:text-espresso'
                                   }`}
                                 >
                                   {value}
@@ -804,24 +833,22 @@ export default function ProductList() {
                           })}
                         </div>
                       ) : (
-                        <div className="flex flex-wrap gap-2">
-                          {facet.values.map(({ value, count }) => {
+                        <div className={`grid gap-2 ${isSize ? 'grid-cols-3' : 'grid-cols-2'}`}>
+                          {facet.values.map(({ value }) => {
                             const active = activeVals.includes(value);
                             return (
                               <button
                                 key={value}
                                 type="button"
                                 onClick={() => handleToggleAttribute(facet.key, value)}
-                                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 active:scale-95 cursor-pointer ${
+                                className={`rounded-full px-3 py-2 text-[11px] font-medium text-center transition-colors duration-150 active:scale-95 cursor-pointer truncate ${
                                   active
-                                    ? 'bg-espresso text-cream shadow-sm font-bold'
-                                    : 'bg-card text-ink shadow-xs border border-line/60 hover:bg-cream hover:border-brand-400/50'
+                                    ? 'bg-espresso text-on-espresso font-semibold'
+                                    : 'bg-card text-on-card border border-line hover:border-espresso'
                                 }`}
+                                title={value}
                               >
-                                <span>{value}</span>
-                                <span className="ms-1.5 text-[11px] opacity-70">
-                                  ({formatNumber(count)})
-                                </span>
+                                {value}
                               </button>
                             );
                           })}
@@ -846,18 +873,17 @@ export default function ProductList() {
               </div>
 
               {/* Consultation / Design Advice Banner */}
-              <div className="bg-copper-gradient relative overflow-hidden rounded-3xl p-6 text-cream shadow-md">
-                <div className="pointer-events-none absolute -bottom-10 -left-10 size-36 rounded-full bg-saffron/30 blur-2xl" />
-                <MessageCircleHeart size={28} className="text-saffron" />
-                <h4 className="mt-4 font-heading text-base font-black leading-7 text-cream">
+              <div className="relative overflow-hidden rounded-3xl bg-copper p-6 text-on-copper">
+                <MessageCircleHeart size={28} className="text-on-copper/90" />
+                <h4 className="mt-4 font-heading text-lg font-bold leading-7 text-on-copper">
                   نمی‌دانید چه سبکی به فضای خانه‌تان می‌آید؟
                 </h4>
-                <p className="mt-2 text-xs leading-6 text-cream/80">
-                  مشاوره‌ی رایگان چیدمان با طراحان روما؛ هماهنگ با ابعاد و پالت نور خانه شما.
+                <p className="mt-2 text-xs leading-5 text-on-copper/90">
+                  مشاوره‌ی رایگان چیدمان با طراحان روما؛ هماهنگ با ابعاد و بافت نور خانه شما.
                 </p>
                 <Link
                   to={ROUTES.shop}
-                  className="mt-5 inline-block rounded-full bg-cream px-5 py-2 text-xs font-black text-brand-900 shadow-sm transition-transform active:scale-95 hover:scale-105"
+                  className="mt-5 inline-block rounded-full bg-card px-5 py-2.5 text-sm font-semibold text-espresso transition-colors duration-150 hover:bg-saffron active:scale-95"
                 >
                   شروع گفت‌وگو
                 </Link>
@@ -868,7 +894,7 @@ export default function ProductList() {
           {/* Product Grid & Editorial Interstitials */}
           <main className="min-w-0">
             {isLoading && !products.length ? (
-              <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 {Array.from({ length: 8 }, (_, i) => (
                   <div key={i} className="flex flex-col animate-pulse">
                     <div className="aspect-4/5 w-full rounded-xl bg-sand/70 border border-line" />
@@ -907,40 +933,38 @@ export default function ProductList() {
                 )}
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 {products.map((product, i) => (
                   <Fragment key={product._id || product.id || i}>
                     {/* Editorial Break Banner after 6 products (Page 1) */}
                     {i === 6 && page === 1 && (
-                      <div className="bg-espresso-band col-span-full my-3 overflow-hidden rounded-2xl p-6 sm:p-8 text-cream shadow-lg border border-espresso/40">
-                        <div className="grid items-center gap-6 md:grid-cols-2">
-                          <div>
-                            <span className="text-xs font-semibold text-saffron uppercase tracking-wider">
+                      <div className="bg-espresso col-span-full my-2 overflow-hidden rounded-3xl p-6 lg:p-8 text-on-espresso">
+                        <div className="grid items-center gap-6 md:grid-cols-12">
+                          <div className="md:col-span-7">
+                            <span className="text-xs font-semibold text-saffron">
                               مجموعه‌ی دست‌ساز
                             </span>
-                            <h3 className="mt-2 font-heading text-2xl sm:text-3xl font-bold leading-tight text-cream">
-                              گرمای خانه، <br />
-                              از دل <span className="text-clay">خاک و چوب</span>
+                            <h3 className="mt-2 font-heading text-[26px] lg:text-[34px] font-bold leading-[34px] lg:leading-[44px] text-on-espresso">
+                              گرمای خانه، از دل خاک و چوب
                             </h3>
-                            <p className="mt-3 text-xs sm:text-sm leading-6 text-cream/75 max-w-md">
+                            <p className="mt-3 text-sm leading-6 text-on-espresso/80 max-w-md">
                               اشیاء بافت‌دار و متریال‌های طبیعی که با تغییر فصل و زاویه تابش نور، جلوه‌ای
                               گرم‌تر به نشیمن شما می‌بخشند.
                             </p>
                             <Link
                               to={ROUTES.shop}
-                              className="mt-6 inline-flex items-center gap-2 rounded-full bg-saffron px-5 py-2.5 text-xs font-bold text-espresso shadow-md transition-transform active:scale-95"
+                              className="mt-5 inline-flex items-center gap-2 rounded-full bg-saffron px-5 py-2.5 text-xs font-semibold text-on-saffron transition-colors duration-150 hover:bg-card active:scale-95"
                             >
                               <span>دیدن منتخبان فصل</span>
                               <ArrowLeft size={14} />
                             </Link>
                           </div>
-                          <div className="relative aspect-16/9 md:aspect-5/3 w-full overflow-hidden rounded-xl border border-cream/15 shadow-md">
+                          <div className="md:col-span-5 relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-moss-band">
                             <img
-                              src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=1000&q=80&auto=format&fit=crop"
+                              src="https://lh3.googleusercontent.com/aida/ALJJyrBm8koVYgZcMBFcrHC5i_0b7SzT6vhMPeAp_FUOerkWPaRywEvFo34rHt0GG9BB8FWzm9obhUrTCpGy0Ri78SQdCIsdkqFfw0R7F2VbYIyYZnKVylpmf8_hrxxgUL_5uffeGJWUDfaFyR85aMSisMEt6M3Jb9_g_PQBjhzPEXKtB_FSIOSGl4Q6VMYr_dYw6hEANc--xD3wy65hpI5pQA6f6IYqo1Jnh4diDl_b_2Bl-Fo6ihRg0Q0xFzu6D-7QbQ"
                               alt="نشیمن پاییزی روما"
                               className="h-full w-full object-cover"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent" />
                           </div>
                         </div>
                       </div>
@@ -948,7 +972,7 @@ export default function ProductList() {
 
                     {/* Design Tip Card after 10 products */}
                     {i === 10 && page === 1 && (
-                      <div className="col-span-full sm:col-span-2 xl:col-span-2 rounded-2xl bg-saffron-mist p-6 border border-saffron/30 flex flex-col justify-between shadow-sm my-2">
+                      <div className="col-span-full sm:col-span-2 rounded-2xl bg-saffron-mist text-on-saffron-mist p-7 border border-line flex flex-col justify-between">
                         <div>
                           <Quote size={28} className="fill-saffron text-saffron" />
                           <p className="mt-2 text-xs font-bold text-brand-900">نکته‌ی چیدمان روما</p>

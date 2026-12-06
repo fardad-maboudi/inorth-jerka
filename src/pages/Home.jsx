@@ -163,10 +163,10 @@ function TrustRow() {
                   idx > 0 ? 'lg:border-s lg:border-line' : 'lg:border-s-0'
                 }`}
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-[2px] bg-sand/70 text-brand-600 mb-3.5">
-                  <Icon size={22} strokeWidth={1.5} />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sand text-copper mb-3.5">
+                  <Icon size={20} strokeWidth={1.6} />
                 </div>
-                <h3 className="font-heading text-sm font-semibold text-ink md:text-base">
+                <h3 className="font-heading text-sm font-semibold text-espresso md:text-base">
                   {item.label}
                 </h3>
                 <p className="mt-1 text-xs text-muted leading-relaxed">
@@ -224,34 +224,34 @@ function CategoryTiles() {
               <Link
                 key={catId || idx}
                 to={targetUrl}
-                className="group flex w-[140px] shrink-0 [scroll-snap-align:start] flex-col items-center text-center sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-4 rounded-[6px]"
+                className="group flex w-[160px] shrink-0 [scroll-snap-align:start] flex-col gap-3 rounded-2xl bg-card border border-line p-3 transition-colors duration-150 ease-out hover:border-copper sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4"
               >
-                <div className="card-home relative aspect-square w-full">
-                  <div className="absolute inset-0 overflow-hidden rounded-[5px] bg-sand transition-colors duration-300 group-hover:bg-[#eae0d2]">
-                    {img ? (
-                      <img
-                        src={img}
-                        alt={title}
-                        loading="lazy"
-                        width={400}
-                        height={400}
-                        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-brand-700/40 font-display text-sm tracking-widest">
-                        RUMA
-                      </div>
-                    )}
-                  </div>
+                <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-sand">
+                  {img ? (
+                    <img
+                      src={img}
+                      alt={title}
+                      loading="lazy"
+                      width={400}
+                      height={400}
+                      className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-copper/40 font-display text-sm tracking-widest">
+                      RUMA
+                    </div>
+                  )}
                 </div>
-                <span className="mt-3 font-heading text-xs md:text-sm font-medium text-ink transition-colors group-hover:text-brand-700">
-                  {title}
-                </span>
-                {latin && (
-                  <span className="mt-0.5 font-display text-[10px] tracking-widest text-muted">
-                    {latin}
+                <div className="px-1 pb-0.5 flex items-center justify-between gap-2">
+                  <span className="font-heading text-sm md:text-[15px] font-semibold text-espresso transition-colors duration-150 group-hover:text-copper">
+                    {title}
                   </span>
-                )}
+                  {latin && (
+                    <span dir="ltr" className="font-display text-[10px] tracking-widest text-muted">
+                      {latin}
+                    </span>
+                  )}
+                </div>
               </Link>
             );
           })}
@@ -268,7 +268,7 @@ function GiftEdit() {
   const content = homeContent.giftEdit;
 
   return (
-    <section className="section-padding border-t border-line bg-sand/35">
+    <section className="section-padding border-y border-line bg-sand/60">
       <div className="container-max">
         <SectionHeading
           // eyebrow={content.eyebrow}
@@ -277,24 +277,22 @@ function GiftEdit() {
           align="center"
         />
 
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 pt-2 pb-6">
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 pt-2 pb-4">
           {content.items.map((item) => (
             <Link
               key={item.id}
               to={item.link}
-              className="card-gift group relative block aspect-4/5 w-full min-w-0 focus-visible:outline-offset-4"
+              className="group relative block aspect-4/5 w-full min-w-0 overflow-hidden rounded-2xl bg-espresso focus-visible:outline-offset-4"
             >
-              {/* Inner media clip container so images follow the 6px card curve (5px inner radius) while ::after shadow extends outside */}
-              <div className="absolute inset-0 overflow-hidden rounded-[5px] bg-sand">
-                {/* Background Image: sharp throughout, subtle smooth expansion on hover (no full-image blur) */}
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  width={800}
-                  height={1000}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:scale-106 group-focus-visible:scale-106"
-                />
+              {/* Background Image: sharp throughout, subtle smooth expansion on hover */}
+              <img
+                src={item.image}
+                alt={item.title}
+                loading="lazy"
+                width={800}
+                height={1000}
+                className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none group-hover:scale-105 group-focus-visible:scale-105"
+              />
 
                 {/* Scrim & localized blur behind text only — keeps top product image clear */}
                 <div
@@ -311,7 +309,6 @@ function GiftEdit() {
                     {item.descriptor}
                   </p>
                 </div>
-              </div>
             </Link>
           ))}
         </div>
@@ -339,34 +336,34 @@ function Pairings() {
           {content.items.map((item) => (
             <article
               key={item.id}
-              className="group relative flex flex-col overflow-hidden rounded-[2px] border border-line bg-card transition-colors duration-300 hover:border-brand-600/60 lg:flex-row"
+              className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-card transition-colors duration-150 hover:border-copper lg:flex-row"
             >
-              <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden bg-sand lg:w-1/2">
+              <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden bg-sand lg:w-5/12">
                 <img
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
                   width={800}
                   height={600}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+                  className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
                 />
               </div>
-              <div className="flex flex-1 flex-col justify-between p-6 md:p-8">
+              <div className="flex flex-1 flex-col justify-between p-6 md:p-7">
                 <div>
-                  <h3 className="font-heading text-lg font-bold leading-snug text-ink md:text-xl">
+                  <h3 className="font-heading text-xl font-bold leading-snug text-espresso md:text-2xl">
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-xs md:text-sm leading-7 text-muted">
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     {item.descriptor}
                   </p>
                 </div>
                 <div className="mt-6">
                   <Link
                     to={item.link}
-                    className="link-underline inline-flex items-center gap-2 text-xs md:text-sm font-medium text-brand-700 transition-colors hover:text-brand-800 active:scale-[0.98]"
+                    className="link-underline inline-flex items-center gap-1.5 text-sm font-semibold text-copper transition-colors duration-150 hover:text-espresso active:scale-[0.98]"
                   >
                     <span>{item.cta}</span>
-                    <ArrowLeft size={14} strokeWidth={1.8} aria-hidden />
+                    <ArrowLeft size={16} strokeWidth={1.8} aria-hidden />
                   </Link>
                 </div>
               </div>
@@ -401,8 +398,8 @@ function TrendingProducts() {
           link={{ to: ROUTES.shop, label: content.viewAllLabel }}
         />
 
-        {/* Dedicated carousel container with distinguishable background */}
-        <div className="relative rounded-3xl border border-line/80 bg-sand-deep/30 p-3 sm:p-5 md:p-6 shadow-xs overflow-hidden">
+        {/* Dedicated carousel container with distinguishable sand surface */}
+        <div className="relative rounded-3xl border border-line bg-sand p-4 sm:p-6 overflow-hidden">
           <ProductSlider
             products={products}
             loading={isLoading}
@@ -424,34 +421,34 @@ function BrandStory() {
   return (
     <section
       id="story"
-      className="scroll-mt-20 border-t border-line bg-moss-900 text-on-moss overflow-hidden"
+      className="scroll-mt-20 bg-moss-band text-on-moss-band overflow-hidden"
     >
-      <div className="container-max section-padding grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="container-max section-padding grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
         {/* Editorial Text Content */}
         <Reveal>
-          <p className="eyebrow text-brand-300!">
+          <p className="eyebrow text-saffron!">
             {content.eyebrow}
           </p>
-          <blockquote className="mt-5 font-heading text-2xl font-medium leading-[1.5] text-on-moss sm:text-3xl md:text-3.5xl md:leading-[1.45] text-balance">
+          <blockquote className="mt-4 font-heading text-2xl font-bold leading-[1.45] text-on-moss-band sm:text-3xl lg:text-[34px] text-balance">
             {content.quote}
           </blockquote>
-          <p className="mt-6 text-sm leading-8 text-on-moss/75 md:text-base md:leading-8">
+          <p className="mt-5 text-base leading-7 text-on-moss-band/85">
             {content.description}
           </p>
 
-          <div className="mt-10 space-y-5 border-t border-on-moss/10 pt-8">
+          <div className="mt-8 space-y-4 border-t border-on-moss-band/15 pt-7">
             {content.points.map((pt, idx) => {
               const Icon = ICON_MAP[pt.icon] || Sparkles;
               return (
-                <div key={idx} className="flex items-start gap-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] bg-on-moss/10 text-brand-300">
+                <div key={idx} className="flex items-start gap-3.5">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-on-moss-band/10 text-saffron">
                     <Icon size={18} strokeWidth={1.6} />
                   </div>
                   <div>
-                    <h4 className="font-heading text-sm font-semibold text-on-moss">
+                    <h4 className="font-heading text-[15px] font-semibold text-on-moss-band">
                       {pt.title}
                     </h4>
-                    <p className="mt-0.5 text-xs leading-6 text-on-moss/65">
+                    <p className="mt-0.5 text-xs leading-5 text-on-moss-band/75">
                       {pt.text}
                     </p>
                   </div>
@@ -460,10 +457,10 @@ function BrandStory() {
             })}
           </div>
 
-          <div className="mt-10">
+          <div className="mt-8">
             <Link
               to={content.cta.to}
-              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-on-moss/20 px-8 py-3.5 text-sm font-medium text-on-moss transition-[border-color,background-color,color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-brand-300 hover:bg-on-moss/10 hover:text-on-moss active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-saffron text-on-saffron px-6 py-3 text-sm font-semibold transition-[background-color,transform] duration-150 ease-out hover:bg-card active:scale-[0.98]"
             >
               <span>{content.cta.label}</span>
               <ArrowLeft size={16} strokeWidth={1.8} aria-hidden />
@@ -473,19 +470,16 @@ function BrandStory() {
 
         {/* Feature Visual */}
         <Reveal delay={0.2} className="relative">
-          <div className="relative aspect-4/5 overflow-hidden rounded-[2px] bg-moss-950">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-on-moss-band/15 bg-moss-950">
             <img
               src={content.image}
               alt="بوتیک و استودیوی روما"
               loading="lazy"
               width={800}
-              height={1000}
-              className="h-full w-full object-cover opacity-90 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 motion-reduce:transition-none motion-reduce:hover:transform-none"
+              height={600}
+              className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-105 motion-reduce:transition-none motion-reduce:hover:transform-none"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-moss-950/70 via-transparent to-transparent" />
           </div>
-          {/* Subtle architectural hairline accent */}
-          <div className="absolute -bottom-4 -start-4 hidden h-32 w-32 border border-brand-300/30 md:block pointer-events-none" />
         </Reveal>
       </div>
     </section>
@@ -515,8 +509,8 @@ function NewArrivals() {
           link={{ to: ROUTES.shop, label: content.viewAllLabel }}
         />
 
-        {/* Dedicated carousel container with distinguishable background */}
-        <div className="relative rounded-3xl border border-line/80 bg-sand-deep/30 p-3 sm:p-5 md:p-6 shadow-xs overflow-hidden">
+        {/* Dedicated carousel container with distinguishable sand surface */}
+        <div className="relative rounded-3xl border border-line bg-sand p-4 sm:p-6 overflow-hidden">
           <ProductSlider
             products={products}
             loading={isLoading}
@@ -551,17 +545,20 @@ function SeasonBanner() {
 
       <div className="container-max relative z-10 flex min-h-[380px] md:min-h-[460px] items-center py-16">
         <div className="max-w-xl text-start">
-          {/* <p className="eyebrow text-brand-300!">
-            {content.eyebrow}
-          </p> */}
-          <h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-on-espresso md:text-4.5xl">
+          <span className="text-xs font-semibold text-saffron">
+            کالکشن پاییز و زمستان
+          </span>
+          <h2 className="mt-3 font-heading text-3xl font-bold leading-tight text-on-espresso md:text-[44px] md:leading-[56px]">
             {content.title}
           </h2>
-          <p className="mt-4 max-w-md text-sm md:text-base leading-8 text-on-espresso/80">
+          <p className="mt-4 max-w-md text-sm md:text-base leading-7 text-on-espresso/90">
             {content.subtitle}
           </p>
-          <div className="mt-8">
-            <Link to={content.cta.to} className="btn-primary active:scale-[0.98]">
+          <div className="mt-7">
+            <Link
+              to={content.cta.to}
+              className="inline-flex items-center gap-2 rounded-full bg-saffron text-on-saffron px-6 py-3 text-sm font-semibold transition-colors duration-150 ease-out hover:bg-card active:scale-[0.98]"
+            >
               <span>{content.cta.label}</span>
               <ArrowLeft size={16} strokeWidth={1.8} aria-hidden />
             </Link>
@@ -580,7 +577,7 @@ function Testimonials() {
   if (!content.items || content.items.length === 0) return null;
 
   return (
-    <section aria-label="دیدگاه مشتریان" className="section-padding border-t border-line bg-card">
+    <section aria-label="دیدگاه مشتریان" className="section-padding border-t border-line bg-paper">
       <div className="container-max">
         <SectionHeading
           // eyebrow={content.eyebrow}
@@ -593,14 +590,14 @@ function Testimonials() {
           {content.items.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-[2px] border border-line bg-paper/60 p-7 md:p-8 transition-colors hover:border-brand-600/40"
+              className="flex flex-col justify-between rounded-2xl border border-line bg-card p-6 transition-colors duration-150 hover:border-copper"
             >
-              <p className="text-sm leading-8 text-neutral-700 italic">
+              <p className="text-sm leading-6 text-on-card">
                 «{item.quote}»
               </p>
-              <div className="mt-6 flex items-center justify-between border-t border-line/70 pt-5">
+              <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
                 <div>
-                  <h4 className="font-heading text-sm font-semibold text-ink">
+                  <h4 className="font-heading text-sm font-semibold text-espresso">
                     {item.author}
                   </h4>
                   {item.city && (
@@ -608,7 +605,7 @@ function Testimonials() {
                   )}
                 </div>
                 {item.verified && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-success">
                     <CheckCircle2 size={13} />
                     <span>خریدار تأییدشده</span>
                   </span>

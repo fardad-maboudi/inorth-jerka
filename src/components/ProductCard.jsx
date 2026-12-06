@@ -137,15 +137,15 @@ export default function ProductCard({ product, index = 0, priority = false }) {
   return (
     <motion.article
       variants={{
-        hidden: { opacity: 0, y: 24 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE, delay: index * 0.04 } },
+        hidden: { opacity: 0, y: 20 },
+        show: { opacity: 1, y: 0, transition: { duration: 0.26, ease: [0.2, 0, 0, 1], delay: index * 0.04 } },
       }}
-      className="group relative flex flex-col justify-between h-full rounded-3xl bg-card p-3 sm:p-3.5 shadow-sm border border-line/70 hover:shadow-md hover:border-brand-400/50 transition-all duration-300 hover:-translate-y-1"
+      className="group relative flex flex-col justify-between h-full rounded-2xl bg-card text-on-card p-3 border border-line hover:border-copper transition-[border-color,transform] duration-150 ease-out"
     >
       {/* Top click target: Image + Info */}
       <Link to={productRoute(id)} className="flex flex-col flex-1 focus-visible:outline-offset-4">
         {/* Photo Container: Direct rounded photo without outer background padding */}
-        <div className="relative aspect-4/5 w-full shrink-0 overflow-hidden rounded-2xl bg-sand/30">
+        <div className="relative aspect-4/5 w-full shrink-0 overflow-hidden rounded-xl bg-sand">
           {image ? (
             <img
               src={image}
@@ -154,7 +154,7 @@ export default function ProductCard({ product, index = 0, priority = false }) {
               fetchPriority={priority ? 'high' : 'auto'}
               width={800}
               height={1000}
-              className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+              className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
             />
           ) : (
             <MediaFallback title={product.title} />
@@ -163,18 +163,18 @@ export default function ProductCard({ product, index = 0, priority = false }) {
           {/* Badges: top-start (no wishlist button) */}
           <div className="absolute top-2.5 start-2.5 flex flex-col gap-1.5 z-10 pointer-events-none">
             {outOfStock ? (
-              <span className="rounded-full bg-espresso/90 px-3 py-1 text-[11px] font-bold text-cream backdrop-blur-sm shadow-sm">
+              <span className="rounded-full bg-espresso/90 px-2.5 py-0.5 text-[11px] font-semibold text-on-espresso backdrop-blur-sm">
                 ناموجود
               </span>
             ) : (
               <>
                 {isSale && (
-                  <span className="rounded-full bg-clay px-3 py-1 text-[11px] font-bold text-white shadow-sm">
+                  <span className="rounded-full bg-copper px-2.5 py-0.5 text-[11px] font-semibold text-on-copper">
                     {discountPercent > 0 ? `٪${formatNumber(discountPercent)} تخفیف` : 'تخفیف'}
                   </span>
                 )}
                 {isNew && !isSale && (
-                  <span className="rounded-full bg-moss-900 px-3 py-1 text-[11px] font-bold text-on-moss shadow-sm">
+                  <span className="rounded-full bg-moss-band px-2.5 py-0.5 text-[11px] font-semibold text-on-moss-band">
                     جدید
                   </span>
                 )}
@@ -253,7 +253,7 @@ export default function ProductCard({ product, index = 0, priority = false }) {
           onClick={handleAdd}
           disabled={adding || outOfStock}
           aria-label={`افزودن ${product.title} به سبد خرید`}
-          className="grid size-10 sm:size-11 place-items-center rounded-full bg-brand-600 text-white shadow-md transition-all duration-200 hover:bg-brand-700 hover:scale-105 active:scale-95 disabled:opacity-35 disabled:hover:scale-100 shrink-0"
+          className="grid size-9 sm:size-10 place-items-center rounded-full bg-copper text-on-copper transition-[background-color,transform] duration-150 ease-out hover:bg-espresso active:scale-95 disabled:opacity-35 shrink-0"
         >
           {adding ? (
             <Loader2 size={16} className="animate-spin" />

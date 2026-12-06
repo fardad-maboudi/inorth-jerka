@@ -1,4 +1,4 @@
-# RUMA (روما) — design.md
+# RUMA (روما) Luxury Atelier — design.md
 
 Design source of truth for the storefront UI refinement. Agents must read this before touching any UI file.
 Scope: **Home page**, **Product List page (`/shop/products`)**, **Product Detail page (`/shop/productdetail/:id`)**, **Cart page (`/shop/cart`)**, **Cart Drawer overlay**, and the shared components (`Header`, `Footer`, `ProductCard`, `ProductGrid`, `ProductSlider`, `Pagination`).
@@ -9,98 +9,61 @@ Stack (do not change): React 19, Vite 7, Tailwind CSS v4 (`@theme` / `@utility` 
 
 ## 1. Principles
 
-1. **Editorial, not SaaS.** Magazine rhythm: generous air, balanced typography, warm contrast bands, and tactile controls.
-2. **Warm, never stark.** No `#000`, no `#fff`. Paper, ivory, sand, espresso, copper, terracotta clay, and saffron accents.
-3. **Persian-first RTL.** Every layout decision is made in RTL first, then verified in nothing else. Use logical properties (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`).
-4. **The server owns money.** The client displays server values; it never computes prices, discounts, totals, or stock.
-5. **Quiet motion.** One easing curve (`EASE = [0.22, 1, 0.36, 1]`), transform/opacity only, zero `transition: all`, nothing that fights the content.
-6. **Refine, don't rebuild.** Keep existing tokens, utilities (`eyebrow`, `btn-primary`, `btn-outline`, `link-underline`, `text-outline`, `section-padding`), `EASE`, and data hooks.
+1. **Editorial, not SaaS.** Warm, tactile Persian luxury atelier rhythm: generous breathing room, crisp high-contrast Persian typography, understated tonal surface layering.
+2. **Warm, never stark.** No `#000`, no `#fff` grounds. Travertine paper (`#F7F3EB`), raw linen sand (`#EFE7DA`), warm-white cards (`#FFFDF9`), roasted espresso (`#231A15`), deep pine moss (`#1F2D24`), burnished copper (`#984F27`), and saffron gold (`#E6B85C`).
+3. **Persian-first RTL.** Every layout decision is made in RTL (`dir="rtl"`) first. Use logical properties (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`).
+4. **The server owns money.** The client displays server values; it never computes prices, discounts, totals, or stock. Use Persian digits (`۰۱۲۳۴۵۶۷۸۹`) and **تومان** consistently.
+5. **Quiet, tactile motion.** `state-change`: `150ms ease-out`, `surface-enter`: `260ms cubic-bezier(0.2, 0, 0, 1)`, zero `transition: all`, transform/opacity/color only.
+6. **Refine, don't rebuild.** Keep existing data hooks, routes, and hero banner design.
 
 ---
 
-## 2. Reference Synthesis & Color Refresh
+## 2. Color Tokens & Architecture (`src/index.css` `@theme`)
 
-| Reference | What to Adopt | What NOT to Copy |
-|---|---|---|
-| **Aurelie** (accessories) | Ivory canvas; sand-tinted tiles; curated blocks with title + link; trending row with arrows; dark espresso footer; seasonal full-bleed banner | Latin-only serif everywhere, centered-everything headings, fake Instagram/UGC |
-| **Brewly** (coffee) | Deep-green contrast band for hero/brand story; trust-icon row; clean product cards with descriptors; warm copper CTAs | Harsh shadows, star ratings unless server sends real data |
-| **Ruma Color Refresh** (Lovable concept) | Rich moss hero band with lifestyle interior visual and stat pills; overlapping category cards; layered sand sidebar; harmonic pastels behind media; mid-grid espresso editorial break & saffron tip card; round copper action buttons | Cluttered icon strips, extraneous wishlist overlays on cards, nested passepartout borders around photos |
-
-Resulting mood: **warm ivory paper + deep espresso ink + burnished copper, with deep pine/moss contrast bands** and earthy terracotta, saffron, and sand accents.
-
----
-
-## 3. Color Tokens & Architecture
-
-### 3.1 Primary Tokens (`src/index.css` `@theme`)
-- **Canvas & Surfaces:**
-  - `paper`: `#f7f3ec` (global body canvas)
-  - `card`: `#fffdf9` (elevated card containers and input surfaces)
-  - `sand`: `#f1e7da` (warm sand-tinted tiles and sidebar panel)
-  - `sand-deep`: `#e5d7c3` (switch tracks, progress bar backgrounds)
-  - `surface`: `#faf4ec` (soft alternative surface)
-  - `line`: `#e4ddcf` (1px structural hairlines and dividers)
-- **Ink & Contrast:**
-  - `espresso`: `#1d1a16` (deep espresso ink for active buttons, badges, footer, and announcement strip)
-  - `on-espresso`: `#f2efe9` (warm text over espresso)
-  - `ink`: `#211d18` (primary typography, headings, prices)
-  - `muted`: `#6b6459` (secondary text, labels, breadcrumbs, inactive icons)
-- **Contrasting Pine/Moss Band:**
-  - `moss-950`: `#141c17` · `moss-900`: `#1c2a22` · `moss-800`: `#27382d` · `moss-600`: `#4a6354`
-  - `moss-mist`: `#eef3ef` (soft moss wash for media tiles)
-  - `on-moss`: `#f3eee4` (warm ivory text over moss)
-- **Harmonic Accents (Color Refresh):**
-  - `brand-600`: `#a05c2c` (burnished copper, primary interactive, focus rings, plus buttons)
-  - `brand-700`: `#844823` (hover/active copper)
-  - `brand-400`: `#c79258` (champagne copper for hairline accents)
-  - `clay`: `#c86a4b` (terracotta / brick for sale badges and highlights)
-  - `clay-mist`: `#f7ede8` (soft clay wash for media tiles)
-  - `saffron`: `#d99130` (golden saffron for seasonal eyebrows, stars, callouts)
-  - `saffron-mist`: `#fbf3e5` (warm saffron wash for tip cards and media tiles)
-  - `dusk-mist`: `#eef0ee` (soft dusk wash for media tiles)
-  - `cream`: `#faf5ed` (soft cream for pill chips and inverted text)
-
-### 3.2 Gradients & Utility Classes
-```css
-@utility bg-moss-band {
-  background-image: radial-gradient(120% 140% at 85% 0%, #27382d 0%, #1c2a22 55%, #141c17 100%);
-}
-@utility bg-espresso-band {
-  background-image: linear-gradient(180deg, #2b2620, #1d1a16);
-}
-@utility bg-copper-gradient {
-  background-image: linear-gradient(135deg, #c86a4b, #a05c2c 55%, #844823);
-}
-@utility rule-dots {
-  background-image: radial-gradient(circle, #dbcfbe 1.2px, transparent 1.6px);
-  background-size: 10px 10px;
-  background-position: center;
-  background-repeat: repeat-x;
-  height: 10px;
-}
-```
-
-### 3.3 Visual Distribution Ratio (Per Page)
-- ~60% `paper` / `card`
-- ~20% `sand` / `surface` (sidebar containers, tiles, alternating blocks)
-- ~10% `espresso` / `moss` (hero band, primary CTAs, footer, announcement)
-- ~10% accents: `brand-600` (copper), `clay` (sale badges), `saffron` (stars, eyebrows, tip card), and pastel mist tints.
+- **Paper & Sand (`paper`, `sand`, `card`):**
+  - `paper`: `#F7F3EB` · `on-paper`: `#231A15` (global body canvas)
+  - `sand`: `#EFE7DA` · `on-sand`: `#231A15` (layered sand containers, tiles, sidebar)
+  - `card`: `#FFFDF9` · `on-card`: `#231A15` (crisp warm-white product cards and inputs)
+  - `line`: `#E2D8C8` (soft warm borders and dividers)
+  - `muted`: `#605E58` (secondary text, labels, breadcrumbs)
+- **Editorial Bands (`espresso`, `moss-band`):**
+  - `espresso`: `#231A15` · `on-espresso`: `#F7F3EB` (header CTAs, active chips, mid-grid editorial breaks, footer)
+  - `moss-band`: `#1F2D24` · `on-moss-band`: `#F7F3EB` (shop hero band, philosophy section)
+- **Accents (`copper`, `saffron`, `saffron-mist`, `copper-mist`):**
+  - `copper` (`brand-600`): `#984F27` · `on-copper`: `#FFFFFF` (primary add-to-cart, links, consultation CTA)
+  - `copper-soft` (`brand-400`/`500`): `#B5673B`
+  - `copper-mist` (`brand-50`/`100`): `#F3E4DB` · `on-copper-mist`: `#341100` (active filter chips)
+  - `saffron`: `#E6B85C` · `on-saffron`: `#231A15` (seasonal eyebrows, active category tiles, star ratings, cart badge)
+  - `saffron-mist`: `#F5ECD7` · `on-saffron-mist`: `#231A15` (interior design tip card)
+- **Status:**
+  - `success`: `#2D5A3C` · `on-success`: `#FFFFFF`
+  - `error`: `#BA1A1A` · `on-error`: `#FFFFFF`
 
 ---
 
-## 4. Typography
+## 3. Typography
 
-| Role | Font Family | Usage & Specifications |
-|---|---|---|
-| **Persian Headings** | **Estedad** 400/500/700 | Hero H1 `clamp(2rem, 5vw, 4rem)`, Section H2 `clamp(1.5rem, 3vw, 2.5rem)`, Card title 14–16px |
-| **Persian Body** | **Vazirmatn** (variable) | 14–16px, line-height 1.8–1.85, `muted` for descriptions & captions |
-| **Latin Accents & Display** | **Playfair Display** | Eyebrow labels, wordmark, Latin numbers only |
+- **Vazirmatn** across display, headline, title, body, and label roles (`--font-heading` and `--font-body`).
+- **Playfair Display** (`--font-display` / `font-display`) strictly for subtle Latin brand wordmarks (`RUMA ATELIER`, `COLLECTIONS`, `STYLE PAIRINGS`, `OUR PHILOSOPHY`, `CURATE`).
+- **Critical Persian Typography Rules:**
+  - **Never** apply `letter-spacing` (`tracking-tight`, `tracking-wide`) or `text-transform` to Persian text.
+  - `letter-spacing` (`3px` / `0.42em`) is strictly for Latin text (`dir="ltr"` / `font-display`).
+  - Apply `text-balance` / `text-pretty` to headings and editorial copy.
+  - Format prices & digits using `formatPrice`, `formatMoney`, `formatNumber` (Persian digits + `تومان`).
 
-**Critical Persian Typography Rules:**
-- **Never** apply `letter-spacing` (e.g. `tracking-tight`, `tracking-wide`) or `text-transform` to Persian text. It breaks the cursive letter shaping and ligature connections.
-- Eyebrow `letter-spacing: 0.42em` is strictly for Latin text (`dir="ltr"`).
-- Always apply `text-wrap: balance` to headings for natural Persian line wrapping.
-- Prices & digits: Format using `formatPrice`, `formatMoney`, or `formatNumber` (Persian digits).
+---
+
+## 4. Layout, Shapes & Motion
+
+- **Grid:** `max-w-7xl` (`container-max`) on desktop, 4px/8px spacing rhythm, `section` = `56px` (`py-14`).
+- **Shapes:**
+  - Product cards & tip cards: `rounded-2xl` (16px) with `rounded-xl` (12px) inner media.
+  - Sand containers, filter sidebar, editorial bands, consultation CTA, and hero lifestyle frames: `rounded-3xl` (24px).
+  - Filter chips, segmented sort pills, and primary/secondary CTA buttons: `rounded-full` (9999px).
+- **Motion:**
+  - `state-change`: `150ms ease-out`
+  - `surface-enter`: `260ms cubic-bezier(0.2, 0, 0, 1)`
+  - `EASE = [0.22, 1, 0.36, 1]` for Framer Motion entrances; full `prefers-reduced-motion` support.
 
 ---
 

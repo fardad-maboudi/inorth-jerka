@@ -14,28 +14,28 @@ export const PRODUCT_MEDIA_FALLBACKS = {
     hoverImage: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&q=80&auto=format&fit=crop',
   },
   'table-mirror': {
-    image: 'https://images.unsplash.com/photo-1618220179428-22790b461013?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?w=800&q=80&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/aida/ALJJyrAnN67AcnXpurXOgh3kFmVbPMopRqrsgYQQrSiliWkGSpAV1XdcoWh9uA-tUlxu2rE5pYZZAPcnNDENx8oeR-IHLjcorKxT7WyfbXjl1McDm_gCo8kVZbZ0JTqlX7kH4nwlRHyzT4Ab8kEPF8CMrPWVuq7xFNE67h7ZHvIxSFXBXCyugQPe8NIIGClGX9ntu-7G4KsEaLJlINMjwMPhFo7oqL7bsr_Q0sk_IyLOoHIOTWLkccPOoYRASFti1OEwzA',
+    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrDxRymGPDhTOXy3gOQ0HXdpdRtl55eKhPzDoW6zIml3SaFPZqojnsZxwsJXZWv1xiqYUqDyHFpAe2hHD_KlBXmE1PjsOet_3BtbKgvLrEDAkvTu_7lUF3I7DTUKkU7N9YLJAIcgi2Wdho15VwOGCPr0Il4vr2dy8fvc9xSpRGls3eFUPtipQudf7F1dN5_XcqeLxLKi545K-GQCcbDK6WcHXzaDy7lodaH8mk8Eqsol2ugX0VrOfDbtWgkh',
   },
   'linen-tablecloth': {
-    image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=800&q=80&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/aida/ALJJyrBkNitf4A2Cks0vT5WiTqMP3c-1KIaDY-LkjVhcLFL3w3e-YF4dUrh1bcDXGGjbKPxBRhR39XdxS9sQCgwzKnkSxQDbMluCXsfuJpBJUi6O1kvV4cu65gRAefSKghi15TkXSvsYw-6mz9RmPOOg2wqs_UiUB2VFiruDuPYq6DNfScbTIHpLDdi3klVWZIK3x98tgfZ0tMSbMf9vYBx4rAoEKrEuUe8Nlw0_NNC166hheslev7sMVRorgFc',
+    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrDivdyzQ824UfZWEQs1LejpMoLg55atzOQWhACYXkvoLSmgwowEJO9zBtN-O5FPSyh42LD2dI1K4S81uQRXsDUBg74U9meOs6X4k5Gbr29P0whnMuUfm9UHUYcpaGLOQgpjNMVldm8ghs5WwZjOCmK4rmktr1Fj1DxQSDN1McVXFqakq9wSZ1znuCoqd_kiCXMjFhbESpNw049f3GWUVVDkhaqf7WenxTKcIXqbE1odsVs9fhLrqBnb1GR3YrI',
   },
   'wall-print': {
     image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&q=80&auto=format&fit=crop',
     hoverImage: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80&auto=format&fit=crop',
   },
   'small-vase': {
-    image: 'https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?w=800&q=80&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/aida/ALJJyrAKGwKCTaLkvZQhs1N7NypZfVTENY87011qlLskvrvELyesTV4QBpb_BIIQDSAr5DJRol4QNTEV98DE-9P6JOpOjAo1TjfSH7qN79JqiY3a16B5yakBwJzX_syKuuZ0AzBtZbOp4kee5zDYHJ21LXHKJ6tEzJ3HqQw257r5oHrWn9-5Seh0c-c3LyMa2W3IGP_X55m2MSRdA3Crv6PadyUSo6NKdqJ_nfV7H8R_JPOzH8glQibPNO0nC3JuiA',
+    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrDs8SP9ay1aRQCkkW2l14Abi-RIYQS0ZnNctKl_0dM0taGxefsZsYo2jmVF071xa8jQ_x2qqr3dPM9hL_HnEBGOOtFsX4SGFdjQamBv4M-ZYxiZg7YgFw_CvnbB3-qynnC3_v-8q6bpJ89ySWeqbqDP-LO63cfP8f4pq3opyJeC6RmL9zBlcRXOrMvTDcaj9KFsIKU7qIa8WZ9Fg_0NpZtLLv_NDmCnC5dRf-AFhyz8-IkivmQKYEv1J2CrS6AV',
   },
   'scented-candle': {
-    image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?w=800&q=80&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/aida/ALJJyrBkpTjkjIhbF8oCpJh6IvDNu4h9bANi16yAo7tGbxfqWMiUM9_6dUAXjHPZyG3EqioEWBHP5UcKzviS8MSqD6CK9Nr0RPYw3yHghGmw2pS04gc0cvmbf8UyOelFcM6FdfOyyH1bEzJ4DSI1XFM6V7q9gtbdKMUDrN3V6OiiNu37gLu1pwmHuyO0Cg8jqlL0n5kUgaiJRq06lWu7zkhmI9JEaalwqPScwtGOCwWsEHYHk2AclBkFXZl-JLjB_PLa',
+    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrCr5v_8xQQyDZDNtneWEqYregdQ2QWTBRJlxiELzatIHT_4BmicX7jvarRREdQF_tftWSaNpFLYhw8aZO4mbKRhRartrVD-dY2pRpbwTq2qZyz5Oqkdz16ud-E7qrRJLuFc4OOaLQXh3OZg1TrrG0bpXt46K3rfnGutC44BWlECHj6dZOwi7sXUlQlqgnwkjcT9r6uq9jbQ8FvgZ0UA52GFnKBC0mr3o4Icg3CtAJKEQ2cdfCVkTAu6LYPZvGdQ',
   },
   'fabric-cushion': {
-    image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/aida/ALJJyrDivdyzQ824UfZWEQs1LejpMoLg55atzOQWhACYXkvoLSmgwowEJO9zBtN-O5FPSyh42LD2dI1K4S81uQRXsDUBg74U9meOs6X4k5Gbr29P0whnMuUfm9UHUYcpaGLOQgpjNMVldm8ghs5WwZjOCmK4rmktr1Fj1DxQSDN1McVXFqakq9wSZ1znuCoqd_kiCXMjFhbESpNw049f3GWUVVDkhaqf7WenxTKcIXqbE1odsVs9fhLrqBnb1GR3YrI',
+    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrBwgpwWLmbbdxm-pPq-YutLmoKq2zQ4_Xa-ICDZBiQBqR5_xwPHQ5OnxKqgR4TDBE3cQgXb4jHFtcsBZ7-8OZZoGB8rcYU1Coem5H3xb5Io3xhYPif9IA2pBUl-jclwDjo7HJgAhxcC9K9Q3FAxqhJIokIFiInjI-cLlLn7cPAGf9HnljvN50L-LEANfdyxN0NqGuQ_22Q4zCHkcZnZD43mznf0qBwdbC-0IXK3wiG_c0xXAPuk5oJsH9R7',
   },
   'wood-coaster': {
     image: 'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=800&q=80&auto=format&fit=crop',
@@ -50,8 +50,8 @@ export const PRODUCT_MEDIA_FALLBACKS = {
     hoverImage: 'https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=800&q=80&auto=format&fit=crop',
   },
   'desk-lamp': {
-    image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800&q=80&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/aida/ALJJyrAK-VMUaOl-6WyB9zi7SlhpyJ0gOtT6Bjc8vWvyeRcOs9Y6lqB7lkAadk-JFebSLilIRboZ1W1DSsKP4O-r78bAaqCkEmuL2y05IzIk0EBXphgZB80b9Okibq285f7iXmBSirNBUDF6b5E_-5daubsDB2Dlcih11z0hfVx0cg0ePVrB0cR-EdLzpcde3xRfASnNcxFSOZ8MkNsvX3_wC2-_YIyWU3JQn_u3e3ZPS9AlTvIF_2kHdyEddA',
+    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrAK-VMUaOl-6WyB9zi7SlhpyJ0gOtT6Bjc8vWvyeRcOs9Y6lqB7lkAadk-JFebSLilIRboZ1W1DSsKP4O-r78bAaqCkEmuL2y05IzIk0EBXphgZB80b9Okibq285f7iXmBSirNBUDF6b5E_-5daubsDB2Dlcih11z0hfVx0cg0ePVrB0cR-EdLzpcde3xRfASnNcxFSOZ8MkNsvX3_wC2-_YIyWU3JQn_u3e3ZPS9AlTvIF_2kHdyEddA',
   },
   'storage-box': {
     image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80&auto=format&fit=crop',
@@ -66,8 +66,8 @@ export const PRODUCT_MEDIA_FALLBACKS = {
     hoverImage: 'https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=800&q=80&auto=format&fit=crop',
   },
   'ceramic-mug': {
-    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/aida/ALJJyrDZAoJCuGMxVubOalo33-y717NpQsC4-lTKZ9LkbTd31X4J5p-Mk1lJfGE2J3MUKf7ilteDW3qz5uywL4HCtWAzSjLu1j1DO4bodknl1GCDNqYRGKUiczyRoGqUlD4hFTl5KcO0OFzT8QYTv4bUA61iP8euRVYXCvCZ1Y80Zf07aXeIjcEzNuol29A8praSy1bLDA21_fi2vtJkfMveCZ_i6SVmMLuNsk9g2OdHcluelDTi0UNGSaSe7Bc',
+    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrDs8SP9ay1aRQCkkW2l14Abi-RIYQS0ZnNctKl_0dM0taGxefsZsYo2jmVF071xa8jQ_x2qqr3dPM9hL_HnEBGOOtFsX4SGFdjQamBv4M-ZYxiZg7YgFw_CvnbB3-qynnC3_v-8q6bpJ89ySWeqbqDP-LO63cfP8f4pq3opyJeC6RmL9zBlcRXOrMvTDcaj9KFsIKU7qIa8WZ9Fg_0NpZtLLv_NDmCnC5dRf-AFhyz8-IkivmQKYEv1J2CrS6AV',
   },
   'mouse-pad': {
     image: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?w=800&q=80&auto=format&fit=crop',
@@ -82,8 +82,8 @@ export const PRODUCT_MEDIA_FALLBACKS = {
     hoverImage: 'https://images.unsplash.com/photo-1582966772680-860e372bb558?w=800&q=80&auto=format&fit=crop',
   },
   'leather-cardholder': {
-    image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/aida/ALJJyrAYatXYkyOG_lwB_IegEhefd5pKdE2FMb-xayylRkXVnuUk3yktsCdzcVKiCD-vSajQy2Hzi6j84ainCPLkj6GigNzImsmYHK9ar8NrE1qUbYMHLQ9GWAEHr7ZXafX_OnmZronKQzwMytf0-csm6mZq35QsQrfCSVuCuDW6y80iX4PWpVFg5vmIOccsQQq-i8iRUV81H9T-_TTcvHzhUC4pzqKYZk5n0rtBYmHkXealkedTV5fbk4Qlwt8h',
+    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrAYatXYkyOG_lwB_IegEhefd5pKdE2FMb-xayylRkXVnuUk3yktsCdzcVKiCD-vSajQy2Hzi6j84ainCPLkj6GigNzImsmYHK9ar8NrE1qUbYMHLQ9GWAEHr7ZXafX_OnmZronKQzwMytf0-csm6mZq35QsQrfCSVuCuDW6y80iX4PWpVFg5vmIOccsQQq-i8iRUV81H9T-_TTcvHzhUC4pzqKYZk5n0rtBYmHkXealkedTV5fbk4Qlwt8h',
   },
   'hardcover-notebook': {
     image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&q=80&auto=format&fit=crop',
