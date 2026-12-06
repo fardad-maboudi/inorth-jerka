@@ -1,10 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ShoppingBag, Menu, X, Check, User } from 'lucide-react';
+import { ShoppingBag, Menu, X, Check, User, LogOut } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
-import { useAtelierStore } from '@/lib/atelier-store';
+import { signOut, useAtelierStore } from '@/lib/atelier-store';
 import { ROUTES } from '@/lib/routes';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import CartDrawer from '@/components/CartDrawer';
 import { CartDrawerContext } from '@/components/cart-drawer-context';
 import { homeContent } from '@/pages/home.content';
@@ -61,6 +69,7 @@ function Header({ drawer }) {
   const { currentUser, isAuthenticated, storeSettings } = useAtelierStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const isHome = location.pathname === '/' || location.pathname === ROUTES.home;
   const [scrolled, setScrolled] = useState(() => typeof window !== 'undefined' && window.scrollY > 20);
 
@@ -144,26 +153,59 @@ function Header({ drawer }) {
           {/* Inline-end: Account + Cart cluster */}
           <div className="flex items-center justify-end gap-1.5 sm:gap-2.5">
             {isAuthenticated && currentUser ? (
-              <Link
-                to={ROUTES.profile}
-                aria-label={`حساب کاربری ${currentUser.name}`}
-                className="flex items-center gap-2 rounded-full border border-line bg-sand py-1.5 ps-2 pe-3.5 text-xs sm:text-sm font-semibold text-espresso transition-[background-color,border-color,transform] duration-150 ease-out hover:border-copper active:scale-95"
-              >
-                <span className="grid size-6 place-items-center rounded-full bg-copper text-[11px] font-semibold text-on-copper">
-                  {currentUser.name?.slice(0, 1) || 'ر'}
-                </span>
-                <span className="hidden sm:inline max-w-28 truncate leading-none">
-                  {currentUser.name}
-                </span>
-              </Link>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  aria-label={`حساب کاربری ${currentUser.name}`}
+                  title={currentUser.name}
+                  className="grid size-10 place-items-center rounded-full border border-line bg-sand text-espresso transition-[background-color,border-color,color,transform] duration-150 ease-out hover:border-copper hover:text-copper active:scale-95 cursor-pointer"
+                >
+                  <User size={18} strokeWidth={1.9} />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  className="min-w-56 rounded-2xl border-line bg-card p-1.5 text-ink shadow-lg"
+                >
+                  <DropdownMenuLabel className="px-3 py-2">
+                    <p className="font-heading text-sm font-bold text-espresso truncate">
+                      {currentUser.name}
+                    </p>
+                    {currentUser.phone && (
+                      <p dir="ltr" className="mt-0.5 text-right text-xs font-normal text-muted">
+                        {currentUser.phone}
+                      </p>
+                    )}
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator className="my-1 bg-line/70" />
+                  <DropdownMenuItem
+                    onSelect={() => navigate(ROUTES.profile)}
+                    className="gap-2.5 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-ink hover:bg-sand/80 focus:bg-sand/80 focus:text-espresso"
+                  >
+                    <User size={15} className="text-copper" />
+                    <span>پروفایل کاربری</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator className="my-1 bg-line/70" />
+                  <DropdownMenuItem
+                    onSelect={() => {
+                      signOut();
+                      if (location.pathname === ROUTES.profile || location.pathname === ROUTES.admin) {
+                        navigate(ROUTES.login);
+                      }
+                    }}
+                    className="gap-2.5 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-state-error-ink hover:bg-clay-mist focus:bg-clay-mist focus:text-state-error-ink"
+                  >
+                    <LogOut size={15} />
+                    <span>خروج از حساب کاربری</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             ) : (
               <Link
                 to={ROUTES.login}
                 aria-label="ورود یا ثبت‌نام در روما"
-                className="flex items-center gap-1.5 rounded-full border border-line bg-card/90 py-2 px-3 sm:py-2 sm:px-3.5 text-xs sm:text-sm font-semibold text-espresso backdrop-blur-xs transition-[background-color,border-color,color,transform] duration-150 ease-out hover:border-copper hover:text-copper active:scale-95"
+                title="ورود / ثبت‌نام"
+                className="grid size-10 place-items-center rounded-full border border-line bg-card/90 text-espresso backdrop-blur-xs transition-[background-color,border-color,color,transform] duration-150 ease-out hover:border-copper hover:text-copper active:scale-95"
               >
-                <User size={15} strokeWidth={1.9} className="text-copper" />
-                <span>ورود</span>
+                <User size={18} strokeWidth={1.9} className="text-copper" />
               </Link>
             )}
 

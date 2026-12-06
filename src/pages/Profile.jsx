@@ -460,6 +460,19 @@ export default function Profile() {
                     <Award size={13} />
                     <span>عضو {user.tier || 'روما'}</span>
                   </span>
+                  {isAuthenticated && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        signOut();
+                        navigate(ROUTES.login);
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-on-moss/25 bg-on-moss/10 px-3 py-1 font-heading text-xs font-bold text-on-moss transition-colors hover:bg-on-moss/20 active:scale-95 cursor-pointer"
+                    >
+                      <LogOut size={13} />
+                      <span>خروج</span>
+                    </button>
+                  )}
                 </div>
                 <p className="mt-1.5 text-xs sm:text-sm text-on-moss/70">
                   <span dir="ltr">{localPhone(user.phone) || user.phone}</span>
