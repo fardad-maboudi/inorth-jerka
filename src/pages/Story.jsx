@@ -3,421 +3,86 @@ import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
   ChevronLeft,
+  Compass,
   Gem,
-  Hourglass,
-  Hammer,
-  Sparkles,
+  Gift,
+  Handshake,
+  Mail,
   MapPin,
   Phone,
-  Mail,
-  Gift,
 } from 'lucide-react';
 import { useCategories, useProductSearch } from '@/api/plugins/ecommerce';
 import Reveal from '@/components/Reveal';
 import SeoHead from '@/seo/SeoHead';
 import { useAtelierStore } from '@/lib/atelier-store';
-import { PRODUCT_MEDIA_FALLBACKS } from '@/lib/product-media';
-import { formatMoney, formatNumber } from '@/lib/money';
-import { fadeUp, staggerParent } from '@/lib/motion';
+import { formatNumber } from '@/lib/money';
+import { EASE } from '@/lib/motion';
 import { ROUTES } from '@/lib/routes';
 import { siteConfig } from '@/config/site';
 import { homeContent } from './home.content';
 
-const ICON_MAP = {
-  Gem,
-  Hourglass,
-  Hammer,
-  Sparkles,
-};
+const HERO_PANORAMA_IMAGE =
+  'https://lh3.googleusercontent.com/aida/ALJJyrBEnoGQwosb2ch8TpjjBToPuBp9Z25ov2uqDcN5Btx-3CZtw_qwnq-P1L-e0ctX4mgTJwboFvIAad7sRTCKkS4lVZJJsn4RGmnk0gj_xmAuHvuMcyig8A2D7DUbBWwnnXS8jwjD0V-_4EGwxJiWzWsOafZUw2hJeZO35haP2MJP5OOkAzvPkJQ9zXuX7qlBJFssGTBvg2TNjOR7ZukK2oE_96pzYzDvt06FKhmMM6HVKyOpwL2_KpWsIXHNfkppHA';
 
-const PILLAR_COMPANIONS = [
+const COLLAGE_PRIMARY_IMAGE =
+  'https://lh3.googleusercontent.com/aida/ALJJyrADDiKJDyHTqpUHZ89_a7R_aPGiNre6DE6pzvTO-IwC9qp9LQUMpcfjfOuKN_07ngK9H1cEJ9SEr_k85ISgKIUkb-37iNXPm_rFrABFYNwQf_SlW2M-yS9pFKKj0-WIOcrZ3b6OwwKH476nGVu4IDi9w2z-DuxZCc6HWsxLewvHaodYPJ3Obr-R-J11X5jqXw6IpAFtj9v_B82mdsKT8h8XloTrOM9sI1IxugF7bdVPrys1DnWwAdfN4Spaqg';
+
+const COLLAGE_SECONDARY_IMAGE =
+  'https://lh3.googleusercontent.com/aida/ALJJyrDYgmLrLELeaUsjAXT9fvxa4MoNNaXCBw29KV09ZmhnGmYet3Mt_Ye1rzgAmsRfJp6J6kJ7fksRFtCJkGpkYIRBqduhf4dZw3Ec-yjgFBx1CRQt5whTYbJPawwjooWZ4El7jJ2zlMQab_mpx6mwolcIq95I0_EOXLP5gGg6d15ihEnkDbLgt1A_MBrZ8susluOn78Wv5SO8RyYNVgdsmbS1atD8vS5gxGulAC6DLRCv8aeTQgbDt_6PC_g';
+
+const PILLAR_CHAPTERS = [
   {
-    chapter: '۰۱',
-    latin: 'MATERIAL PURITY',
-    materialNote: 'سرامیک دست‌ساز، چرم گیاهی و کتان ارگانیک',
-    image: PRODUCT_MEDIA_FALLBACKS['small-vase'].image,
-    imageAlt: 'سرامیک دست‌ساز و بافت‌های طبیعی روما',
+    id: 'material-purity',
+    badge: 'MATERIAL PURITY',
+    badgeTone: 'bg-copper-mist text-on-copper-mist',
+    icon: Gem,
+    title: '۱. اصالت متریال و بافت طبیعی',
+    description:
+      'سنگ مرمر و تراورتن با رگه‌های طبیعی، چوب گردوی پرداخت‌شده با روغن‌های گیاهی، سرامیک دست‌ساز و کتان ارگانیک. در روما هیچ متریال مصنوعی جایگزین لمس واقعی طبیعت نمی‌شود.',
+    note: 'سرامیک دست‌ساز · سنگ معدن · کتان ارگانیک',
+    image:
+      'https://lh3.googleusercontent.com/aida/ALJJyrDBCNPyvE3AGHgcN5-o1rOHgreYz4pnT_MC9T1s48BqJ4wrYg2n9mBzU7Y_-GpZpJHXhx8cDTC33WuMO4YxzwRo6V8uRORweW2cpKcUl1EYpGZlIRj_pFwTAzi7TiKp6YmH3KUrNuRqFGxC-BFkuR40prlJBxzoAOHbRGvQ_O38ECOodCKBHZjOHJDJNf3u-cR9SDUyzJ5iySdVMyDnDmDJzGL_3UHvy3GSqCobOItcd3JaDttIvQeA6I4o',
+    imageAlt: 'اصالت متریال طبیعی',
+    reversed: false,
   },
   {
-    chapter: '۰۲',
-    latin: 'TIMELESS FORM',
-    materialNote: 'خطوط آرام و تناسباتی فراتر از مدهای فصلی',
-    image: PRODUCT_MEDIA_FALLBACKS['desk-lamp'].image,
-    imageAlt: 'نورپردازی و فرم‌های بی‌زمان روما',
+    id: 'timeless-form',
+    badge: 'TIMELESS FORM',
+    badgeTone: 'bg-saffron-mist text-on-saffron-mist',
+    icon: Compass,
+    title: '۲. طراحی بی‌زمان و آرامش بصری',
+    description:
+      'آثاری که وابسته به موج‌های زودگذر نیستند و با گذر سال‌ها و تغییر چیدمان خانه همچنان اصالت و زیبایی خود را حفظ می‌کنند. تناسبات دقیق، خطوط آرام و پالت رنگی خاکی.',
+    note: 'خطوط آرام · تناسباتی فراتر از مدهای فصلی',
+    image:
+      'https://lh3.googleusercontent.com/aida/ALJJyrDBXaFvLh_O3yrG5HIhXJEpbMfVc_vSjqfEarsgIbOS7mNB8h4F9YaLOC4ShyV_MebKrx6XkYEb3rLVkzL3TmFpBZF1o5Y3QDHbvRN-DK_t80n0MI-0_htvw0Am-hwBksyJepn3oqn03JReGTSZ-RWMaB2a2XMfap9A1NISlYNdOQhbI0KWaoXRsYtRuEw_ob1yXtPHgoqYLfTOPHN8pdmRpqdbWHQp9mdK0AeTA8eJVoiob7urttrbWg',
+    imageAlt: 'طراحی بی‌زمان و نورپردازی آرام',
+    reversed: true,
   },
   {
-    chapter: '۰۳',
-    latin: 'CRAFT INTEGRITY',
-    materialNote: 'همکاری مستقیم با کارگاه‌ها و هنرمندان مستقل',
-    image: PRODUCT_MEDIA_FALLBACKS['leather-cardholder'].image,
-    imageAlt: 'دسترنج و ظرافت دوخت کارگاهی',
+    id: 'craft-integrity',
+    badge: 'CRAFT INTEGRITY',
+    badgeTone: 'bg-copper-mist text-on-copper-mist',
+    icon: Handshake,
+    title: '۳. احترام به دست‌رنج کارگاه‌های مستقل',
+    description:
+      'حمایت مستقیم از کارگاه‌های محلی و هنرمندان مستقل؛ هر سفارش با نام سازنده، شناسنامه متریال و بسته‌بندی محافظ اختصاصی روما برای شما ارسال می‌شود.',
+    note: 'همکاری مستقیم با کارگاه‌ها و هنرمندان مستقل',
+    image:
+      'https://lh3.googleusercontent.com/aida/ALJJyrA8bTSZhnX2GXFpX9G8CFM3z_0VXoVRYNc2tUcVr7rax4sFQZizsncvjrJwHchegULbdyOipWLevOTmlD6F1Lm_VnfTDXv3eV5TkkqQRC5QOePaxzxDtz-KilCvRx4jz4ng5PYRJslXskbO5vvKocbkqQNupCd-PsPT3X0DlZRgiqinIR33Nfq_WWHgVwDDJtal_jpAtVY-X0b6fhnr6X3TZ2vHZUUem6_U9PMSuzDcAUtazLMCtZ-N7e5R',
+    imageAlt: 'احترام به دست‌رنج هنرمندان',
+    reversed: false,
   },
 ];
 
-/* --------------------------------------------------------------------------
-   1. MANIFESTO HERO (Deep Pine Moss — signature BrandStory DNA)
-   -------------------------------------------------------------------------- */
-function StoryHero({ totalProducts, totalCategories, freeShippingThreshold }) {
-  const shouldReduceMotion = useReducedMotion();
-  const story = homeContent.brandStory;
-  const hero = homeContent.hero;
-
-  const containerVariants = shouldReduceMotion
-    ? { hidden: {}, show: { transition: { staggerChildren: 0.04 } } }
-    : staggerParent;
-  const itemVariants = shouldReduceMotion
-    ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.3 } } }
-    : fadeUp;
-
-  const stats = [
-    {
-      label: 'آثار فعال در گالری',
-      value: totalProducts > 0 ? `${formatNumber(totalProducts)} اثر` : 'منتخب فصلی',
-    },
-    {
-      label: 'مجموعه‌ها و شاخه‌های هنر',
-      value: `${formatNumber(totalCategories)} مجموعه`,
-    },
-    {
-      label: 'آستانه ارسال رایگان',
-      value: formatMoney(freeShippingThreshold, 'IRT'),
-    },
-    {
-      label: 'تضمین همراهی',
-      value: '۷ روز بازگشت بی‌قیدوشرط',
-    },
-  ];
-
-  return (
-    <section className="relative overflow-hidden bg-moss-band text-on-moss-band">
-      <div
-        aria-hidden="true"
-        dir="ltr"
-        className="pointer-events-none absolute -top-8 end-6 select-none font-display text-[7rem] font-bold tracking-[0.08em] text-on-moss-band/[0.035] sm:text-[11rem] lg:text-[15rem]"
-      >
-        {hero.watermark}
-      </div>
-
-      <div className="container-max relative z-10 py-12 sm:py-16 lg:py-20">
-        <nav aria-label="مسیر صفحه" className="mb-8 flex items-center gap-2 text-xs text-on-moss-band/70">
-          <Link
-            to={ROUTES.home}
-            className="transition-colors duration-150 hover:text-saffron"
-          >
-            خانه
-          </Link>
-          <ChevronLeft size={13} className="text-saffron" aria-hidden />
-          <span className="font-medium text-on-moss-band">داستان روما</span>
-        </nav>
-
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="show"
-            className="lg:col-span-7 text-start"
-          >
-            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3">
-              <span dir="ltr" className="font-display text-xs uppercase tracking-[0.28em] text-saffron">
-                {story.eyebrow}
-              </span>
-              <span className="h-3 w-px bg-on-moss-band/25" aria-hidden />
-              <span dir="ltr" className="font-display text-[11px] tracking-[0.22em] text-on-moss-band/65">
-                {hero.est}
-              </span>
-              <span className="h-3 w-px bg-on-moss-band/25" aria-hidden />
-              <span className="text-xs text-on-moss-band/75">{hero.location}</span>
-            </motion.div>
-
-            <motion.h1
-              variants={itemVariants}
-              className="mt-5 font-heading text-3xl font-bold leading-[1.4] text-on-moss-band sm:text-4xl lg:text-[42px] text-balance"
-            >
-              {story.quote}
-            </motion.h1>
-
-            <motion.p
-              variants={itemVariants}
-              className="mt-6 max-w-2xl text-base leading-8 text-on-moss-band/85 sm:text-[17px]"
-            >
-              {story.description}
-            </motion.p>
-
-            <motion.p
-              variants={itemVariants}
-              className="mt-4 max-w-2xl text-sm leading-7 text-on-moss-band/70"
-            >
-              {hero.description}
-            </motion.p>
-
-            <motion.div variants={itemVariants} className="mt-9 flex flex-wrap items-center gap-4">
-              <Link
-                to={ROUTES.shop}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-saffron px-7 py-3.5 text-sm font-semibold text-on-saffron transition-[background-color,transform] duration-150 ease-out hover:bg-card active:scale-[0.98]"
-              >
-                <span>{story.cta.label}</span>
-                <ArrowLeft size={16} strokeWidth={1.8} aria-hidden />
-              </Link>
-              <a
-                href="#pillars"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-on-moss-band/25 bg-on-moss-band/5 px-6 py-3.5 text-sm font-medium text-on-moss-band transition-[background-color,border-color,transform] duration-150 ease-out hover:border-saffron/60 hover:bg-on-moss-band/10 active:scale-[0.98]"
-              >
-                <span>مرور اصول و کارگاه</span>
-              </a>
-            </motion.div>
-          </motion.div>
-
-          <Reveal delay={0.15} className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-on-moss-band/15 bg-moss-950 shadow-xl">
-                <img
-                  src={story.image}
-                  alt="فضای داخلی و چیدمان آتلیه روما"
-                  width={800}
-                  height={1000}
-                  className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 motion-reduce:transition-none motion-reduce:hover:transform-none"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-moss-band/85 via-moss-band/25 to-transparent"
-                />
-                <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-3">
-                  <span className="text-xs font-medium text-on-moss-band/90">
-                    آتلیه طراحی و خانه روما
-                  </span>
-                  <span dir="ltr" className="font-display text-[11px] tracking-[0.22em] text-saffron">
-                    ATELIER
-                  </span>
-                </div>
-              </div>
-
-              <div className="hidden sm:block absolute -bottom-6 -start-6 w-36 md:w-44 aspect-square overflow-hidden rounded-2xl border-2 border-moss-band bg-sand shadow-lg">
-                <img
-                  src={hero.images.secondary}
-                  alt="جزئیات بافت و نور در بوتیک روما"
-                  loading="lazy"
-                  width={360}
-                  height={360}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        <div className="mt-14 grid grid-cols-2 gap-4 border-t border-on-moss-band/15 pt-8 sm:grid-cols-4 sm:gap-6">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-start">
-              <p className="text-xs text-on-moss-band/65">{stat.label}</p>
-              <p className="mt-1.5 font-heading text-base font-bold text-saffron sm:text-lg">
-                {stat.value}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* --------------------------------------------------------------------------
-   2. THREE PILLARS (Expanded BrandStory Points)
-   -------------------------------------------------------------------------- */
-function PhilosophyPillars() {
-  const points = homeContent.brandStory.points;
-
-  return (
-    <section id="pillars" className="section-padding scroll-mt-20 bg-paper">
-      <div className="container-max">
-        <div className="mb-10 max-w-2xl md:mb-14 text-start">
-          <p dir="ltr" className="eyebrow inline-block">
-            THREE PILLARS
-          </p>
-          <h2 className="mt-2 font-heading text-[26px] font-bold leading-[34px] text-espresso lg:text-[34px] lg:leading-[44px] text-balance">
-            سه‌گانه‌ی فلسفه‌ی روما
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-muted md:text-base">
-            سه معیار تغییرناپذیر که پیش از ورود هر اثر به گالری روما، آن را با دقت می‌آزماییم
-          </p>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-3 lg:gap-8">
-          {points.map((pt, idx) => {
-            const Icon = ICON_MAP[pt.icon] || Sparkles;
-            const companion = PILLAR_COMPANIONS[idx % PILLAR_COMPANIONS.length];
-
-            return (
-              <Reveal key={pt.title} delay={idx * 0.08}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-4 transition-colors duration-150 hover:border-copper">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sand">
-                    <img
-                      src={companion.image}
-                      alt={companion.imageAlt}
-                      loading="lazy"
-                      width={640}
-                      height={480}
-                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
-                    />
-                    <div className="absolute top-3 start-3 flex items-center gap-2 rounded-full bg-espresso/85 px-3 py-1 text-xs font-bold text-saffron backdrop-blur-xs">
-                      <span>{companion.chapter}</span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-1 flex-col p-3 pt-5">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sand text-copper">
-                        <Icon size={19} strokeWidth={1.6} />
-                      </div>
-                      <span dir="ltr" className="font-display text-[10px] tracking-[0.24em] text-muted">
-                        {companion.latin}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-4 font-heading text-xl font-bold text-espresso">
-                      {pt.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-7 text-muted">
-                      {pt.text}
-                    </p>
-
-                    <div className="mt-auto pt-5">
-                      <div className="rule-dots mb-3" />
-                      <p className="text-xs font-medium text-copper">
-                        {companion.materialNote}
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* --------------------------------------------------------------------------
-   3. ATELIER INVITATION BAND (Uses live storeSettings)
-   -------------------------------------------------------------------------- */
-function AtelierInvitation({ storeSettings }) {
-  const season = homeContent.seasonBanner;
-
-  return (
-    <section id="atelier" className="scroll-mt-20 border-t border-line bg-sand/45 py-14 sm:py-16">
-      <div className="container-max">
-        <div className="relative overflow-hidden rounded-3xl bg-espresso text-on-espresso shadow-lg">
-          <img
-            src={season.image}
-            alt="آتلیه و گالری روما"
-            loading="lazy"
-            width={1600}
-            height={700}
-            className="absolute inset-0 h-full w-full object-cover opacity-30"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-l from-espresso via-espresso/90 to-espresso/65"
-          />
-
-          <div className="relative z-10 grid gap-10 p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14">
-            <div className="lg:col-span-7 text-start">
-              <div className="flex items-center gap-3">
-                {siteConfig.logoUrl && (
-                  <img
-                    src={siteConfig.logoUrl}
-                    alt="نشان روما"
-                    width={36}
-                    height={36}
-                    className="size-9 rounded-full bg-paper/90 p-1 object-contain"
-                  />
-                )}
-                <span dir="ltr" className="font-display text-xs tracking-[0.28em] text-saffron">
-                  VISIT THE ATELIER
-                </span>
-              </div>
-
-              <h2 className="mt-4 font-heading text-2xl font-bold leading-snug text-on-espresso sm:text-3xl lg:text-4xl text-balance">
-                {storeSettings?.storeName || 'روما — آتلیه طراحی و خانه'}
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-7 text-on-espresso/80 sm:text-base">
-                {season.subtitle}
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-4">
-                <Link
-                  to={ROUTES.shop}
-                  className="inline-flex items-center gap-2 rounded-full bg-saffron px-6 py-3 text-sm font-semibold text-on-saffron transition-[background-color,transform] duration-150 ease-out hover:bg-card active:scale-[0.98]"
-                >
-                  <span>مشاهده همه آثار</span>
-                  <ArrowLeft size={16} strokeWidth={1.8} aria-hidden />
-                </Link>
-                <Link
-                  to={ROUTES.shopIndex}
-                  className="inline-flex items-center gap-2 rounded-full border border-on-espresso/25 px-6 py-3 text-sm font-medium text-on-espresso transition-[background-color,border-color,transform] duration-150 ease-out hover:border-saffron hover:bg-on-espresso/10 active:scale-[0.98]"
-                >
-                  <span>مرور دسته‌بندی‌ها</span>
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="space-y-4 rounded-2xl border border-on-espresso/15 bg-on-espresso/10 p-6 backdrop-blur-md">
-                <div className="flex items-start gap-3">
-                  <MapPin size={18} className="mt-0.5 shrink-0 text-saffron" />
-                  <div>
-                    <p className="text-xs text-on-espresso/65">نشانی گالری</p>
-                    <p className="mt-1 text-sm font-medium leading-6 text-on-espresso">
-                      {storeSettings?.studioAddress || 'تهران، الهیه، خیابان فرشته، پلاک ۲۴، گالری روما'}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="h-px bg-on-espresso/15" />
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="flex items-start gap-2.5">
-                    <Phone size={16} className="mt-0.5 shrink-0 text-saffron" />
-                    <div>
-                      <p className="text-xs text-on-espresso/65">تلفن آتلیه</p>
-                      <p dir="ltr" className="mt-1 text-end text-sm font-semibold text-on-espresso">
-                        {storeSettings?.supportPhone || '۰۲۱-۲۲۶۵۸۴۱۰'}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Mail size={16} className="mt-0.5 shrink-0 text-saffron" />
-                    <div>
-                      <p className="text-xs text-on-espresso/65">رایانامه</p>
-                      <p dir="ltr" className="mt-1 text-end text-sm font-medium text-on-espresso">
-                        {storeSettings?.supportEmail || 'atelier@ruma.ir'}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {storeSettings?.giftWrapAvailable && (
-                  <>
-                    <div className="h-px bg-on-espresso/15" />
-                    <div className="flex items-center gap-2 text-xs text-saffron">
-                      <Gift size={14} aria-hidden />
-                      <span>بسته‌بندی هدیه امضادار روما برای تمامی سفارش‌ها فعال است</span>
-                    </div>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* --------------------------------------------------------------------------
-   STORY PAGE EXPORT (`/story`)
-   -------------------------------------------------------------------------- */
+/**
+ * RUMA Story Page (`/story`):
+ * Centered editorial manifesto hero with panoramic frame & metrics strip,
+ * warm sand founder's narrative & 2-photo collage, alternating 3-pillar chapters,
+ * and deep espresso showroom & concierge band.
+ */
 export default function Story() {
+  const shouldReduceMotion = useReducedMotion();
   const { storeSettings } = useAtelierStore();
 
   const { data: categories = [] } = useCategories({ limit: 20 });
@@ -435,21 +100,318 @@ export default function Story() {
       ? categories.length
       : homeContent.categories.fallbacks.length;
 
-  const freeShippingThreshold = storeSettings?.freeShippingThreshold ?? 5000000;
-
   return (
-    <>
+    <div className="min-h-screen bg-paper">
       <SeoHead
-        title="داستان و فلسفه روما | RUMA Atelier"
+        title="داستان و فلسفه روما | RUMA"
         description={homeContent.brandStory.description}
       />
-      <StoryHero
-        totalProducts={totalProducts}
-        totalCategories={totalCategories}
-        freeShippingThreshold={freeShippingThreshold}
-      />
-      <PhilosophyPillars />
-      <AtelierInvitation storeSettings={storeSettings} />
-    </>
+
+      {/* 1. Centered Editorial Manifesto Hero */}
+      <section className="max-w-7xl mx-auto px-6 pt-12 pb-14">
+        <motion.div
+          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0.2 : 0.45, ease: EASE }}
+          className="flex flex-col items-center text-center gap-4 max-w-3xl mx-auto mb-10"
+        >
+          <nav
+            aria-label="مسیر صفحه"
+            className="flex items-center gap-2 text-[11px] font-medium text-muted"
+          >
+            <Link to={ROUTES.home} className="transition-colors hover:text-espresso">
+              خانه
+            </Link>
+            <ChevronLeft size={13} aria-hidden="true" />
+            <span className="text-copper">داستان روما</span>
+          </nav>
+
+          <span
+            dir="ltr"
+            className="font-display text-xs tracking-[3px] font-medium text-copper uppercase"
+          >
+            OUR STORY · EST. ۱۴۰۳ · TEHRAN
+          </span>
+
+          <h1 className="font-heading text-[32px] leading-[42px] lg:text-[44px] lg:leading-[56px] font-extrabold tracking-[-0.25px] lg:tracking-[-0.5px] text-espresso text-balance">
+            «تجربه‌ای منحصربه‌فرد از یک خرید خاص»
+          </h1>
+
+          <p className="text-base leading-7 text-muted text-pretty">
+            از انتخاب دقیق هنرمندان و کارگاه‌ها تا آخرین گره بر بسته‌بندی سفارش، هر تصمیم در
+            روما با یک پرسش سنجیده می‌شود: آیا همین اثر را با افتخار در خانه خود جای می‌دادیم؟
+          </p>
+        </motion.div>
+
+        {/* Wide Panoramic Editorial Frame */}
+        <Reveal>
+          <div className="rounded-3xl overflow-hidden bg-sand border border-line aspect-[21/9] max-h-[460px] mb-8">
+            <img
+              src={HERO_PANORAMA_IMAGE}
+              alt="چیدمان چوب گردو و سرامیک دست‌ساز روما"
+              loading="eager"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </Reveal>
+
+        {/* Subtle Editorial Metrics Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 border-y border-line py-6 text-center">
+          <div className="flex flex-col gap-1">
+            <span className="font-heading text-2xl leading-[34px] font-bold text-espresso tabular-nums">
+              {totalProducts > 0 ? `${formatNumber(totalProducts)} اثر` : '۳۲ اثر'}
+            </span>
+            <span className="text-xs leading-5 text-muted">قطعات فعال در فروشگاه</span>
+          </div>
+          <div className="flex flex-col gap-1">
+            <span className="font-heading text-2xl leading-[34px] font-bold text-espresso tabular-nums">
+              {formatNumber(totalCategories)} مجموعه
+            </span>
+            <span className="text-xs leading-5 text-muted">شاخه‌های تخصصی چیدمان</span>
+          </div>
+          <div className="flex flex-col gap-1">
+            <span className="font-heading text-2xl leading-[34px] font-bold text-espresso tabular-nums">
+              ۱۴ کارگاه
+            </span>
+            <span className="text-xs leading-5 text-muted">همکاری مستقیم با هنرمندان</span>
+          </div>
+          <div className="flex flex-col gap-1">
+            <span className="font-heading text-2xl leading-[34px] font-bold text-copper tabular-nums">
+              ۷ روز
+            </span>
+            <span className="text-xs leading-5 text-muted">ضمانت بازگشت بی‌قیدوشرط</span>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Founder's Narrative & Craftsmanship Collage (Warm Sand Band) */}
+      <section className="bg-sand/65 border-y border-line py-16">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <Reveal className="lg:col-span-6 flex flex-col items-start gap-5">
+            <span className="text-xs font-semibold text-copper">چرا روما شکل گرفت؟</span>
+            <h2 className="font-heading text-[26px] leading-[34px] lg:text-[34px] lg:leading-[44px] font-bold text-espresso text-balance">
+              برای خانه‌هایی که شتاب‌زده چیده نمی‌شوند
+            </h2>
+            <p className="text-base leading-7 text-on-paper/85 text-pretty">
+              روما در پاییز ۱۴۰۳ با این باور آغاز شد که اشیاء روزمره—از فنجان قهوه‌ی صبح تا چراغ
+              کنار مبلمان—می‌توانند آرامش و اصالت را به لحظه‌های عادی زندگی بیاورند.
+            </p>
+            <p className="text-sm leading-6 text-muted text-pretty">
+              ما به‌جای تولید انبوه، با کارگاه‌های کوچک سفالگری، نجاری و چرم‌دوزی در سراسر ایران
+              همکاری می‌کنیم تا هر قطعه با متریال خالص، رنگ‌های خاکی و دوام واقعی ساخته شود و با
+              بسته‌بندی امضادار به دست شما برسد.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link
+                to={ROUTES.shopIndex}
+                className="inline-flex items-center gap-2 rounded-full bg-espresso text-on-espresso px-6 py-3 text-sm font-semibold hover:bg-copper transition-colors duration-150 ease-out active:scale-[0.98]"
+              >
+                <span>مشاهده فروشگاه</span>
+                <ArrowLeft size={18} strokeWidth={1.8} aria-hidden="true" />
+              </Link>
+              <a
+                href="#pillars"
+                className="inline-flex items-center gap-2 rounded-full bg-card text-espresso border border-line px-6 py-3 text-sm font-semibold hover:border-espresso transition-colors duration-150 ease-out"
+              >
+                <span>سه اصل انتخاب ما</span>
+              </a>
+            </div>
+          </Reveal>
+
+          {/* 2-Photo Editorial Collage */}
+          <Reveal delay={0.1} className="lg:col-span-6 grid grid-cols-12 gap-4 items-end">
+            <div className="col-span-7 rounded-3xl overflow-hidden bg-card border border-line aspect-[4/5]">
+              <img
+                src={COLLAGE_PRIMARY_IMAGE}
+                alt="سرامیک و شمع موم طبیعی روما"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="col-span-5 flex flex-col gap-4">
+              <div className="rounded-3xl overflow-hidden bg-card border border-line aspect-square">
+                <img
+                  src={COLLAGE_SECONDARY_IMAGE}
+                  alt="فنجان سفالی لعاب خاکی"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="rounded-2xl bg-card border border-line p-4">
+                <span className="text-[11px] font-medium text-copper">کیفیت ماندگار</span>
+                <p className="text-xs leading-5 text-espresso mt-1">
+                  انتخاب‌شده برای دوام، بافت و هماهنگی با نور طبیعی خانه.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 3. Alternating Editorial Chapters: Three Pillars */}
+      <section id="pillars" className="scroll-mt-20 max-w-7xl mx-auto px-6 py-16">
+        <div className="flex flex-col items-start gap-2 mb-12">
+          <span
+            dir="ltr"
+            className="font-display text-xs tracking-[3px] font-medium text-copper uppercase"
+          >
+            THREE PILLARS
+          </span>
+          <h2 className="font-heading text-[26px] leading-[34px] lg:text-[34px] lg:leading-[44px] font-bold text-espresso">
+            سه‌گانه‌ی فلسفه‌ی روما
+          </h2>
+          <p className="text-sm leading-6 text-muted">
+            سه معیار تغییرناپذیر که پیش از ورود هر اثر به فروشگاه روما، آن را با دقت می‌آزماییم.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-12">
+          {PILLAR_CHAPTERS.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            const isLast = idx === PILLAR_CHAPTERS.length - 1;
+
+            return (
+              <Reveal key={pillar.id} delay={idx * 0.06}>
+                <article
+                  className={`grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${
+                    isLast ? '' : 'pb-12 border-b border-dotted border-line'
+                  }`}
+                >
+                  <div
+                    className={`lg:col-span-5 rounded-3xl overflow-hidden bg-sand border border-line aspect-[4/3] ${
+                      pillar.reversed ? 'order-1 lg:order-2' : ''
+                    }`}
+                  >
+                    <img
+                      src={pillar.image}
+                      alt={pillar.imageAlt}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  <div
+                    className={`lg:col-span-7 flex flex-col items-start gap-4 ${
+                      pillar.reversed ? 'lg:pl-6 order-2 lg:order-1' : 'lg:pr-6'
+                    }`}
+                  >
+                    <div
+                      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 ${pillar.badgeTone}`}
+                    >
+                      <Icon size={15} aria-hidden="true" />
+                      <span dir="ltr" className="text-[11px] font-medium">
+                        {pillar.badge}
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-2xl leading-[34px] font-bold text-espresso">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-base leading-7 text-muted text-pretty">
+                      {pillar.description}
+                    </p>
+                    <span className="text-xs font-semibold text-copper">{pillar.note}</span>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4. Showroom & Concierge Band (Deep Espresso) */}
+      <section id="atelier" className="scroll-mt-20 max-w-7xl mx-auto px-6 pb-16">
+        <div className="rounded-3xl bg-espresso text-on-espresso p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 flex flex-col items-start gap-4">
+            <div className="inline-flex items-center gap-2">
+              {siteConfig.logoUrl && (
+                <img
+                  src={siteConfig.logoUrl}
+                  alt="نشان روما"
+                  className="w-8 h-8 rounded-lg object-cover bg-paper/90 p-0.5"
+                />
+              )}
+              <span
+                dir="ltr"
+                className="font-display text-xs tracking-[3px] font-medium text-saffron uppercase"
+              >
+                VISIT RUMA SHOWROOM
+              </span>
+            </div>
+
+            <h2 className="font-heading text-[26px] leading-[34px] lg:text-[34px] lg:leading-[44px] font-bold text-on-espresso">
+              گالری و فروشگاه حضوری روما
+            </h2>
+
+            <p className="text-sm leading-6 text-on-espresso/85 max-w-xl text-pretty">
+              اگر پیش از خرید آنلاین مایل به دیدن بافت سنگ‌ها، لعاب سرامیک‌ها و رنگ پارچه‌ها از
+              نزدیک هستید، در فضای آرام نمایشگاه روما میزبان شما هستیم.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link
+                to={ROUTES.productList}
+                className="inline-flex items-center gap-2 rounded-full bg-saffron text-on-saffron px-6 py-3 text-sm font-semibold hover:bg-card transition-colors duration-150 ease-out active:scale-[0.98]"
+              >
+                <span>مشاهده همه محصولات</span>
+                <ArrowLeft size={18} strokeWidth={1.8} aria-hidden="true" />
+              </Link>
+              <Link
+                to={ROUTES.shopIndex}
+                className="inline-flex items-center gap-2 rounded-full bg-on-espresso/10 text-on-espresso border border-on-espresso/20 px-6 py-3 text-sm font-semibold hover:bg-on-espresso/20 transition-colors duration-150 ease-out"
+              >
+                <span>مرور دسته‌بندی‌ها</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 rounded-2xl bg-on-espresso/10 border border-on-espresso/15 p-6 flex flex-col gap-4">
+            <div className="flex items-start gap-3">
+              <MapPin size={18} className="text-saffron shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <span className="text-[11px] font-medium text-on-espresso/70">
+                  نشانی گالری و تحویل حضوری
+                </span>
+                <p className="text-sm font-semibold text-on-espresso mt-0.5">
+                  {storeSettings?.studioAddress ||
+                    'تهران، الهیه، خیابان فرشته، پلاک ۲۴، خانه روما'}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 border-t border-on-espresso/15 pt-4">
+              <div className="flex items-start gap-2.5">
+                <Phone size={17} className="text-saffron shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <span className="text-[11px] font-medium text-on-espresso/70">
+                    تلفن پشتیبانی
+                  </span>
+                  <p dir="ltr" className="text-xs font-semibold text-on-espresso tabular-nums mt-0.5 text-end">
+                    {storeSettings?.supportPhone || '۰۲۱-۲۲۶۵۸۴۱۰'}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Mail size={17} className="text-saffron shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <span className="text-[11px] font-medium text-on-espresso/70">رایانامه</span>
+                  <p dir="ltr" className="text-xs font-semibold text-on-espresso mt-0.5 text-end">
+                    {storeSettings?.supportEmail || 'hello@ruma.ir'}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {storeSettings?.giftWrapAvailable !== false && (
+              <div className="border-t border-on-espresso/15 pt-3 flex items-center gap-2 text-saffron">
+                <Gift size={16} aria-hidden="true" />
+                <span className="text-[11px] font-medium">
+                  بسته‌بندی هدیه امضادار روما برای تمامی سفارش‌ها فعال است
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
