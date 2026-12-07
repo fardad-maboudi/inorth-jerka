@@ -10,6 +10,7 @@ import {
   X,
   Image as ImageIcon,
 } from 'lucide-react';
+import { adminQueryKeys } from '@/api/admin-ecommerce';
 import { listCategories } from '@/api/plugins/ecommerce';
 import {
   createPluginRecord,
@@ -31,9 +32,9 @@ const EMPTY_CATEGORY = {
 export default function CategoriesSection({ notify }) {
   const queryClient = useQueryClient();
   const { data: categories = [], isLoading } = useQuery({
-    queryKey: ['categories'],
-    queryFn: () => listCategories({ limit: 100 }),
-    staleTime: 60 * 1000,
+    queryKey: adminQueryKeys.categories(),
+    queryFn: () => listCategories({ limit: 200 }),
+    staleTime: 30 * 1000,
   });
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -98,7 +99,11 @@ export default function CategoriesSection({ notify }) {
         await createPluginRecord('ecommerce', 'category', payload);
         notify(`دسته‌بندی «${payload.name}» ایجاد شد.`);
       }
-      await queryClient.invalidateQueries({ queryKey: ['categories'] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: adminQueryKeys.categories() }),
+        queryClient.invalidateQueries({ queryKey: ['categories'] }),
+        queryClient.invalidateQueries({ queryKey: ['shop'] }),
+      ]);
       setModalOpen(false);
     } catch (err) {
       notify(err?.message || 'ذخیره دسته‌بندی با خطا مواجه شد.');
@@ -112,7 +117,11 @@ export default function CategoriesSection({ notify }) {
     if (!id) return;
     try {
       await deletePluginRecord('ecommerce', 'category', id);
-      await queryClient.invalidateQueries({ queryKey: ['categories'] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: adminQueryKeys.categories() }),
+        queryClient.invalidateQueries({ queryKey: ['categories'] }),
+        queryClient.invalidateQueries({ queryKey: ['shop'] }),
+      ]);
       notify(`دسته‌بندی «${cat.name || cat.title}» حذف شد.`);
     } catch (err) {
       notify(err?.message || 'حذف دسته‌بندی با خطا مواجه شد.');
