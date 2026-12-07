@@ -73,11 +73,11 @@ const CATEGORY_TONE_PATS = [
 ];
 
 const CATEGORY_IMAGES = {
-  living: 'https://lh3.googleusercontent.com/aida/ALJJyrBwgpwWLmbbdxm-pPq-YutLmoKq2zQ4_Xa-ICDZBiQBqR5_xwPHQ5OnxKqgR4TDBE3cQgXb4jHFtcsBZ7-8OZZoGB8rcYU1Coem5H3xb5Io3xhYPif9IA2pBUl-jclwDjo7HJgAhxcC9K9Q3FAxqhJIokIFiInjI-cLlLn7cPAGf9HnljvN50L-LEANfdyxN0NqGuQ_22Q4zCHkcZnZD43mznf0qBwdbC-0IXK3wiG_c0xXAPuk5oJsH9R7',
-  lighting: 'https://lh3.googleusercontent.com/aida/ALJJyrAK-VMUaOl-6WyB9zi7SlhpyJ0gOtT6Bjc8vWvyeRcOs9Y6lqB7lkAadk-JFebSLilIRboZ1W1DSsKP4O-r78bAaqCkEmuL2y05IzIk0EBXphgZB80b9Okibq285f7iXmBSirNBUDF6b5E_-5daubsDB2Dlcih11z0hfVx0cg0ePVrB0cR-EdLzpcde3xRfASnNcxFSOZ8MkNsvX3_wC2-_YIyWU3JQn_u3e3ZPS9AlTvIF_2kHdyEddA',
-  textile: 'https://lh3.googleusercontent.com/aida/ALJJyrAveFSwkwYMJskD3tXUp-a732z2O1cF32midAbd3XzB1ZMiWCqKZfK2dbE5mFP4p-i7VHIv_HAljYXIe8eteb58ACE-ADtpLrqe3TlmA_PMzREvlpFcpkeDfMjCfoAcItfvYvB-NZx8tVylnI0nADj3pVsyNd5Hw4vEICgET0OLiCegxiNAdtcSGU7bc16dwgai7NwHopmE_aQ1GwE7XNk2LLLVc1BLCXPPsQK6pWXGXc54ufVSNuoVzpEF7Qs',
-  decor: 'https://lh3.googleusercontent.com/aida/ALJJyrDZAoJCuGMxVubOalo33-y717NpQsC4-lTKZ9LkbTd31X4J5p-Mk1lJfGE2J3MUKf7ilteDW3qz5uywL4HCtWAzSjLu1j1DO4bodknl1GCDNqYRGKUiczyRoGqUlD4hFTl5KcO0OFzT8QYTv4bUA61iP8euRVYXCvCZ1Y80Zf07aXeIjcEzNuol29A8praSy1bLDA21_fi2vtJkfMveCZ_i6SVmMLuNsk9g2OdHcluelDTi0UNGSaSe7Bc',
-  default: 'https://lh3.googleusercontent.com/aida/ALJJyrAKGwKCTaLkvZQhs1N7NypZfVTENY87011qlLskvrvELyesTV4QBpb_BIIQDSAr5DJRol4QNTEV98DE-9P6JOpOjAo1TjfSH7qN79JqiY3a16B5yakBwJzX_syKuuZ0AzBtZbOp4kee5zDYHJ21LXHKJ6tEzJ3HqQw257r5oHrWn9-5Seh0c-c3LyMa2W3IGP_X55m2MSRdA3Crv6PadyUSo6NKdqJ_nfV7H8R_JPOzH8glQibPNO0nC3JuiA',
+  living: 'https://api.joorchin.ai/assets/b9d243ed-5ccb-42fb-87ab-57bcc1cb8d6e',
+  lighting: 'https://api.joorchin.ai/assets/9cf2fedc-3729-46dc-a231-d5b0ffbc6291',
+  textile: 'https://api.joorchin.ai/assets/56ea8f5b-c20c-40ed-8b90-ada0f43bc0de',
+  decor: 'https://api.joorchin.ai/assets/89fc45d5-4f30-4bb4-bb5c-3eb9a6877e9c',
+  default: 'https://api.joorchin.ai/assets/1e7b8cd4-1d71-4eac-81eb-837a2a8cd149',
 };
 
 /**
@@ -395,7 +395,7 @@ export default function ProductList() {
             <div className="relative hidden md:block">
               <div className="relative aspect-5/4 w-full overflow-hidden rounded-2xl border border-cream/20 shadow-2xl">
                 <img
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrBwgpwWLmbbdxm-pPq-YutLmoKq2zQ4_Xa-ICDZBiQBqR5_xwPHQ5OnxKqgR4TDBE3cQgXb4jHFtcsBZ7-8OZZoGB8rcYU1Coem5H3xb5Io3xhYPif9IA2pBUl-jclwDjo7HJgAhxcC9K9Q3FAxqhJIokIFiInjI-cLlLn7cPAGf9HnljvN50L-LEANfdyxN0NqGuQ_22Q4zCHkcZnZD43mznf0qBwdbC-0IXK3wiG_c0xXAPuk5oJsH9R7"
+                  src="https://api.joorchin.ai/assets/b9d243ed-5ccb-42fb-87ab-57bcc1cb8d6e"
                   alt="فضای نشیمن پاییزی با محصولات دست‌ساز روما"
                   className="h-full w-full object-cover"
                 />
@@ -997,7 +997,7 @@ export default function ProductList() {
                           </div>
                           <div className="md:col-span-5 relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-moss-band">
                             <img
-                              src="https://lh3.googleusercontent.com/aida/ALJJyrBm8koVYgZcMBFcrHC5i_0b7SzT6vhMPeAp_FUOerkWPaRywEvFo34rHt0GG9BB8FWzm9obhUrTCpGy0Ri78SQdCIsdkqFfw0R7F2VbYIyYZnKVylpmf8_hrxxgUL_5uffeGJWUDfaFyR85aMSisMEt6M3Jb9_g_PQBjhzPEXKtB_FSIOSGl4Q6VMYr_dYw6hEANc--xD3wy65hpI5pQA6f6IYqo1Jnh4diDl_b_2Bl-Fo6ihRg0Q0xFzu6D-7QbQ"
+                              src="https://api.joorchin.ai/assets/4508dce1-43e1-4a07-91dd-bcfb0de1484c"
                               alt="نشیمن پاییزی روما"
                               className="h-full w-full object-cover"
                             />
@@ -1019,7 +1019,7 @@ export default function ProductList() {
                         </div>
                         <div className="mt-6 flex items-center gap-3 border-t border-saffron/20 pt-4">
                           <img
-                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&q=80&auto=format&fit=crop"
+                            src="https://api.joorchin.ai/assets/e2f5fa19-0cb6-424a-828b-7847251d3c92"
                             alt="نگار صادقی"
                             className="h-9 w-9 rounded-full object-cover ring-2 ring-saffron"
                           />

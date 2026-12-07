@@ -7,35 +7,35 @@
 
 const CATEGORY_EDITORIAL_IMAGES = {
   living:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBwgpwWLmbbdxm-pPq-YutLmoKq2zQ4_Xa-ICDZBiQBqR5_xwPHQ5OnxKqgR4TDBE3cQgXb4jHFtcsBZ7-8OZZoGB8rcYU1Coem5H3xb5Io3xhYPif9IA2pBUl-jclwDjo7HJgAhxcC9K9Q3FAxqhJIokIFiInjI-cLlLn7cPAGf9HnljvN50L-LEANfdyxN0NqGuQ_22Q4zCHkcZnZD43mznf0qBwdbC-0IXK3wiG_c0xXAPuk5oJsH9R7',
+    'https://api.joorchin.ai/assets/b9d243ed-5ccb-42fb-87ab-57bcc1cb8d6e',
   lighting:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAK-VMUaOl-6WyB9zi7SlhpyJ0gOtT6Bjc8vWvyeRcOs9Y6lqB7lkAadk-JFebSLilIRboZ1W1DSsKP4O-r78bAaqCkEmuL2y05IzIk0EBXphgZB80b9Okibq285f7iXmBSirNBUDF6b5E_-5daubsDB2Dlcih11z0hfVx0cg0ePVrB0cR-EdLzpcde3xRfASnNcxFSOZ8MkNsvX3_wC2-_YIyWU3JQn_u3e3ZPS9AlTvIF_2kHdyEddA',
+    'https://api.joorchin.ai/assets/9cf2fedc-3729-46dc-a231-d5b0ffbc6291',
   textile:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAveFSwkwYMJskD3tXUp-a732z2O1cF32midAbd3XzB1ZMiWCqKZfK2dbE5mFP4p-i7VHIv_HAljYXIe8eteb58ACE-ADtpLrqe3TlmA_PMzREvlpFcpkeDfMjCfoAcItfvYvB-NZx8tVylnI0nADj3pVsyNd5Hw4vEICgET0OLiCegxiNAdtcSGU7bc16dwgai7NwHopmE_aQ1GwE7XNk2LLLVc1BLCXPPsQK6pWXGXc54ufVSNuoVzpEF7Qs',
+    'https://api.joorchin.ai/assets/56ea8f5b-c20c-40ed-8b90-ada0f43bc0de',
   decor:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDZAoJCuGMxVubOalo33-y717NpQsC4-lTKZ9LkbTd31X4J5p-Mk1lJfGE2J3MUKf7ilteDW3qz5uywL4HCtWAzSjLu1j1DO4bodknl1GCDNqYRGKUiczyRoGqUlD4hFTl5KcO0OFzT8QYTv4bUA61iP8euRVYXCvCZ1Y80Zf07aXeIjcEzNuol29A8praSy1bLDA21_fi2vtJkfMveCZ_i6SVmMLuNsk9g2OdHcluelDTi0UNGSaSe7Bc',
+    'https://api.joorchin.ai/assets/89fc45d5-4f30-4bb4-bb5c-3eb9a6877e9c',
   accessories:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAYatXYkyOG_lwB_IegEhefd5pKdE2FMb-xayylRkXVnuUk3yktsCdzcVKiCD-vSajQy2Hzi6j84ainCPLkj6GigNzImsmYHK9ar8NrE1qUbYMHLQ9GWAEHr7ZXafX_OnmZronKQzwMytf0-csm6mZq35QsQrfCSVuCuDW6y80iX4PWpVFg5vmIOccsQQq-i8iRUV81H9T-_TTcvHzhUC4pzqKYZk5n0rtBYmHkXealkedTV5fbk4Qlwt8h',
+    'https://api.joorchin.ai/assets/8cab1f29-abfd-472f-83c4-d9970ddeac27',
   ceramic:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDs8SP9ay1aRQCkkW2l14Abi-RIYQS0ZnNctKl_0dM0taGxefsZsYo2jmVF071xa8jQ_x2qqr3dPM9hL_HnEBGOOtFsX4SGFdjQamBv4M-ZYxiZg7YgFw_CvnbB3-qynnC3_v-8q6bpJ89ySWeqbqDP-LO63cfP8f4pq3opyJeC6RmL9zBlcRXOrMvTDcaj9KFsIKU7qIa8WZ9Fg_0NpZtLLv_NDmCnC5dRf-AFhyz8-IkivmQKYEv1J2CrS6AV',
+    'https://api.joorchin.ai/assets/122599e4-f6b7-4d3a-9e53-cc3cb1b24343',
   candle:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBkpTjkjIhbF8oCpJh6IvDNu4h9bANi16yAo7tGbxfqWMiUM9_6dUAXjHPZyG3EqioEWBHP5UcKzviS8MSqD6CK9Nr0RPYw3yHghGmw2pS04gc0cvmbf8UyOelFcM6FdfOyyH1bEzJ4DSI1XFM6V7q9gtbdKMUDrN3V6OiiNu37gLu1pwmHuyO0Cg8jqlL0n5kUgaiJRq06lWu7zkhmI9JEaalwqPScwtGOCwWsEHYHk2AclBkFXZl-JLjB_PLa',
+    'https://api.joorchin.ai/assets/c7642ac6-56ba-45a5-a16d-80edf0e55740',
   desk:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBFMwY8GrearICKx4v_Z8MUC74R5Hilr-sZj7dRWLHYTLh-C1sOUlqBxHaLBYJD7TmMooW-UukJPGicniWRlg9Y6CXsc3_WgZRSVt2ylnpaRDQPMclWUeuTKJXVvqjQx8QC9iFE_kT24GJmwUyfmU0NSNQmITUP3SabEyvP-ydo1zcbmcj0fi0Awt6GamHv6LU8npDugVct1uy9uhIvNbrjdSO2dewZFV15rGxlywI3rTslQyaNqSEl1Zns',
+    'https://api.joorchin.ai/assets/000dc5f3-63cb-4f7d-b08b-215ad1f9ddcb',
   scarf:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBkNitf4A2Cks0vT5WiTqMP3c-1KIaDY-LkjVhcLFL3w3e-YF4dUrh1bcDXGGjbKPxBRhR39XdxS9sQCgwzKnkSxQDbMluCXsfuJpBJUi6O1kvV4cu65gRAefSKghi15TkXSvsYw-6mz9RmPOOg2wqs_UiUB2VFiruDuPYq6DNfScbTIHpLDdi3klVWZIK3x98tgfZ0tMSbMf9vYBx4rAoEKrEuUe8Nlw0_NNC166hheslev7sMVRorgFc',
+    'https://api.joorchin.ai/assets/e4dcb077-7fbe-4e7b-a64a-272ef4c4288a',
   mirror:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAnN67AcnXpurXOgh3kFmVbPMopRqrsgYQQrSiliWkGSpAV1XdcoWh9uA-tUlxu2rE5pYZZAPcnNDENx8oeR-IHLjcorKxT7WyfbXjl1McDm_gCo8kVZbZ0JTqlX7kH4nwlRHyzT4Ab8kEPF8CMrPWVuq7xFNE67h7ZHvIxSFXBXCyugQPe8NIIGClGX9ntu-7G4KsEaLJlINMjwMPhFo7oqL7bsr_Q0sk_IyLOoHIOTWLkccPOoYRASFti1OEwzA',
+    'https://api.joorchin.ai/assets/9db2beb4-4d12-4aa0-8653-6cdc63bab4bd',
   wallArt:
-    'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&q=80&auto=format&fit=crop',
+    'https://api.joorchin.ai/assets/aad8b6a6-d090-4fba-9fa8-8af7d92a6939',
   leather:
-    'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80&auto=format&fit=crop',
+    'https://api.joorchin.ai/assets/5f84c8ab-4547-4914-83f9-913be4e63987',
   wood:
-    'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80&auto=format&fit=crop',
+    'https://api.joorchin.ai/assets/ce8ad786-a726-4dff-a56b-efef5a989c9b',
   stationery:
-    'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&q=80&auto=format&fit=crop',
+    'https://api.joorchin.ai/assets/a2d78719-8bca-4408-9044-215b62761ee9',
   tech:
-    'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80&auto=format&fit=crop',
+    'https://api.joorchin.ai/assets/57c4c3af-544a-4184-a429-3890ebbfff3d',
 };
 
 const EDITORIAL_POOL = [

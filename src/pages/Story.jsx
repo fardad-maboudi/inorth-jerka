@@ -22,13 +22,13 @@ import { siteConfig } from '@/config/site';
 import { homeContent } from './home.content';
 
 const HERO_PANORAMA_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBEnoGQwosb2ch8TpjjBToPuBp9Z25ov2uqDcN5Btx-3CZtw_qwnq-P1L-e0ctX4mgTJwboFvIAad7sRTCKkS4lVZJJsn4RGmnk0gj_xmAuHvuMcyig8A2D7DUbBWwnnXS8jwjD0V-_4EGwxJiWzWsOafZUw2hJeZO35haP2MJP5OOkAzvPkJQ9zXuX7qlBJFssGTBvg2TNjOR7ZukK2oE_96pzYzDvt06FKhmMM6HVKyOpwL2_KpWsIXHNfkppHA';
+  'https://api.joorchin.ai/assets/a5338181-abc9-4155-95e3-ddd94e538d38';
 
 const COLLAGE_PRIMARY_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrADDiKJDyHTqpUHZ89_a7R_aPGiNre6DE6pzvTO-IwC9qp9LQUMpcfjfOuKN_07ngK9H1cEJ9SEr_k85ISgKIUkb-37iNXPm_rFrABFYNwQf_SlW2M-yS9pFKKj0-WIOcrZ3b6OwwKH476nGVu4IDi9w2z-DuxZCc6HWsxLewvHaodYPJ3Obr-R-J11X5jqXw6IpAFtj9v_B82mdsKT8h8XloTrOM9sI1IxugF7bdVPrys1DnWwAdfN4Spaqg';
+  'https://api.joorchin.ai/assets/08f661c0-24ad-489a-8e09-e660d604bc63';
 
 const COLLAGE_SECONDARY_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDYgmLrLELeaUsjAXT9fvxa4MoNNaXCBw29KV09ZmhnGmYet3Mt_Ye1rzgAmsRfJp6J6kJ7fksRFtCJkGpkYIRBqduhf4dZw3Ec-yjgFBx1CRQt5whTYbJPawwjooWZ4El7jJ2zlMQab_mpx6mwolcIq95I0_EOXLP5gGg6d15ihEnkDbLgt1A_MBrZ8susluOn78Wv5SO8RyYNVgdsmbS1atD8vS5gxGulAC6DLRCv8aeTQgbDt_6PC_g';
+  'https://api.joorchin.ai/assets/35379221-d7a9-484c-ba94-2a70abb8c18f';
 
 const PILLAR_CHAPTERS = [
   {
@@ -41,7 +41,7 @@ const PILLAR_CHAPTERS = [
       'سنگ مرمر و تراورتن با رگه‌های طبیعی، چوب گردوی پرداخت‌شده با روغن‌های گیاهی، سرامیک دست‌ساز و کتان ارگانیک. در روما هیچ متریال مصنوعی جایگزین لمس واقعی طبیعت نمی‌شود.',
     note: 'سرامیک دست‌ساز · سنگ معدن · کتان ارگانیک',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDBCNPyvE3AGHgcN5-o1rOHgreYz4pnT_MC9T1s48BqJ4wrYg2n9mBzU7Y_-GpZpJHXhx8cDTC33WuMO4YxzwRo6V8uRORweW2cpKcUl1EYpGZlIRj_pFwTAzi7TiKp6YmH3KUrNuRqFGxC-BFkuR40prlJBxzoAOHbRGvQ_O38ECOodCKBHZjOHJDJNf3u-cR9SDUyzJ5iySdVMyDnDmDJzGL_3UHvy3GSqCobOItcd3JaDttIvQeA6I4o',
+      'https://api.joorchin.ai/assets/8b33e9c4-b8a8-42c0-b00c-3925b6b05787',
     imageAlt: 'اصالت متریال طبیعی',
     reversed: false,
   },
@@ -55,7 +55,7 @@ const PILLAR_CHAPTERS = [
       'آثاری که وابسته به موج‌های زودگذر نیستند و با گذر سال‌ها و تغییر چیدمان خانه همچنان اصالت و زیبایی خود را حفظ می‌کنند. تناسبات دقیق، خطوط آرام و پالت رنگی خاکی.',
     note: 'خطوط آرام · تناسباتی فراتر از مدهای فصلی',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDBXaFvLh_O3yrG5HIhXJEpbMfVc_vSjqfEarsgIbOS7mNB8h4F9YaLOC4ShyV_MebKrx6XkYEb3rLVkzL3TmFpBZF1o5Y3QDHbvRN-DK_t80n0MI-0_htvw0Am-hwBksyJepn3oqn03JReGTSZ-RWMaB2a2XMfap9A1NISlYNdOQhbI0KWaoXRsYtRuEw_ob1yXtPHgoqYLfTOPHN8pdmRpqdbWHQp9mdK0AeTA8eJVoiob7urttrbWg',
+      'https://api.joorchin.ai/assets/cc51602e-b288-4802-a370-c712401bdee6',
     imageAlt: 'طراحی بی‌زمان و نورپردازی آرام',
     reversed: true,
   },
@@ -69,7 +69,7 @@ const PILLAR_CHAPTERS = [
       'حمایت مستقیم از کارگاه‌های محلی و هنرمندان مستقل؛ هر سفارش با نام سازنده، شناسنامه متریال و بسته‌بندی محافظ اختصاصی روما برای شما ارسال می‌شود.',
     note: 'همکاری مستقیم با کارگاه‌ها و هنرمندان مستقل',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrA8bTSZhnX2GXFpX9G8CFM3z_0VXoVRYNc2tUcVr7rax4sFQZizsncvjrJwHchegULbdyOipWLevOTmlD6F1Lm_VnfTDXv3eV5TkkqQRC5QOePaxzxDtz-KilCvRx4jz4ng5PYRJslXskbO5vvKocbkqQNupCd-PsPT3X0DlZRgiqinIR33Nfq_WWHgVwDDJtal_jpAtVY-X0b6fhnr6X3TZ2vHZUUem6_U9PMSuzDcAUtazLMCtZ-N7e5R',
+      'https://api.joorchin.ai/assets/5faa9cd4-a174-4c47-b0d7-4153f5a1e9a7',
     imageAlt: 'احترام به دست‌رنج هنرمندان',
     reversed: false,
   },

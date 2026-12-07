@@ -6,100 +6,100 @@
 
 export const PRODUCT_MEDIA_FALLBACKS = {
   'wood-frame': {
-    image: 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/ce8ad786-a726-4dff-a56b-efef5a989c9b',
+    hoverImage: 'https://api.joorchin.ai/assets/5e8ef4bb-890a-4d90-ac06-7dc49e0465bb',
   },
   'wicker-basket': {
-    image: 'https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/44172d4e-e187-41b5-acdf-c063246f9b91',
+    hoverImage: 'https://api.joorchin.ai/assets/b5bcc277-fce9-49cd-bb2a-62a00091cc57',
   },
   'table-mirror': {
-    image: 'https://lh3.googleusercontent.com/aida/ALJJyrAnN67AcnXpurXOgh3kFmVbPMopRqrsgYQQrSiliWkGSpAV1XdcoWh9uA-tUlxu2rE5pYZZAPcnNDENx8oeR-IHLjcorKxT7WyfbXjl1McDm_gCo8kVZbZ0JTqlX7kH4nwlRHyzT4Ab8kEPF8CMrPWVuq7xFNE67h7ZHvIxSFXBXCyugQPe8NIIGClGX9ntu-7G4KsEaLJlINMjwMPhFo7oqL7bsr_Q0sk_IyLOoHIOTWLkccPOoYRASFti1OEwzA',
-    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrDxRymGPDhTOXy3gOQ0HXdpdRtl55eKhPzDoW6zIml3SaFPZqojnsZxwsJXZWv1xiqYUqDyHFpAe2hHD_KlBXmE1PjsOet_3BtbKgvLrEDAkvTu_7lUF3I7DTUKkU7N9YLJAIcgi2Wdho15VwOGCPr0Il4vr2dy8fvc9xSpRGls3eFUPtipQudf7F1dN5_XcqeLxLKi545K-GQCcbDK6WcHXzaDy7lodaH8mk8Eqsol2ugX0VrOfDbtWgkh',
+    image: 'https://api.joorchin.ai/assets/9db2beb4-4d12-4aa0-8653-6cdc63bab4bd',
+    hoverImage: 'https://api.joorchin.ai/assets/21165eb0-142d-4bd0-9a77-04b99f42089a',
   },
   'linen-tablecloth': {
-    image: 'https://lh3.googleusercontent.com/aida/ALJJyrBkNitf4A2Cks0vT5WiTqMP3c-1KIaDY-LkjVhcLFL3w3e-YF4dUrh1bcDXGGjbKPxBRhR39XdxS9sQCgwzKnkSxQDbMluCXsfuJpBJUi6O1kvV4cu65gRAefSKghi15TkXSvsYw-6mz9RmPOOg2wqs_UiUB2VFiruDuPYq6DNfScbTIHpLDdi3klVWZIK3x98tgfZ0tMSbMf9vYBx4rAoEKrEuUe8Nlw0_NNC166hheslev7sMVRorgFc',
-    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrDivdyzQ824UfZWEQs1LejpMoLg55atzOQWhACYXkvoLSmgwowEJO9zBtN-O5FPSyh42LD2dI1K4S81uQRXsDUBg74U9meOs6X4k5Gbr29P0whnMuUfm9UHUYcpaGLOQgpjNMVldm8ghs5WwZjOCmK4rmktr1Fj1DxQSDN1McVXFqakq9wSZ1znuCoqd_kiCXMjFhbESpNw049f3GWUVVDkhaqf7WenxTKcIXqbE1odsVs9fhLrqBnb1GR3YrI',
+    image: 'https://api.joorchin.ai/assets/e4dcb077-7fbe-4e7b-a64a-272ef4c4288a',
+    hoverImage: 'https://api.joorchin.ai/assets/dd6849b7-13e3-4cde-a2f2-7e0ff63d4e74',
   },
   'wall-print': {
-    image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/aad8b6a6-d090-4fba-9fa8-8af7d92a6939',
+    hoverImage: 'https://api.joorchin.ai/assets/51dc9c4f-f894-4713-a3bb-2066606d5ce1',
   },
   'small-vase': {
-    image: 'https://lh3.googleusercontent.com/aida/ALJJyrAKGwKCTaLkvZQhs1N7NypZfVTENY87011qlLskvrvELyesTV4QBpb_BIIQDSAr5DJRol4QNTEV98DE-9P6JOpOjAo1TjfSH7qN79JqiY3a16B5yakBwJzX_syKuuZ0AzBtZbOp4kee5zDYHJ21LXHKJ6tEzJ3HqQw257r5oHrWn9-5Seh0c-c3LyMa2W3IGP_X55m2MSRdA3Crv6PadyUSo6NKdqJ_nfV7H8R_JPOzH8glQibPNO0nC3JuiA',
-    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrDs8SP9ay1aRQCkkW2l14Abi-RIYQS0ZnNctKl_0dM0taGxefsZsYo2jmVF071xa8jQ_x2qqr3dPM9hL_HnEBGOOtFsX4SGFdjQamBv4M-ZYxiZg7YgFw_CvnbB3-qynnC3_v-8q6bpJ89ySWeqbqDP-LO63cfP8f4pq3opyJeC6RmL9zBlcRXOrMvTDcaj9KFsIKU7qIa8WZ9Fg_0NpZtLLv_NDmCnC5dRf-AFhyz8-IkivmQKYEv1J2CrS6AV',
+    image: 'https://api.joorchin.ai/assets/1e7b8cd4-1d71-4eac-81eb-837a2a8cd149',
+    hoverImage: 'https://api.joorchin.ai/assets/122599e4-f6b7-4d3a-9e53-cc3cb1b24343',
   },
   'scented-candle': {
-    image: 'https://lh3.googleusercontent.com/aida/ALJJyrBkpTjkjIhbF8oCpJh6IvDNu4h9bANi16yAo7tGbxfqWMiUM9_6dUAXjHPZyG3EqioEWBHP5UcKzviS8MSqD6CK9Nr0RPYw3yHghGmw2pS04gc0cvmbf8UyOelFcM6FdfOyyH1bEzJ4DSI1XFM6V7q9gtbdKMUDrN3V6OiiNu37gLu1pwmHuyO0Cg8jqlL0n5kUgaiJRq06lWu7zkhmI9JEaalwqPScwtGOCwWsEHYHk2AclBkFXZl-JLjB_PLa',
-    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrCr5v_8xQQyDZDNtneWEqYregdQ2QWTBRJlxiELzatIHT_4BmicX7jvarRREdQF_tftWSaNpFLYhw8aZO4mbKRhRartrVD-dY2pRpbwTq2qZyz5Oqkdz16ud-E7qrRJLuFc4OOaLQXh3OZg1TrrG0bpXt46K3rfnGutC44BWlECHj6dZOwi7sXUlQlqgnwkjcT9r6uq9jbQ8FvgZ0UA52GFnKBC0mr3o4Icg3CtAJKEQ2cdfCVkTAu6LYPZvGdQ',
+    image: 'https://api.joorchin.ai/assets/c7642ac6-56ba-45a5-a16d-80edf0e55740',
+    hoverImage: 'https://api.joorchin.ai/assets/213ef94c-4719-49fa-8009-365e710a422f',
   },
   'fabric-cushion': {
-    image: 'https://lh3.googleusercontent.com/aida/ALJJyrDivdyzQ824UfZWEQs1LejpMoLg55atzOQWhACYXkvoLSmgwowEJO9zBtN-O5FPSyh42LD2dI1K4S81uQRXsDUBg74U9meOs6X4k5Gbr29P0whnMuUfm9UHUYcpaGLOQgpjNMVldm8ghs5WwZjOCmK4rmktr1Fj1DxQSDN1McVXFqakq9wSZ1znuCoqd_kiCXMjFhbESpNw049f3GWUVVDkhaqf7WenxTKcIXqbE1odsVs9fhLrqBnb1GR3YrI',
-    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrBwgpwWLmbbdxm-pPq-YutLmoKq2zQ4_Xa-ICDZBiQBqR5_xwPHQ5OnxKqgR4TDBE3cQgXb4jHFtcsBZ7-8OZZoGB8rcYU1Coem5H3xb5Io3xhYPif9IA2pBUl-jclwDjo7HJgAhxcC9K9Q3FAxqhJIokIFiInjI-cLlLn7cPAGf9HnljvN50L-LEANfdyxN0NqGuQ_22Q4zCHkcZnZD43mznf0qBwdbC-0IXK3wiG_c0xXAPuk5oJsH9R7',
+    image: 'https://api.joorchin.ai/assets/dd6849b7-13e3-4cde-a2f2-7e0ff63d4e74',
+    hoverImage: 'https://api.joorchin.ai/assets/b9d243ed-5ccb-42fb-87ab-57bcc1cb8d6e',
   },
   'wood-coaster': {
-    image: 'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/a8d2976d-9c99-4eb2-85c9-9444ce8e8cc9',
+    hoverImage: 'https://api.joorchin.ai/assets/e3c6b88b-8314-4ef1-b56c-0989ca078189',
   },
   'simple-headphone': {
-    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/57c4c3af-544a-4184-a429-3890ebbfff3d',
+    hoverImage: 'https://api.joorchin.ai/assets/9a95c8e2-2a73-499d-9cc2-9e01b4cbeb11',
   },
   'pocket-powerbank': {
-    image: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/8f731c88-1181-467d-9d6f-718858c2393e',
+    hoverImage: 'https://api.joorchin.ai/assets/585c5f4e-9a3e-46d2-b4a9-810ef7cc1530',
   },
   'desk-lamp': {
-    image: 'https://lh3.googleusercontent.com/aida/ALJJyrAK-VMUaOl-6WyB9zi7SlhpyJ0gOtT6Bjc8vWvyeRcOs9Y6lqB7lkAadk-JFebSLilIRboZ1W1DSsKP4O-r78bAaqCkEmuL2y05IzIk0EBXphgZB80b9Okibq285f7iXmBSirNBUDF6b5E_-5daubsDB2Dlcih11z0hfVx0cg0ePVrB0cR-EdLzpcde3xRfASnNcxFSOZ8MkNsvX3_wC2-_YIyWU3JQn_u3e3ZPS9AlTvIF_2kHdyEddA',
-    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrAK-VMUaOl-6WyB9zi7SlhpyJ0gOtT6Bjc8vWvyeRcOs9Y6lqB7lkAadk-JFebSLilIRboZ1W1DSsKP4O-r78bAaqCkEmuL2y05IzIk0EBXphgZB80b9Okibq285f7iXmBSirNBUDF6b5E_-5daubsDB2Dlcih11z0hfVx0cg0ePVrB0cR-EdLzpcde3xRfASnNcxFSOZ8MkNsvX3_wC2-_YIyWU3JQn_u3e3ZPS9AlTvIF_2kHdyEddA',
+    image: 'https://api.joorchin.ai/assets/9cf2fedc-3729-46dc-a231-d5b0ffbc6291',
+    hoverImage: 'https://api.joorchin.ai/assets/9cf2fedc-3729-46dc-a231-d5b0ffbc6291',
   },
   'storage-box': {
-    image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/00ebdc36-4fdf-4a69-9e4f-3b70e01595ed',
     hoverImage: 'https://images.unsplash.com/photo-1595079672139-2a71d87e0407?w=800&q=80&auto=format&fit=crop',
   },
   'metal-keychain': {
-    image: 'https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/39fb529b-53a3-4705-b5e4-47f49c92bf41',
+    hoverImage: 'https://api.joorchin.ai/assets/5f84c8ab-4547-4914-83f9-913be4e63987',
   },
   'desk-clock': {
-    image: 'https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/dcda2530-fdb9-4122-8e1c-ddee43c8766b',
+    hoverImage: 'https://api.joorchin.ai/assets/d6959dc3-dfb6-4665-9f2a-b74e1ccd4582',
   },
   'ceramic-mug': {
-    image: 'https://lh3.googleusercontent.com/aida/ALJJyrDZAoJCuGMxVubOalo33-y717NpQsC4-lTKZ9LkbTd31X4J5p-Mk1lJfGE2J3MUKf7ilteDW3qz5uywL4HCtWAzSjLu1j1DO4bodknl1GCDNqYRGKUiczyRoGqUlD4hFTl5KcO0OFzT8QYTv4bUA61iP8euRVYXCvCZ1Y80Zf07aXeIjcEzNuol29A8praSy1bLDA21_fi2vtJkfMveCZ_i6SVmMLuNsk9g2OdHcluelDTi0UNGSaSe7Bc',
-    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrDs8SP9ay1aRQCkkW2l14Abi-RIYQS0ZnNctKl_0dM0taGxefsZsYo2jmVF071xa8jQ_x2qqr3dPM9hL_HnEBGOOtFsX4SGFdjQamBv4M-ZYxiZg7YgFw_CvnbB3-qynnC3_v-8q6bpJ89ySWeqbqDP-LO63cfP8f4pq3opyJeC6RmL9zBlcRXOrMvTDcaj9KFsIKU7qIa8WZ9Fg_0NpZtLLv_NDmCnC5dRf-AFhyz8-IkivmQKYEv1J2CrS6AV',
+    image: 'https://api.joorchin.ai/assets/89fc45d5-4f30-4bb4-bb5c-3eb9a6877e9c',
+    hoverImage: 'https://api.joorchin.ai/assets/122599e4-f6b7-4d3a-9e53-cc3cb1b24343',
   },
   'mouse-pad': {
-    image: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/395fec05-4357-4a80-8844-afad57548d99',
+    hoverImage: 'https://api.joorchin.ai/assets/8d6ba2fb-3a83-4982-a537-714c19af088c',
   },
   'double-wall-glass': {
-    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/d65a8465-ceb5-4ca8-a62c-fe76909ffa3e',
+    hoverImage: 'https://api.joorchin.ai/assets/db05b4cf-b2da-4de8-b275-b918880feb1a',
   },
   'cotton-socks': {
-    image: 'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1582966772680-860e372bb558?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/dbc9ba48-e330-48b7-bbf4-2a19a66aa049',
+    hoverImage: 'https://api.joorchin.ai/assets/29ec27ad-e0d4-408f-bf48-c28b56c3aa95',
   },
   'leather-cardholder': {
-    image: 'https://lh3.googleusercontent.com/aida/ALJJyrAYatXYkyOG_lwB_IegEhefd5pKdE2FMb-xayylRkXVnuUk3yktsCdzcVKiCD-vSajQy2Hzi6j84ainCPLkj6GigNzImsmYHK9ar8NrE1qUbYMHLQ9GWAEHr7ZXafX_OnmZronKQzwMytf0-csm6mZq35QsQrfCSVuCuDW6y80iX4PWpVFg5vmIOccsQQq-i8iRUV81H9T-_TTcvHzhUC4pzqKYZk5n0rtBYmHkXealkedTV5fbk4Qlwt8h',
-    hoverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrAYatXYkyOG_lwB_IegEhefd5pKdE2FMb-xayylRkXVnuUk3yktsCdzcVKiCD-vSajQy2Hzi6j84ainCPLkj6GigNzImsmYHK9ar8NrE1qUbYMHLQ9GWAEHr7ZXafX_OnmZronKQzwMytf0-csm6mZq35QsQrfCSVuCuDW6y80iX4PWpVFg5vmIOccsQQq-i8iRUV81H9T-_TTcvHzhUC4pzqKYZk5n0rtBYmHkXealkedTV5fbk4Qlwt8h',
+    image: 'https://api.joorchin.ai/assets/8cab1f29-abfd-472f-83c4-d9970ddeac27',
+    hoverImage: 'https://api.joorchin.ai/assets/8cab1f29-abfd-472f-83c4-d9970ddeac27',
   },
   'hardcover-notebook': {
-    image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/a2d78719-8bca-4408-9044-215b62761ee9',
     hoverImage: 'https://images.unsplash.com/photo-1532012164546-f432f2e3777f?w=800&q=80&auto=format&fit=crop',
   },
   'steel-bottle': {
-    image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/a2faa02e-54f9-4ad4-8666-e72d94341d55',
+    hoverImage: 'https://api.joorchin.ai/assets/e3c6b88b-8314-4ef1-b56c-0989ca078189',
   },
   'cotton-scarf': {
-    image: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/b96dd0f7-4218-4749-bc1d-3e471ebc9117',
+    hoverImage: 'https://api.joorchin.ai/assets/8f9ca615-b663-4ae9-8f43-ee707d23408f',
   },
   'daily-bag': {
-    image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80&auto=format&fit=crop',
-    hoverImage: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800&q=80&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/5f84c8ab-4547-4914-83f9-913be4e63987',
+    hoverImage: 'https://api.joorchin.ai/assets/b6aa378d-22cc-47ea-8ce9-c3698604edd8',
   },
 };
 
@@ -116,54 +116,54 @@ export function getProductFallbackMedia(product) {
   const title = product.title || '';
   if (title.includes('مرمر') || title.includes('سینی')) {
     return {
-      image: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=900&q=80&auto=format&fit=crop',
-      hoverImage: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80&auto=format&fit=crop',
-      extraImages: ['https://images.unsplash.com/photo-1618220179428-22790b461013?w=900&q=80&auto=format&fit=crop'],
+      image: 'https://api.joorchin.ai/assets/2fa3c442-efa1-4407-96b3-42e419c646ef',
+      hoverImage: 'https://api.joorchin.ai/assets/b96278c2-d889-4d1e-92d2-0149e0b67c19',
+      extraImages: ['https://api.joorchin.ai/assets/3c06f95d-486e-4e9d-b45f-2c69b069a0f1'],
     };
   }
   if (title.includes('تراورتن') || title.includes('جلو مبلی')) {
     return {
-      image: 'https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=900&q=80&auto=format&fit=crop',
-      hoverImage: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80&auto=format&fit=crop',
-      extraImages: ['https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80&auto=format&fit=crop'],
+      image: 'https://api.joorchin.ai/assets/0ff18fba-553d-47ad-9c6d-1da7d735f1b0',
+      hoverImage: 'https://api.joorchin.ai/assets/8979098d-3ad3-42f0-80c3-1ba0352e38b3',
+      extraImages: ['https://api.joorchin.ai/assets/b96278c2-d889-4d1e-92d2-0149e0b67c19'],
     };
   }
   if (title.includes('بوکله') || title.includes('صندلی')) {
     return {
-      image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80&auto=format&fit=crop',
-      hoverImage: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80&auto=format&fit=crop',
-      extraImages: ['https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=900&q=80&auto=format&fit=crop'],
+      image: 'https://api.joorchin.ai/assets/667c31cb-fd28-4c93-bebd-bf93de30b840',
+      hoverImage: 'https://api.joorchin.ai/assets/8979098d-3ad3-42f0-80c3-1ba0352e38b3',
+      extraImages: ['https://api.joorchin.ai/assets/2e40a699-cefb-4b59-a99f-80179f3ca513'],
     };
   }
   if (title.includes('میز تحریر') || title.includes('گردو')) {
     return {
-      image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=80&auto=format&fit=crop',
-      hoverImage: 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=900&q=80&auto=format&fit=crop',
+      image: 'https://api.joorchin.ai/assets/29f9eced-faef-4db4-9115-5855ffcd47ce',
+      hoverImage: 'https://api.joorchin.ai/assets/350fd1fe-3d0d-45b1-b566-e9c2578e272e',
     };
   }
   if (title.includes('گوشواره') || title.includes('دستبند') || title.includes('انگشتر')) {
     return {
-      image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=900&q=80&auto=format&fit=crop',
-      hoverImage: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=900&q=80&auto=format&fit=crop',
-      extraImages: ['https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=900&q=80&auto=format&fit=crop'],
+      image: 'https://api.joorchin.ai/assets/f92be64a-4d37-4c13-9a08-e06a11ee0cae',
+      hoverImage: 'https://api.joorchin.ai/assets/b216d077-c3be-47bb-ac4f-d1ea91033e80',
+      extraImages: ['https://api.joorchin.ai/assets/a92c7565-cabe-4421-9bba-a468e72ed729'],
     };
   }
   if (title.includes('دیفیوزر')) {
     return {
-      image: 'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=900&q=80&auto=format&fit=crop',
-      hoverImage: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=900&q=80&auto=format&fit=crop',
+      image: 'https://api.joorchin.ai/assets/6594b13a-f9c0-4046-a5f4-7a811daf42f1',
+      hoverImage: 'https://api.joorchin.ai/assets/2ba36a50-a7bb-436f-b077-907ae58b6711',
     };
   }
   if (title.includes('فرش')) {
     return {
-      image: 'https://images.unsplash.com/photo-1600166898405-da9535204843?w=900&q=80&auto=format&fit=crop',
-      hoverImage: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=900&q=80&auto=format&fit=crop',
+      image: 'https://api.joorchin.ai/assets/c0325b11-8db3-4c4e-b34f-cf2d6c97b6ae',
+      hoverImage: 'https://api.joorchin.ai/assets/58fd1d36-ad87-4be1-9467-ea4762c60729',
     };
   }
   if (title.includes('ظروف سرامیکی')) {
     return {
-      image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=900&q=80&auto=format&fit=crop',
-      hoverImage: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=900&q=80&auto=format&fit=crop',
+      image: 'https://api.joorchin.ai/assets/192c0aa7-dfa6-47bc-bb0d-12a1beb54c69',
+      hoverImage: 'https://api.joorchin.ai/assets/e88bd69f-a90c-4c8f-982c-c72d69326c64',
     };
   }
   if (title.includes('قاب')) return PRODUCT_MEDIA_FALLBACKS['wood-frame'];
@@ -195,8 +195,8 @@ export function getProductFallbackMedia(product) {
 }
 
 const DEFAULT_MEDIA_FALLBACK = {
-  image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80&auto=format&fit=crop',
-  hoverImage: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80&auto=format&fit=crop',
+  image: 'https://api.joorchin.ai/assets/5f84c8ab-4547-4914-83f9-913be4e63987',
+  hoverImage: 'https://api.joorchin.ai/assets/d65a8465-ceb5-4ca8-a62c-fe76909ffa3e',
 };
 
 const isSeedImage = (src, product) =>

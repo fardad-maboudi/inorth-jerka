@@ -612,6 +612,24 @@ export async function deletePluginRecord(pluginId, entity, id) {
 }
 
 /**
+ * Upload an image/media file to Joorchin Studio asset storage.
+ * @param {File} file
+ * @param {string=} alt
+ * @returns {Promise<{permalink: string, hostedName: string, url: string}>}
+ */
+export async function uploadAsset(file, alt) {
+  return runSdkCall(() => joorchinClient.backoffice.media.uploadAsset(file, alt));
+}
+
+/**
+ * List uploaded assets for this app.
+ * @param {Record<string,unknown>=} query
+ */
+export async function listAssets(query) {
+  return runSdkCall(() => joorchinClient.backoffice.media.listAssets(query));
+}
+
+/**
  * Authenticated app-scoped request for semantic plugin routes not covered by CRUD helpers.
  * @param {string} path
  * @param {RequestInit=} init

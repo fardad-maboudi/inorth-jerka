@@ -54,7 +54,7 @@ const MATERIAL_STRIPS = [
     subtitle: 'سنگ طبیعی معدن',
     query: 'سنگ',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDxBRJiwGTqiftzZbrWYgeiTB12tDmwHyGz60A8Y0QG72kLFMbc-aLrHMzTyUN5F-n2ZR9LOCtmkpA-0cW8n7YUave2Adp61PUZ3tYm-hNnh1-0E2fA3epaxREP99PQ4_3wPFDBOrqqIn6-GD4XzgzlNSBwfuFnGWugleGBxfFQM_10zQhqDUU9eurdWxvxiDNSYfXtVS6ih7pLjooSvjE5tqRzzoD-jveLsQ7dleIvahnAfQEKdD0lGfry3KM7xQ',
+      'https://api.joorchin.ai/assets/c53f287c-f23d-4ef6-a7c2-9e217351787a',
   },
   {
     id: 'walnut',
@@ -62,7 +62,7 @@ const MATERIAL_STRIPS = [
     subtitle: 'نجاری ظریف کارگاهی',
     query: 'چوب',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDvJV0u8iIrfQDvn24ltaskJEiXwFCwkNZzxTrXeeurRNL7ejwyhyxzHhtUIjLQinyyZ7Tce9EN9ZQqeynyWeU9Yc_J96-IV2ljuhwdhRYreETRlrU0g73rnsRyR9n7sbE3ctelEP7RcJBLuRc6TDhNmpxXvZO2UfwGnPHPS4Qn_lB2_BS4MAIWp-9R39HmPAdsfBTMn_7L4h-W4m4z7v5dhEZeAXUNROMILSvc5hBhtEbksm1MswgQ7AOs',
+      'https://api.joorchin.ai/assets/06513788-6a77-4c9f-94e3-92dcf7388c94',
   },
   {
     id: 'ceramic',
@@ -70,7 +70,7 @@ const MATERIAL_STRIPS = [
     subtitle: 'چرخ‌کاری دست‌ساز',
     query: 'سفال',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBXNJW1iIEixdrpex81uspG0GUOyeUrLDkMKIXMI5OHLtcN85bgcqLRzZ36KUc9Z3HMhYheWdLgyXXdC0UAiBCQ-h5wOWmUE1aYIYMI-EfTrAEycX5SHwb9DCL48YwPKoawGVjmUcOMRfwVZqWJ7R326ucGCGMWNDaciZFA3CpCSxlkjfbIQ_fWBSOSa-X4WBObudMDazeJ2TIaFln7zaWkrhN2p2UoRh44fc_SkwWHMvj0V5Af27xRlyw',
+      'https://api.joorchin.ai/assets/7e72fb61-b727-4814-bb32-e1e6273ccad2',
   },
   {
     id: 'linen',
@@ -78,7 +78,7 @@ const MATERIAL_STRIPS = [
     subtitle: 'رنگرزی گیاهی اصیل',
     query: 'کتان',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAvd-x6sug4tyoGDI9KQVMIETGQhwr_-Tr5jSNRSNB9ItryBOh9JU-Xvix2aWxndkxd-hfWPHv8-Np0s7nq7-ZkV1YPu_lCKxUERE-KQooSnwc07MgacnyH5mNiU1hwrwhBV_1KizOny2QJAyp7MYeNCb3jbX_QbMmGF-GKNl92WYSKltwY4R25gnfQr6V83O-3PndyWi0J3x_z75j95GrF3f6tXDyuZe3OOanlDfqSi2BZe48V5fwJv89khJ8',
+      'https://api.joorchin.ai/assets/2cb1cda7-737c-4139-82f3-7a78906c88cc',
   },
 ];
 

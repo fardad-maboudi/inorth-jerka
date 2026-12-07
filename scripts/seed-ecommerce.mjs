@@ -39,77 +39,77 @@ const SAMPLE_CATEGORIES = [
     name: "خانه و چیدمان",
     order: 0,
     image:
-      "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/227b3b1d-7a78-4f23-94c9-cd8ce5f36d68",
   },
   {
     slug: "accessories",
     name: "اکسسوری و زیورآلات",
     order: 1,
     image:
-      "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/46f917f4-0aa4-42b0-9ec6-761e08b9dfae",
   },
   {
     slug: "leather",
     name: "چرم و دست‌دوز",
     order: 2,
     image:
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/ce2a2c3e-58a9-4993-96c1-49a7b24780b3",
   },
   {
     slug: "scents",
     name: "روایح و عطریات",
     order: 3,
     image:
-      "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=600&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/9ec8485c-6edb-4cd0-a770-da7ff789812e",
   },
   {
     slug: "ceramics",
     name: "سفال و سرامیک",
     order: 4,
     image:
-      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=600&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/e4e61cd8-d73c-4c2a-ba54-ed41256509de",
   },
   {
     slug: "lighting",
     name: "نورپردازی",
     order: 5,
     image:
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/eae50475-a70e-479c-9f21-4b87ae3383ca",
   },
   {
     slug: "textiles",
     name: "منسوجات",
     order: 6,
     image:
-      "https://images.unsplash.com/photo-1600166898405-da9535204843?w=600&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/23cb6fa3-4544-4381-9c41-24c378d2e6ba",
   },
   {
     slug: "decor",
     name: "دکور",
     order: 7,
     image:
-      "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=600&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/d8af8b9e-adce-496d-b77c-71037b905a52",
   },
   {
     slug: "new",
     name: "تازه‌ها",
     order: 8,
     image:
-      "https://images.unsplash.com/photo-1618220179428-22790b461013?w=600&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/1c444fab-c415-4fd1-990e-f7a1b8549a03",
   },
   {
     slug: "popular",
     name: "پرفروش",
     order: 9,
     image:
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/d6f68f7f-67c4-4b91-a5b4-cb88c4b96421",
   },
   {
     slug: "seasonal",
     name: "فصلی",
     order: 10,
     image:
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/52719670-f8ee-4b63-9440-418a9126afa8",
   },
 ];
 
@@ -128,9 +128,9 @@ const SAMPLE_PRODUCTS = [
     description:
       "صندلی راحتی با روکش پارچه بوکله طبیعی و پایه چوب بلوط، مناسب فضای نشیمن مدرن.",
     images: [
-      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/667c31cb-fd28-4c93-bebd-bf93de30b840",
+      "https://api.joorchin.ai/assets/8979098d-3ad3-42f0-80c3-1ba0352e38b3",
+      "https://api.joorchin.ai/assets/2e40a699-cefb-4b59-a99f-80179f3ca513",
     ],
     attributes: { color: "کرم" },
     variants: [
@@ -152,7 +152,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "میز جلو مبلی از سنگ تراورتن طبیعی با لبه‌های تراش‌خورده دست‌ساز.",
     images: [
-      "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/0ff18fba-553d-47ad-9c6d-1da7d735f1b0",
     ],
   },
   {
@@ -167,7 +167,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "میز تحریر مینیمال ساخته شده از چوب گردوی طبیعی با پرداخت روغن گیاهی.",
     images: [
-      "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/29f9eced-faef-4db4-9115-5855ffcd47ce",
     ],
     attributes: { size: "M" },
     variants: [
@@ -190,7 +190,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "گوشواره دست‌ساز با آبکاری طلا ۱۸ عیار و فرم مجسمه‌گون کلاسیک.",
     images: [
-      "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/f92be64a-4d37-4c13-9a08-e06a11ee0cae",
     ],
   },
   {
@@ -205,7 +205,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "دستبند ظریف روزمره با قفل دست‌ساز و درخشش ملایم مات.",
     images: [
-      "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/b216d077-c3be-47bb-ac4f-d1ea91033e80",
     ],
     attributes: { size: "M" },
     variants: [
@@ -229,7 +229,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "کیف دستی دوخته‌شده از چرم گاوی ناپا با آستر جیر و یراق برنجی.",
     images: [
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/45ac1c57-8fd2-4d38-951e-696e8b16d52d",
     ],
     attributes: { color: "قهوه‌ای" },
     variants: [
@@ -250,7 +250,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "ست هدیه چرم دست‌دوز با دوخت موم‌زده و بسته‌بندی جعبه اختصاصی روما.",
     images: [
-      "https://images.unsplash.com/photo-1627123424574-724758594e93?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/0e736a01-83ac-435a-8146-9dc2877a36d9",
     ],
     attributes: { color: "قهوه‌ای" },
     variants: [
@@ -273,7 +273,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "شمع دست‌ریز از موم زنبور عسل و اسانس چوب صندل و وانیل دودی با ۵۰ ساعت سوخت.",
     images: [
-      "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/2ba36a50-a7bb-436f-b077-907ae58b6711",
     ],
     attributes: { size: "M" },
     variants: [
@@ -293,7 +293,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "خوشبوکننده محیط با بطری شیشه‌ای کهربایی و چوب‌های راتان طبیعی.",
     images: [
-      "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/6594b13a-f9c0-4046-a5f4-7a811daf42f1",
     ],
   },
 
@@ -310,7 +310,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "فنجان و نعلبکی سرامیکی پخته‌شده در کوره با لعاب مات خاکی.",
     images: [
-      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/e88bd69f-a90c-4c8f-982c-c72d69326c64",
     ],
     attributes: { color: "کرم" },
     variants: [
@@ -332,7 +332,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "مجموعه ۶ تکه بشقاب و کاسه سرامیکی چرخ‌کاری‌شده با دست.",
     images: [
-      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/192c0aa7-dfa6-47bc-bb0d-12a1beb54c69",
     ],
   },
 
@@ -349,7 +349,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "چراغ رومیزی دست‌ساز با بدنه برنجی برس‌خورده و نور گرم محیطی.",
     images: [
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/d701043b-0464-42a5-a8f4-f2fa38351afa",
     ],
     attributes: { color: "مسی" },
     variants: [
@@ -369,7 +369,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "آباژور ایستاده با شید کتان طبیعی و پایه فلزی مات برای گوشه مطالعه.",
     images: [
-      "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/a76ce9bf-3943-467a-bf7b-27b71dd2b45c",
     ],
   },
 
@@ -386,7 +386,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "فرش دستبافت پشم طبیعی با بافت نرم و رنگ‌آمیزی گرم و خنثی.",
     images: [
-      "https://images.unsplash.com/photo-1600166898405-da9535204843?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/c0325b11-8db3-4c4e-b34f-cf2d6c97b6ae",
     ],
     attributes: { size: "L" },
     variants: [
@@ -406,7 +406,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "کوسن کتان ارگانیک شسته‌شده با پرز طبیعی و دوخت ظریف لبه‌ها.",
     images: [
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/8979098d-3ad3-42f0-80c3-1ba0352e38b3",
     ],
     attributes: { color: "کرم" },
     variants: [
@@ -427,7 +427,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "شال مبل گرم و سبک با بافت دست و ریشه‌های تابیده‌شده.",
     images: [
-      "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/08a25504-7969-4a1e-9aae-b9b268f6dfc5",
     ],
     attributes: { color: "کرم" },
     variants: [
@@ -450,7 +450,7 @@ const SAMPLE_PRODUCTS = [
     description:
       "گلدان سرامیکی لعاب مات با فرم مجسمه‌گون، مناسب کنسول و میز ناهارخوری.",
     images: [
-      "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/e1039ceb-dfde-4e45-9737-fe1d3a2c1267",
     ],
     attributes: { size: "M" },
     variants: [
@@ -471,9 +471,9 @@ const SAMPLE_PRODUCTS = [
     description:
       "سینی دکوراتیو سنگ مرمر طبیعی با دسته‌های برنجی توپر.",
     images: [
-      "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1618220179428-22790b461013?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/2fa3c442-efa1-4407-96b3-42e419c646ef",
+      "https://api.joorchin.ai/assets/b96278c2-d889-4d1e-92d2-0149e0b67c19",
+      "https://api.joorchin.ai/assets/3c06f95d-486e-4e9d-b45f-2c69b069a0f1",
     ],
     attributes: { color: "سفید" },
     variants: [
@@ -494,8 +494,8 @@ const SAMPLE_PRODUCTS = [
     active: true,
     description: "آینه رومیزی دوطرفه با قاب برنجی مات و پایه سنگین، مناسب میز کنسول و آرایش.",
     images: [
-      "https://images.unsplash.com/photo-1618220179428-22790b461013?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/3c06f95d-486e-4e9d-b45f-2c69b069a0f1",
+      "https://api.joorchin.ai/assets/d3562351-8f91-4647-9edd-d20b24d7a4dc",
     ],
     attributes: { color: "مسی" },
     variants: [
@@ -514,8 +514,8 @@ const SAMPLE_PRODUCTS = [
     active: true,
     description: "انگشتر سیگنت ظریف با پرداخت آینه‌ای و آبکاری طلای ۱۸ عیار.",
     images: [
-      "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/a92c7565-cabe-4421-9bba-a468e72ed729",
+      "https://api.joorchin.ai/assets/f92be64a-4d37-4c13-9a08-e06a11ee0cae",
     ],
     attributes: { size: "M" },
     variants: [
@@ -536,8 +536,8 @@ const SAMPLE_PRODUCTS = [
     active: true,
     description: "کیف دوشی جادار از چرم گاوی طبیعی با بند پهن و جیب داخلی لپ‌تاپ.",
     images: [
-      "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/79be0ccc-7885-4ad1-98ec-0c0c572f1460",
+      "https://api.joorchin.ai/assets/45ac1c57-8fd2-4d38-951e-696e8b16d52d",
     ],
     attributes: { color: "قهوه‌ای" },
     variants: [
@@ -556,8 +556,8 @@ const SAMPLE_PRODUCTS = [
     active: true,
     description: "اسپری طبیعی با عصاره برگ انجیر و چوب سدر، مناسب ملحفه، پرده و فضای نشیمن.",
     images: [
-      "https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/4023f0a6-b9cf-4dca-a162-07648a1a1aae",
+      "https://api.joorchin.ai/assets/2ba36a50-a7bb-436f-b077-907ae58b6711",
     ],
   },
   {
@@ -571,8 +571,8 @@ const SAMPLE_PRODUCTS = [
     active: true,
     description: "قوری سرامیکی دست‌ساز با دسته بامبو و لعاب مات مقاوم در برابر حرارت.",
     images: [
-      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/192c0aa7-dfa6-47bc-bb0d-12a1beb54c69",
+      "https://api.joorchin.ai/assets/e88bd69f-a90c-4c8f-982c-c72d69326c64",
     ],
     attributes: { color: "کرم" },
     variants: [
@@ -591,8 +591,8 @@ const SAMPLE_PRODUCTS = [
     active: true,
     description: "چراغ دیواری مدرن با حباب شیشه شیری و پایه برنجی برس‌خورده.",
     images: [
-      "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/a76ce9bf-3943-467a-bf7b-27b71dd2b45c",
+      "https://api.joorchin.ai/assets/d701043b-0464-42a5-a8f4-f2fa38351afa",
     ],
   },
   {
@@ -606,8 +606,8 @@ const SAMPLE_PRODUCTS = [
     active: true,
     description: "رومیزی تمام کتان ارگانیک با بافت نرم و لبه‌دوزی پهن، مناسب میز ۶ تا ۸ نفره.",
     images: [
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/58fd1d36-ad87-4be1-9467-ea4762c60729",
+      "https://api.joorchin.ai/assets/ddf3843d-4d8f-4130-b6f4-8cb4015f6077",
     ],
     attributes: { color: "کرم" },
     variants: [
@@ -626,8 +626,8 @@ const SAMPLE_PRODUCTS = [
     active: true,
     description: "ست ۴ عددی زیرلیوانی از چوب گردوی طبیعی با اینله برنجی و پوشش ضدآب.",
     images: [
-      "https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/47ca6a7c-074e-4e1c-8d31-d52d5311785a",
+      "https://api.joorchin.ai/assets/2fa3c442-efa1-4407-96b3-42e419c646ef",
     ],
   },
 
@@ -644,8 +644,8 @@ const SAMPLE_PRODUCTS = [
     isNew: true,
     description: "سبد نظم‌دهنده دست‌بافت از الیاف طبیعی راتان با دسته‌های چرم گاوی دوخته‌شده.",
     images: [
-      "https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544816155-12df9643f363?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/68e7bef1-ff39-431b-b9f6-3da70d89d3b4",
+      "https://api.joorchin.ai/assets/8e44d98c-e8de-4cc9-942e-de41b614e1f1",
     ],
     attributes: { size: "M" },
     variants: [
@@ -665,8 +665,8 @@ const SAMPLE_PRODUCTS = [
     isNew: true,
     description: "ساعت رومیزی بی‌صدا با موتور آرام‌گرد و بدنه یکپارچه چوب راش و عقربه‌های برنجی.",
     images: [
-      "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/cd7373e1-66cf-46fb-89d2-e46028a0d377",
+      "https://api.joorchin.ai/assets/914a4456-42c2-4440-804d-a663c1b48f69",
     ],
   },
 
@@ -683,8 +683,8 @@ const SAMPLE_PRODUCTS = [
     active: true,
     description: "پرفروش‌ترین ماگ استودیو روما با لعاب کک‌ومکی طبیعی و دسته ارگونومیک.",
     images: [
-      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/e88bd69f-a90c-4c8f-982c-c72d69326c64",
+      "https://api.joorchin.ai/assets/192c0aa7-dfa6-47bc-bb0d-12a1beb54c69",
     ],
     attributes: { color: "کرم" },
     variants: [
@@ -703,7 +703,7 @@ const SAMPLE_PRODUCTS = [
     active: true,
     description: "دفترچه یادداشت جلد سخت با روکش پارچه کتان و کاغذ کرم ۱۲۰ گرمی بدون اسید.",
     images: [
-      "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/e26c734e-fd69-4981-9d3d-c5c8327a840f",
       "https://images.unsplash.com/photo-1532012164546-f432f2e3777f?w=900&q=80&auto=format&fit=crop",
     ],
     attributes: { color: "کرم" },
@@ -726,8 +726,8 @@ const SAMPLE_PRODUCTS = [
     active: true,
     description: "شال گرم فصلی از ترکیب پشم و کشمیر لطیف با رنگ‌بندی خاکی و پاییزی.",
     images: [
-      "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/08a25504-7969-4a1e-9aae-b9b268f6dfc5",
+      "https://api.joorchin.ai/assets/2a1ef2fb-e4f4-43f8-9b10-343a0101054f",
     ],
     attributes: { color: "قهوه‌ای" },
     variants: [
@@ -746,8 +746,8 @@ const SAMPLE_PRODUCTS = [
     active: true,
     description: "بسته فصلی شامل شمع موم طبیعی دارچین و پرتقال، عود دست‌ساز و جاعودی سرامیکی.",
     images: [
-      "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?w=900&q=80&auto=format&fit=crop",
+      "https://api.joorchin.ai/assets/2ba36a50-a7bb-436f-b077-907ae58b6711",
+      "https://api.joorchin.ai/assets/4023f0a6-b9cf-4dca-a162-07648a1a1aae",
     ],
   },
 ];

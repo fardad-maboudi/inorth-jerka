@@ -273,7 +273,7 @@ export default function Cart() {
                           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                           onError={(e) => {
                             e.currentTarget.src =
-                              'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80&auto=format&fit=crop';
+                              'https://api.joorchin.ai/assets/5f84c8ab-4547-4914-83f9-913be4e63987';
                           }}
                         />
                       ) : (

@@ -1175,8 +1175,14 @@ export function saveAdminProduct(productInput) {
     material: String(productInput.material || '').trim(),
     description: String(productInput.description || '').trim(),
     variants: Array.isArray(productInput.variants) ? productInput.variants : [],
+    images:
+      Array.isArray(productInput.images) && productInput.images.length > 0
+        ? productInput.images.filter(Boolean)
+        : [String(productInput.image || '').trim() || STUDIO_MEDIA_PRESETS[0].url],
     image:
-      String(productInput.image || '').trim() || STUDIO_MEDIA_PRESETS[0].url,
+      String(productInput.image || '').trim() ||
+      (Array.isArray(productInput.images) && productInput.images[0]) ||
+      STUDIO_MEDIA_PRESETS[0].url,
   };
 
   commitState((prev) => {

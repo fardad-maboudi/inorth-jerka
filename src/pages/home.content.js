@@ -30,8 +30,8 @@ export const homeContent = {
     est: 'EST. ۱۴۰۴',
     location: 'تهران · تهران',
     images: {
-      main: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000&q=80&auto=format&fit=crop',
-      secondary: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=700&q=80&auto=format&fit=crop',
+      main: 'https://api.joorchin.ai/assets/7a25f82d-eb40-4420-84d2-0392da1f4275',
+      secondary: 'https://api.joorchin.ai/assets/4e08e1de-b8de-4093-bdb2-6690043281b4',
     },
   },
 
@@ -72,28 +72,28 @@ export const homeContent = {
         id: 'living',
         title: 'خانه و چیدمان',
         latin: 'Living',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBwgpwWLmbbdxm-pPq-YutLmoKq2zQ4_Xa-ICDZBiQBqR5_xwPHQ5OnxKqgR4TDBE3cQgXb4jHFtcsBZ7-8OZZoGB8rcYU1Coem5H3xb5Io3xhYPif9IA2pBUl-jclwDjo7HJgAhxcC9K9Q3FAxqhJIokIFiInjI-cLlLn7cPAGf9HnljvN50L-LEANfdyxN0NqGuQ_22Q4zCHkcZnZD43mznf0qBwdbC-0IXK3wiG_c0xXAPuk5oJsH9R7',
+        image: 'https://api.joorchin.ai/assets/b9d243ed-5ccb-42fb-87ab-57bcc1cb8d6e',
         icon: 'Sparkles',
       },
       {
         id: 'lighting',
         title: 'نورپردازی',
         latin: 'Lighting',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAK-VMUaOl-6WyB9zi7SlhpyJ0gOtT6Bjc8vWvyeRcOs9Y6lqB7lkAadk-JFebSLilIRboZ1W1DSsKP4O-r78bAaqCkEmuL2y05IzIk0EBXphgZB80b9Okibq285f7iXmBSirNBUDF6b5E_-5daubsDB2Dlcih11z0hfVx0cg0ePVrB0cR-EdLzpcde3xRfASnNcxFSOZ8MkNsvX3_wC2-_YIyWU3JQn_u3e3ZPS9AlTvIF_2kHdyEddA',
+        image: 'https://api.joorchin.ai/assets/9cf2fedc-3729-46dc-a231-d5b0ffbc6291',
         icon: 'Sparkles',
       },
       {
         id: 'accessories',
         title: 'اکسسوری و زیورآلات',
         latin: 'Accessories',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAveFSwkwYMJskD3tXUp-a732z2O1cF32midAbd3XzB1ZMiWCqKZfK2dbE5mFP4p-i7VHIv_HAljYXIe8eteb58ACE-ADtpLrqe3TlmA_PMzREvlpFcpkeDfMjCfoAcItfvYvB-NZx8tVylnI0nADj3pVsyNd5Hw4vEICgET0OLiCegxiNAdtcSGU7bc16dwgai7NwHopmE_aQ1GwE7XNk2LLLVc1BLCXPPsQK6pWXGXc54ufVSNuoVzpEF7Qs',
+        image: 'https://api.joorchin.ai/assets/56ea8f5b-c20c-40ed-8b90-ada0f43bc0de',
         icon: 'Sparkles',
       },
       {
         id: 'bestsellers',
         title: 'پرفروش‌های فصل',
         latin: 'Bestsellers',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAYatXYkyOG_lwB_IegEhefd5pKdE2FMb-xayylRkXVnuUk3yktsCdzcVKiCD-vSajQy2Hzi6j84ainCPLkj6GigNzImsmYHK9ar8NrE1qUbYMHLQ9GWAEHr7ZXafX_OnmZronKQzwMytf0-csm6mZq35QsQrfCSVuCuDW6y80iX4PWpVFg5vmIOccsQQq-i8iRUV81H9T-_TTcvHzhUC4pzqKYZk5n0rtBYmHkXealkedTV5fbk4Qlwt8h',
+        image: 'https://api.joorchin.ai/assets/8cab1f29-abfd-472f-83c4-d9970ddeac27',
         icon: 'Sparkles',
       },
     ],
@@ -108,28 +108,28 @@ export const homeContent = {
         id: 'g1',
         title: 'ست چرم دست‌دوز',
         descriptor: 'کیف مدارک و جاکارتی نفیس',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAYatXYkyOG_lwB_IegEhefd5pKdE2FMb-xayylRkXVnuUk3yktsCdzcVKiCD-vSajQy2Hzi6j84ainCPLkj6GigNzImsmYHK9ar8NrE1qUbYMHLQ9GWAEHr7ZXafX_OnmZronKQzwMytf0-csm6mZq35QsQrfCSVuCuDW6y80iX4PWpVFg5vmIOccsQQq-i8iRUV81H9T-_TTcvHzhUC4pzqKYZk5n0rtBYmHkXealkedTV5fbk4Qlwt8h',
+        image: 'https://api.joorchin.ai/assets/8cab1f29-abfd-472f-83c4-d9970ddeac27',
         link: '/shop',
       },
       {
         id: 'g2',
         title: 'شمع معطر موم طبیعی',
         descriptor: 'رایحه وانیل دودی و چوب صندل',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBkpTjkjIhbF8oCpJh6IvDNu4h9bANi16yAo7tGbxfqWMiUM9_6dUAXjHPZyG3EqioEWBHP5UcKzviS8MSqD6CK9Nr0RPYw3yHghGmw2pS04gc0cvmbf8UyOelFcM6FdfOyyH1bEzJ4DSI1XFM6V7q9gtbdKMUDrN3V6OiiNu37gLu1pwmHuyO0Cg8jqlL0n5kUgaiJRq06lWu7zkhmI9JEaalwqPScwtGOCwWsEHYHk2AclBkFXZl-JLjB_PLa',
+        image: 'https://api.joorchin.ai/assets/c7642ac6-56ba-45a5-a16d-80edf0e55740',
         link: '/shop',
       },
       {
         id: 'g3',
         title: 'فنجان سرامیکی دست‌ساز',
         descriptor: 'طراحی ارگونومیک با لعاب مات خاکی',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDZAoJCuGMxVubOalo33-y717NpQsC4-lTKZ9LkbTd31X4J5p-Mk1lJfGE2J3MUKf7ilteDW3qz5uywL4HCtWAzSjLu1j1DO4bodknl1GCDNqYRGKUiczyRoGqUlD4hFTl5KcO0OFzT8QYTv4bUA61iP8euRVYXCvCZ1Y80Zf07aXeIjcEzNuol29A8praSy1bLDA21_fi2vtJkfMveCZ_i6SVmMLuNsk9g2OdHcluelDTi0UNGSaSe7Bc',
+        image: 'https://api.joorchin.ai/assets/89fc45d5-4f30-4bb4-bb5c-3eb9a6877e9c',
         link: '/shop',
       },
       {
         id: 'g4',
         title: 'شال الیاف طبیعی',
         descriptor: 'تنفس‌پذیر با رنگرزی گیاهی',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBkNitf4A2Cks0vT5WiTqMP3c-1KIaDY-LkjVhcLFL3w3e-YF4dUrh1bcDXGGjbKPxBRhR39XdxS9sQCgwzKnkSxQDbMluCXsfuJpBJUi6O1kvV4cu65gRAefSKghi15TkXSvsYw-6mz9RmPOOg2wqs_UiUB2VFiruDuPYq6DNfScbTIHpLDdi3klVWZIK3x98tgfZ0tMSbMf9vYBx4rAoEKrEuUe8Nlw0_NNC166hheslev7sMVRorgFc',
+        image: 'https://api.joorchin.ai/assets/e4dcb077-7fbe-4e7b-a64a-272ef4c4288a',
         link: '/shop',
       },
     ],
@@ -146,7 +146,7 @@ export const homeContent = {
         descriptor:
           'ترکیبی از ماگ‌های سرامیکی استودیویی و شمع‌های دست‌ساز آروماتیک که شروع روز شما را به مراسمی آرام و دلپذیر تبدیل می‌کنند.',
         cta: 'مشاهده ست صبحگاهی',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDZAoJCuGMxVubOalo33-y717NpQsC4-lTKZ9LkbTd31X4J5p-Mk1lJfGE2J3MUKf7ilteDW3qz5uywL4HCtWAzSjLu1j1DO4bodknl1GCDNqYRGKUiczyRoGqUlD4hFTl5KcO0OFzT8QYTv4bUA61iP8euRVYXCvCZ1Y80Zf07aXeIjcEzNuol29A8praSy1bLDA21_fi2vtJkfMveCZ_i6SVmMLuNsk9g2OdHcluelDTi0UNGSaSe7Bc',
+        image: 'https://api.joorchin.ai/assets/89fc45d5-4f30-4bb4-bb5c-3eb9a6877e9c',
         link: '/shop',
       },
       {
@@ -155,7 +155,7 @@ export const homeContent = {
         descriptor:
           'وسایل رومیزی طراحی‌شده با خطوط خالص، چرم طبیعی گرم و جزئیات دست‌ساز برای تمرکز عمیق و زیبایی محیط کار.',
         cta: 'مشاهده چیدمان میز',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBFMwY8GrearICKx4v_Z8MUC74R5Hilr-sZj7dRWLHYTLh-C1sOUlqBxHaLBYJD7TmMooW-UukJPGicniWRlg9Y6CXsc3_WgZRSVt2ylnpaRDQPMclWUeuTKJXVvqjQx8QC9iFE_kT24GJmwUyfmU0NSNQmITUP3SabEyvP-ydo1zcbmcj0fi0Awt6GamHv6LU8npDugVct1uy9uhIvNbrjdSO2dewZFV15rGxlywI3rTslQyaNqSEl1Zns',
+        image: 'https://api.joorchin.ai/assets/000dc5f3-63cb-4f7d-b08b-215ad1f9ddcb',
         link: '/shop',
       },
     ],
@@ -195,7 +195,7 @@ export const homeContent = {
       to: '/shop',
     },
     secondaryCtaLabel: 'داستان کامل روما',
-    image: 'https://lh3.googleusercontent.com/aida/ALJJyrBwgpwWLmbbdxm-pPq-YutLmoKq2zQ4_Xa-ICDZBiQBqR5_xwPHQ5OnxKqgR4TDBE3cQgXb4jHFtcsBZ7-8OZZoGB8rcYU1Coem5H3xb5Io3xhYPif9IA2pBUl-jclwDjo7HJgAhxcC9K9Q3FAxqhJIokIFiInjI-cLlLn7cPAGf9HnljvN50L-LEANfdyxN0NqGuQ_22Q4zCHkcZnZD43mznf0qBwdbC-0IXK3wiG_c0xXAPuk5oJsH9R7',
+    image: 'https://api.joorchin.ai/assets/b9d243ed-5ccb-42fb-87ab-57bcc1cb8d6e',
   },
 
   newArrivals: {
@@ -213,7 +213,7 @@ export const homeContent = {
       label: 'کشف کالکشن جدید',
       to: '/shop',
     },
-    image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?fm=jpg&q=60&w=3000&auto=format&fit=crop',
+    image: 'https://api.joorchin.ai/assets/a24d5a4d-d75f-49d8-8a84-26c92e863f42',
   },
 
   testimonials: {

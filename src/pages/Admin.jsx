@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
@@ -32,6 +32,7 @@ import {
   Trash2,
   TrendingUp,
   Truck,
+  Upload,
   User,
   Users,
   X,
@@ -40,7 +41,10 @@ import {
   createPluginRecord,
   deletePluginRecord,
   updatePluginRecord,
+  uploadAsset,
+  resolveApiUrl,
 } from '@/api/joorchin';
+import UploadProgressButton from '@/components/ui/UploadProgressButton';
 import { localPhone, useProducts } from '@/api/plugins/ecommerce';
 import {
   adjustProductStock,
@@ -205,6 +209,7 @@ export default function Admin() {
           color: sp.attributes?.color || 'کرم',
           material: sp.attributes?.material || '',
           variants: Array.isArray(sp.variants) ? sp.variants : [],
+          images: Array.isArray(sp.images) && sp.images.length > 0 ? sp.images : [image],
           image,
         };
       });
@@ -302,6 +307,10 @@ export default function Admin() {
   const [stockFilter, setStockFilter] = useState('all');
   const [catFilter, setCatFilter] = useState('all');
   const [productModalOpen, setProductModalOpen] = useState(false);
+  const fileInputRef = useRef(null);
+  const [uploadingAsset, setUploadingAsset] = useState(false);
+  const [uploadDone, setUploadDone] = useState(false);
+
   const [productDraft, setProductDraft] = useState({
     _id: '',
     sku: '',
@@ -315,6 +324,7 @@ export default function Admin() {
     color: 'کرم',
     material: '',
     variants: [],
+    images: [STUDIO_MEDIA_PRESETS[0].url],
     image: STUDIO_MEDIA_PRESETS[0].url,
     active: true,
     isNew: true,
@@ -334,6 +344,7 @@ export default function Admin() {
       color: 'کرم',
       material: 'ساخت دست در کارگاه روما',
       variants: [],
+      images: [STUDIO_MEDIA_PRESETS[0].url],
       image: STUDIO_MEDIA_PRESETS[0].url,
       active: true,
       isNew: true,
@@ -342,6 +353,10 @@ export default function Admin() {
   }
 
   function openEditProductModal(prod) {
+    const initialImages =
+      Array.isArray(prod.images) && prod.images.length > 0
+        ? prod.images
+        : [prod.image || STUDIO_MEDIA_PRESETS[0].url];
     setProductDraft({
       _id: prod._id || prod.id,
       sku: prod.sku || '',
@@ -355,11 +370,46 @@ export default function Admin() {
       color: prod.color || 'کرم',
       material: prod.material || '',
       variants: Array.isArray(prod.variants) ? prod.variants : [],
-      image: prod.image || STUDIO_MEDIA_PRESETS[0].url,
+      images: initialImages,
+      image: initialImages[0] || STUDIO_MEDIA_PRESETS[0].url,
       active: prod.active !== false,
       isNew: Boolean(prod.isNew),
     });
     setProductModalOpen(true);
+  }
+
+  async function handleAssetUpload(e) {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+    setUploadingAsset(true);
+    setUploadDone(false);
+    try {
+      const uploadedUrls = [];
+      for (const file of files) {
+        const res = await uploadAsset(file, productDraft.title || file.name);
+        const rawUrl = res?.url || (res?.permalink ? `/api/v1/apps/${import.meta.env.VITE_APP_ID}/assets/${res.permalink}` : '');
+        const finalUrl = resolveApiUrl(rawUrl);
+        if (finalUrl) uploadedUrls.push(finalUrl);
+      }
+      if (uploadedUrls.length > 0) {
+        setProductDraft((d) => {
+          const merged = [...(d.images || []), ...uploadedUrls].filter(Boolean);
+          return {
+            ...d,
+            images: merged,
+            image: merged[0] || d.image,
+          };
+        });
+        setUploadDone(true);
+        setTimeout(() => setUploadDone(false), 1800);
+        notify(`${formatNumber(uploadedUrls.length)} تصویر در استودیو جیرچین آپلود شد.`);
+      }
+    } catch (err) {
+      notify(err?.message || 'آپلود تصویر انجام نشد. لطفاً از فعال بودن نشست مدیریت مطمئن شوید.');
+    } finally {
+      setUploadingAsset(false);
+      if (e.target) e.target.value = '';
+    }
   }
 
   async function handleSaveProduct(e) {
@@ -376,16 +426,14 @@ export default function Admin() {
       currency: saved.currency,
       stock: saved.stock,
       active: saved.active,
+      images: saved.images,
       ...(saved.variants.length > 0 ? { variants: saved.variants } : {}),
     };
     // Attempt optional server sync when owner session is active
     if (isEdit) {
       updatePluginRecord('ecommerce', 'product', saved._id, serverPayload).catch(() => {});
     } else {
-      createPluginRecord('ecommerce', 'product', {
-        ...serverPayload,
-        images: [saved.image],
-      }).catch(() => {});
+      createPluginRecord('ecommerce', 'product', serverPayload).catch(() => {});
     }
     setProductModalOpen(false);
     notify(isEdit ? 'مشخصات محصول به‌روزرسانی شد.' : 'محصول جدید به ویترین روما افزوده شد.');
@@ -2158,17 +2206,51 @@ export default function Admin() {
                     )}
                   </div>
 
-                  <div>
-                    <span className="mb-1.5 block text-xs font-medium text-ink">
-                      تصویر استودیویی (انتخاب سریع یا نشانی تصویر)
-                    </span>
-                    <div className="mb-2 flex flex-wrap gap-1.5">
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-ink">
+                        تصاویر محصول (آپلود به استودیو جیرچین یا نشانی تصویر)
+                      </span>
+                      <div>
+                        <input
+                          ref={fileInputRef}
+                          type="file"
+                          accept="image/*"
+                          multiple
+                          onChange={handleAssetUpload}
+                          className="hidden"
+                        />
+                        <UploadProgressButton
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => fileInputRef.current?.click()}
+                          pending={uploadingAsset}
+                          progress={uploadingAsset ? 70 : null}
+                          complete={uploadDone}
+                          idleLabel="آپلود تصویر"
+                          idleIcon={<Upload size={13} />}
+                          uploadLabel="در حال آپلود…"
+                          completeLabel="آپلود شد"
+                          locale="fa-IR"
+                          className="h-8 rounded-xl text-[11px]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
                       {STUDIO_MEDIA_PRESETS.map((preset) => (
                         <button
                           key={preset.id}
                           type="button"
                           onClick={() =>
-                            setProductDraft((d) => ({ ...d, image: preset.url }))
+                            setProductDraft((d) => ({
+                              ...d,
+                              image: preset.url,
+                              images: d.images?.includes(preset.url)
+                                ? d.images
+                                : [preset.url, ...(d.images || []).slice(1)],
+                            }))
                           }
                           className={`rounded-xl border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
                             productDraft.image === preset.url
@@ -2180,13 +2262,46 @@ export default function Admin() {
                         </button>
                       ))}
                     </div>
+
+                    {(productDraft.images || []).length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {productDraft.images.map((imgUrl, idx) => (
+                          <div key={imgUrl + idx} className="relative size-14 rounded-xl overflow-hidden border border-line bg-sand group">
+                            <img src={imgUrl} alt="" className="h-full w-full object-cover" />
+                            <button
+                              type="button"
+                              aria-label="حذف تصویر"
+                              onClick={() =>
+                                setProductDraft((d) => {
+                                  const next = (d.images || []).filter((_, i) => i !== idx);
+                                  return {
+                                    ...d,
+                                    images: next,
+                                    image: next[0] || '',
+                                  };
+                                })
+                              }
+                              className="absolute top-0.5 end-0.5 size-5 rounded-full bg-espresso/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                            >
+                              <X size={10} />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
                     <input
                       type="url"
                       dir="ltr"
                       value={productDraft.image}
-                      onChange={(e) =>
-                        setProductDraft((d) => ({ ...d, image: e.target.value }))
-                      }
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setProductDraft((d) => ({
+                          ...d,
+                          image: val,
+                          images: [val, ...(d.images || []).slice(1)].filter(Boolean),
+                        }));
+                      }}
                       className="w-full rounded-2xl border border-line bg-paper/60 px-3 py-2 text-left text-xs text-ink"
                     />
                   </div>
