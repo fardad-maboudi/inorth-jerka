@@ -7,25 +7,25 @@
 
 const CATEGORY_EDITORIAL_IMAGES = {
   living:
-    'https://api.joorchin.ai/assets/b9d243ed-5ccb-42fb-87ab-57bcc1cb8d6e',
+    'https://api.joorchin.ai/assets/227b3b1d-7a78-4f23-94c9-cd8ce5f36d68',
   lighting:
-    'https://api.joorchin.ai/assets/9cf2fedc-3729-46dc-a231-d5b0ffbc6291',
+    'https://api.joorchin.ai/assets/eae50475-a70e-479c-9f21-4b87ae3383ca',
   textile:
-    'https://api.joorchin.ai/assets/56ea8f5b-c20c-40ed-8b90-ada0f43bc0de',
+    'https://api.joorchin.ai/assets/46f917f4-0aa4-42b0-9ec6-761e08b9dfae',
   decor:
-    'https://api.joorchin.ai/assets/89fc45d5-4f30-4bb4-bb5c-3eb9a6877e9c',
+    'https://api.joorchin.ai/assets/e4e61cd8-d73c-4c2a-ba54-ed41256509de',
   accessories:
-    'https://api.joorchin.ai/assets/8cab1f29-abfd-472f-83c4-d9970ddeac27',
+    'https://api.joorchin.ai/assets/ce2a2c3e-58a9-4993-96c1-49a7b24780b3',
   ceramic:
-    'https://api.joorchin.ai/assets/122599e4-f6b7-4d3a-9e53-cc3cb1b24343',
+    'https://api.joorchin.ai/assets/d8af8b9e-adce-496d-b77c-71037b905a52',
   candle:
-    'https://api.joorchin.ai/assets/c7642ac6-56ba-45a5-a16d-80edf0e55740',
+    'https://api.joorchin.ai/assets/9ec8485c-6edb-4cd0-a770-da7ff789812e',
   desk:
-    'https://api.joorchin.ai/assets/000dc5f3-63cb-4f7d-b08b-215ad1f9ddcb',
+    'https://api.joorchin.ai/assets/0e736a01-83ac-435a-8146-9dc2877a36d9',
   scarf:
-    'https://api.joorchin.ai/assets/e4dcb077-7fbe-4e7b-a64a-272ef4c4288a',
+    'https://api.joorchin.ai/assets/23cb6fa3-4544-4381-9c41-24c378d2e6ba',
   mirror:
-    'https://api.joorchin.ai/assets/9db2beb4-4d12-4aa0-8653-6cdc63bab4bd',
+    'https://api.joorchin.ai/assets/1c444fab-c415-4fd1-990e-f7a1b8549a03',
   wallArt:
     'https://api.joorchin.ai/assets/aad8b6a6-d090-4fba-9fa8-8af7d92a6939',
   leather:

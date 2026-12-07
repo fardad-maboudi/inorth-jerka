@@ -73,11 +73,11 @@ const CATEGORY_TONE_PATS = [
 ];
 
 const CATEGORY_IMAGES = {
-  living: 'https://api.joorchin.ai/assets/b9d243ed-5ccb-42fb-87ab-57bcc1cb8d6e',
-  lighting: 'https://api.joorchin.ai/assets/9cf2fedc-3729-46dc-a231-d5b0ffbc6291',
-  textile: 'https://api.joorchin.ai/assets/56ea8f5b-c20c-40ed-8b90-ada0f43bc0de',
-  decor: 'https://api.joorchin.ai/assets/89fc45d5-4f30-4bb4-bb5c-3eb9a6877e9c',
-  default: 'https://api.joorchin.ai/assets/1e7b8cd4-1d71-4eac-81eb-837a2a8cd149',
+  living: 'https://api.joorchin.ai/assets/227b3b1d-7a78-4f23-94c9-cd8ce5f36d68',
+  lighting: 'https://api.joorchin.ai/assets/eae50475-a70e-479c-9f21-4b87ae3383ca',
+  textile: 'https://api.joorchin.ai/assets/46f917f4-0aa4-42b0-9ec6-761e08b9dfae',
+  decor: 'https://api.joorchin.ai/assets/e4e61cd8-d73c-4c2a-ba54-ed41256509de',
+  default: 'https://api.joorchin.ai/assets/08a25504-7969-4a1e-9aae-b9b268f6dfc5',
 };
 
 /**
@@ -395,7 +395,7 @@ export default function ProductList() {
             <div className="relative hidden md:block">
               <div className="relative aspect-5/4 w-full overflow-hidden rounded-2xl border border-cream/20 shadow-2xl">
                 <img
-                  src="https://api.joorchin.ai/assets/b9d243ed-5ccb-42fb-87ab-57bcc1cb8d6e"
+                  src="https://api.joorchin.ai/assets/227b3b1d-7a78-4f23-94c9-cd8ce5f36d68"
                   alt="فضای نشیمن پاییزی با محصولات دست‌ساز روما"
                   className="h-full w-full object-cover"
                 />
@@ -997,7 +997,7 @@ export default function ProductList() {
                           </div>
                           <div className="md:col-span-5 relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-moss-band">
                             <img
-                              src="https://api.joorchin.ai/assets/4508dce1-43e1-4a07-91dd-bcfb0de1484c"
+                              src="https://api.joorchin.ai/assets/68e7bef1-ff39-431b-b9f6-3da70d89d3b4"
                               alt="نشیمن پاییزی روما"
                               className="h-full w-full object-cover"
                             />

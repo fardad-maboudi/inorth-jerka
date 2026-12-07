@@ -15,6 +15,8 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { searchProducts, listCategories } from '@/api/plugins/ecommerce';
+import { useHomeSections } from '@/api/home-sections';
+import { resolveApiUrl } from '@/api/joorchin';
 import ProductSlider from '@/components/ProductSlider';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
@@ -77,8 +79,7 @@ function getDesktopPointerSnapshot() {
 /* --------------------------------------------------------------------------
    3. HERO SECTION
    -------------------------------------------------------------------------- */
-function Hero() {
-  const content = homeContent.hero;
+function Hero({ content = homeContent.hero }) {
   const shouldReduceMotion = useReducedMotion();
   const canParallax = useSyncExternalStore(subscribeDesktopPointer, getDesktopPointerSnapshot, () => false);
 
@@ -115,18 +116,29 @@ function Hero() {
         transition={{ duration: 1.4, ease: EASE }}
         className="pointer-events-none absolute inset-x-0 -top-10 -bottom-10 z-0 select-none will-change-transform"
       >
-        <picture className="h-full w-full">
-          <source srcSet={heroBannerAvif} type="image/avif" />
-          <source srcSet={heroBannerWebp} type="image/webp" />
+        {content?.image ? (
           <img
-            src={heroBannerWebp}
-            alt="روما"
+            src={content.image}
+            alt={content.title || 'روما'}
             fetchPriority="high"
             width={1920}
             height={1080}
             className="h-full w-full object-cover object-center"
           />
-        </picture>
+        ) : (
+          <picture className="h-full w-full">
+            <source srcSet={heroBannerAvif} type="image/avif" />
+            <source srcSet={heroBannerWebp} type="image/webp" />
+            <img
+              src={heroBannerWebp}
+              alt="روما"
+              fetchPriority="high"
+              width={1920}
+              height={1080}
+              className="h-full w-full object-cover object-center"
+            />
+          </picture>
+        )}
       </motion.div>
 
       {/* Subtle warm gradient overlay to guarantee text legibility */}
@@ -290,7 +302,8 @@ function CategoryTiles() {
             const fallback = fallbacks[idx % fallbacks.length];
             const title = cat.title || cat.name || fallback?.title || '';
             const latin = cat.latin || fallback?.latin;
-            const img = cat.image || cat.thumbnail || cat.cover || fallback?.image;
+            const rawImg = cat.image || cat.thumbnail || cat.cover || fallback?.image;
+            const img = rawImg ? resolveApiUrl(rawImg) : rawImg;
 
             return (
               <motion.div
@@ -341,8 +354,7 @@ function CategoryTiles() {
 /* --------------------------------------------------------------------------
    6. GIFT EDIT (Aurelie curated 4-tile grid)
    -------------------------------------------------------------------------- */
-function GiftEdit() {
-  const content = homeContent.giftEdit;
+function GiftEdit({ content = homeContent.giftEdit }) {
   const shouldReduceMotion = useReducedMotion();
   const containerVariants = makeStaggerContainer(0.09, 0.04);
   const cardVariants = makeCardVariant(shouldReduceMotion, 26, 0.75);
@@ -408,8 +420,7 @@ function GiftEdit() {
 /* --------------------------------------------------------------------------
    7. PAIRINGS (Curated 2 wide cards)
    -------------------------------------------------------------------------- */
-function Pairings() {
-  const content = homeContent.pairings;
+function Pairings({ content = homeContent.pairings }) {
   const shouldReduceMotion = useReducedMotion();
   const containerVariants = makeStaggerContainer(0.14, 0.04);
   const cardVariants = makeCardVariant(shouldReduceMotion, 24, 0.75);
@@ -521,8 +532,7 @@ function TrendingProducts() {
 /* --------------------------------------------------------------------------
    9. BRAND STORY (Single Moss Band)
    -------------------------------------------------------------------------- */
-function BrandStory() {
-  const content = homeContent.brandStory;
+function BrandStory({ content = homeContent.brandStory }) {
   const shouldReduceMotion = useReducedMotion();
   const pointsVariants = makeStaggerContainer(0.1, 0.12);
   const pointItemVariants = makeCardVariant(shouldReduceMotion, 16, 0.65);
@@ -665,8 +675,7 @@ function NewArrivals() {
 /* --------------------------------------------------------------------------
    11. SEASON BANNER (Aurelie full-bleed)
    -------------------------------------------------------------------------- */
-function SeasonBanner() {
-  const content = homeContent.seasonBanner;
+function SeasonBanner({ content = homeContent.seasonBanner }) {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
   const canParallax = useSyncExternalStore(subscribeDesktopPointer, getDesktopPointerSnapshot, () => false);
@@ -750,8 +759,7 @@ function SeasonBanner() {
 /* --------------------------------------------------------------------------
    12. TESTIMONIALS (Client voices)
    -------------------------------------------------------------------------- */
-function Testimonials() {
-  const content = homeContent.testimonials;
+function Testimonials({ content = homeContent.testimonials }) {
   const shouldReduceMotion = useReducedMotion();
 
   if (!content.items || content.items.length === 0) return null;
@@ -814,17 +822,19 @@ function Testimonials() {
    HOME PAGE EXPORT
    -------------------------------------------------------------------------- */
 export default function Home() {
+  const { sections } = useHomeSections();
+
   return (
     <>
-      <Hero />
+      <Hero content={sections.hero} />
       <CategoryTiles />
-      <GiftEdit />
-      <Pairings />
+      <GiftEdit content={sections.giftEdit} />
+      <Pairings content={sections.pairings} />
       <TrendingProducts />
-      <BrandStory />
+      <BrandStory content={sections.brandStory} />
       <NewArrivals />
-      <SeasonBanner />
-      <Testimonials />
+      <SeasonBanner content={sections.seasonBanner} />
+      <Testimonials content={sections.testimonials} />
       <TrustRow />
     </>
   );

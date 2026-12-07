@@ -22,13 +22,13 @@ import { siteConfig } from '@/config/site';
 import { homeContent } from './home.content';
 
 const HERO_PANORAMA_IMAGE =
-  'https://api.joorchin.ai/assets/a5338181-abc9-4155-95e3-ddd94e538d38';
+  'https://api.joorchin.ai/assets/4e08e1de-b8de-4093-bdb2-6690043281b4';
 
 const COLLAGE_PRIMARY_IMAGE =
-  'https://api.joorchin.ai/assets/08f661c0-24ad-489a-8e09-e660d604bc63';
+  'https://api.joorchin.ai/assets/3c06f95d-486e-4e9d-b45f-2c69b069a0f1';
 
 const COLLAGE_SECONDARY_IMAGE =
-  'https://api.joorchin.ai/assets/35379221-d7a9-484c-ba94-2a70abb8c18f';
+  'https://api.joorchin.ai/assets/0ff18fba-553d-47ad-9c6d-1da7d735f1b0';
 
 const PILLAR_CHAPTERS = [
   {
@@ -41,7 +41,7 @@ const PILLAR_CHAPTERS = [
       'سنگ مرمر و تراورتن با رگه‌های طبیعی، چوب گردوی پرداخت‌شده با روغن‌های گیاهی، سرامیک دست‌ساز و کتان ارگانیک. در روما هیچ متریال مصنوعی جایگزین لمس واقعی طبیعت نمی‌شود.',
     note: 'سرامیک دست‌ساز · سنگ معدن · کتان ارگانیک',
     image:
-      'https://api.joorchin.ai/assets/8b33e9c4-b8a8-42c0-b00c-3925b6b05787',
+      'https://api.joorchin.ai/assets/8979098d-3ad3-42f0-80c3-1ba0352e38b3',
     imageAlt: 'اصالت متریال طبیعی',
     reversed: false,
   },
@@ -55,7 +55,7 @@ const PILLAR_CHAPTERS = [
       'آثاری که وابسته به موج‌های زودگذر نیستند و با گذر سال‌ها و تغییر چیدمان خانه همچنان اصالت و زیبایی خود را حفظ می‌کنند. تناسبات دقیق، خطوط آرام و پالت رنگی خاکی.',
     note: 'خطوط آرام · تناسباتی فراتر از مدهای فصلی',
     image:
-      'https://api.joorchin.ai/assets/cc51602e-b288-4802-a370-c712401bdee6',
+      'https://api.joorchin.ai/assets/667c31cb-fd28-4c93-bebd-bf93de30b840',
     imageAlt: 'طراحی بی‌زمان و نورپردازی آرام',
     reversed: true,
   },
@@ -69,7 +69,7 @@ const PILLAR_CHAPTERS = [
       'حمایت مستقیم از کارگاه‌های محلی و هنرمندان مستقل؛ هر سفارش با نام سازنده، شناسنامه متریال و بسته‌بندی محافظ اختصاصی روما برای شما ارسال می‌شود.',
     note: 'همکاری مستقیم با کارگاه‌ها و هنرمندان مستقل',
     image:
-      'https://api.joorchin.ai/assets/5faa9cd4-a174-4c47-b0d7-4153f5a1e9a7',
+      'https://api.joorchin.ai/assets/2e40a699-cefb-4b59-a99f-80179f3ca513',
     imageAlt: 'احترام به دست‌رنج هنرمندان',
     reversed: false,
   },

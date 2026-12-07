@@ -167,15 +167,24 @@ async function downloadAndUpload(client, url, index, total) {
     throw new Error(`HTTP ${res.status} downloading ${url}`);
   }
 
-  const rawType = (res.headers.get("content-type") || "image/jpeg")
+  const rawType = (res.headers.get("content-type") || "")
     .split(";")[0]
     .trim()
     .toLowerCase();
+  if (!rawType.startsWith("image/")) {
+    throw new Error(
+      `Expected image/* Content-Type but got "${rawType || "unknown"}" for ${url}`,
+    );
+  }
   const ext = CONTENT_TYPE_EXT[rawType] || "jpg";
   const hash = crypto.createHash("sha1").update(url).digest("hex").slice(0, 12);
   const filename = `ruma-${hash}.${ext}`;
 
   const buf = await res.arrayBuffer();
+  const head = Buffer.from(buf.slice(0, 32)).toString("utf8").toLowerCase();
+  if (head.includes("<!doctype") || head.includes("<html")) {
+    throw new Error(`Response body is HTML, not an image, for ${url}`);
+  }
   const file = new File([buf], filename, { type: rawType });
   const uploaded = await client.backoffice.media.uploadAsset(file, filename);
 

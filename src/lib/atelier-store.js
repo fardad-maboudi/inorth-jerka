@@ -1006,6 +1006,83 @@ export function signOut() {
   }));
 }
 
+/**
+ * Sync a backend-authenticated user into the local atelier store so
+ * `currentUser`, `isAuthenticated`, and `isAdmin` reflect the live session.
+ */
+export function syncServerUser(serverUser, { isAdmin = false } = {}) {
+  if (!serverUser || typeof serverUser !== 'object') return null;
+
+  const rawId = serverUser.userId || serverUser.id || serverUser._id;
+  const canonicalPhone =
+    normalizeIranianMobile(serverUser.phoneNumber || serverUser.phone) ||
+    String(serverUser.phoneNumber || serverUser.phone || '');
+  const cleanEmail = String(serverUser.email || '').trim().toLowerCase();
+  const displayName =
+    String(serverUser.fullName || serverUser.name || serverUser.username || '').trim() ||
+    (isAdmin ? 'مدیر فروشگاه' : 'کاربر روما');
+  const nextRole = isAdmin ? 'admin' : serverUser.role || 'customer';
+
+  let synced = null;
+  commitState((prev) => {
+    const existing = prev.users.find(
+      (u) =>
+        (rawId && u.id === rawId) ||
+        (canonicalPhone && u.phone === canonicalPhone) ||
+        (cleanEmail && u.email?.toLowerCase() === cleanEmail),
+    );
+
+    if (existing) {
+      synced = {
+        ...existing,
+        role: nextRole,
+        name: displayName || existing.name,
+        phone: canonicalPhone || existing.phone,
+        email: cleanEmail || existing.email,
+      };
+      return {
+        ...prev,
+        currentUserId: synced.id,
+        users: prev.users.map((u) => (u.id === synced.id ? synced : u)),
+      };
+    }
+
+    const joinedAt = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+      month: 'long',
+      year: 'numeric',
+    }).format(new Date());
+
+    synced = {
+      id: rawId ? String(rawId) : `usr_${Math.random().toString(36).slice(2, 9)}`,
+      role: nextRole,
+      name: displayName,
+      email: cleanEmail,
+      phone: canonicalPhone,
+      tier: isAdmin ? 'مدیر' : 'نقره‌ای',
+      points: 0,
+      walletBalance: 0,
+      nationalCode: '',
+      city: 'تهران',
+      iban: '',
+      bio: '',
+      joinedAt,
+      newsletter: false,
+      smsAlerts: true,
+      vipOffers: false,
+      rewardCode: '',
+      adminNote: '',
+    };
+
+    return {
+      ...prev,
+      currentUserId: synced.id,
+      users: [synced, ...prev.users],
+    };
+  });
+
+  return synced;
+}
+
 export function updateCustomerProfile(patch) {
   commitState((prev) => {
     const targetId = prev.currentUserId || 'usr_sara';

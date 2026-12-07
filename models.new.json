@@ -1,0 +1,85 @@
+[
+  {
+    "name": "homeSection",
+    "schemaDefinition": {
+      "label": "بخش‌های صفحه اصلی",
+      "description": "محتوا و تصاویر بخش‌های ویترین صفحه اصلی (پیشنهادهای هدیه، ست‌های هماهنگ، داستان برند، بنر فصلی و دیدگاه‌ها)",
+      "required": [
+        "sectionKey"
+      ],
+      "properties": {
+        "sectionKey": {
+          "type": "string",
+          "label": "کلید بخش",
+          "description": "شناسه یکتای بخش در صفحه اصلی",
+          "enum": [
+            "hero",
+            "giftEdit",
+            "pairings",
+            "brandStory",
+            "seasonBanner",
+            "testimonials"
+          ],
+          "enumLabels": {
+            "hero": "بنر اصلی (Hero)",
+            "giftEdit": "پیشنهادهای هدیه",
+            "pairings": "ست‌های هماهنگ",
+            "brandStory": "داستان و فلسفه برند",
+            "seasonBanner": "بنر فصلی",
+            "testimonials": "دیدگاه مشتریان"
+          }
+        },
+        "eyebrow": {
+          "type": "string",
+          "label": "عنوان کوتاه بالایی",
+          "description": "برچسب کوتاه بالای عنوان اصلی بخش"
+        },
+        "title": {
+          "type": "string",
+          "label": "عنوان بخش",
+          "description": "تیتر اصلی نمایش‌داده‌شده در بخش"
+        },
+        "subtitle": {
+          "type": "string",
+          "label": "زیرعنوان",
+          "description": "توضیح کوتاه زیر تیتر اصلی بخش"
+        },
+        "description": {
+          "type": "string",
+          "label": "توضیحات",
+          "description": "متن توضیحی کامل بخش"
+        },
+        "quote": {
+          "type": "string",
+          "label": "نقل‌قول برجسته",
+          "description": "جمله یا نقل‌قول کلیدی در بخش داستان برند"
+        },
+        "image": {
+          "type": "string",
+          "label": "تصویر اصلی بخش",
+          "description": "نشانی تصویر اصلی نمایش‌داده‌شده در بخش"
+        },
+        "ctaLabel": {
+          "type": "string",
+          "label": "متن دکمه اصلی",
+          "description": "عنوان دکمه فراخوان اصلی بخش"
+        },
+        "ctaLink": {
+          "type": "string",
+          "label": "لینک دکمه اصلی",
+          "description": "مسیر مقصد هنگام کلیک روی دکمه اصلی"
+        },
+        "secondaryCtaLabel": {
+          "type": "string",
+          "label": "متن دکمه دوم",
+          "description": "عنوان دکمه فرعی بخش"
+        },
+        "items": {
+          "type": "array",
+          "label": "آیتم‌ها و کارت‌های بخش",
+          "description": "آرایه کارت‌ها، آیتم‌ها یا دیدگاه‌های این بخش"
+        }
+      }
+    }
+  }
+]

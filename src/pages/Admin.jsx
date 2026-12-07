@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   Area,
@@ -18,7 +18,10 @@ import {
   Edit3,
   ExternalLink,
   Eye,
+  FolderTree,
   LayoutDashboard,
+  Loader2,
+  LogOut,
   Menu,
   Minus,
   Package,
@@ -45,7 +48,13 @@ import {
   resolveApiUrl,
 } from '@/api/joorchin';
 import UploadProgressButton from '@/components/ui/UploadProgressButton';
+import CategoriesSection from '@/components/admin/CategoriesSection';
+import HomeSectionsManager from '@/components/admin/HomeSectionsManager';
 import { localPhone, useProducts } from '@/api/plugins/ecommerce';
+import {
+  fetchAdminSession,
+  logoutAdmin,
+} from '@/api/admin-auth';
 import {
   adjustProductStock,
   deleteAdminCoupon,
@@ -53,7 +62,6 @@ import {
   REVENUE_SERIES,
   saveAdminCoupon,
   saveAdminProduct,
-  signInDemo,
   STUDIO_MEDIA_PRESETS,
   toggleAdminCoupon,
   toggleProductActive,
@@ -72,6 +80,8 @@ const ADMIN_SECTIONS = [
   { id: 'overview', label: 'پیشخوان و آمار فروش', icon: LayoutDashboard },
   { id: 'orders', label: 'سفارش‌ها و مرسولات', icon: ShoppingBag },
   { id: 'products', label: 'محصولات و موجودی', icon: Package },
+  { id: 'categories', label: 'دسته‌بندی‌ها', icon: FolderTree },
+  { id: 'sections', label: 'بخش‌های صفحه اصلی', icon: Sparkles },
   { id: 'customers', label: 'مشتریان و باشگاه', icon: Users },
   { id: 'settings', label: 'تخفیف‌ها و تنظیمات', icon: Settings },
 ];
@@ -164,8 +174,41 @@ function ChartTooltip({ active, payload, label }) {
 }
 
 export default function Admin() {
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const shouldReduceMotion = useReducedMotion();
+
+  const [authState, setAuthState] = useState({
+    checking: true,
+    authorized: false,
+  });
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const session = await fetchAdminSession();
+        if (!active) return;
+        setAuthState({
+          checking: false,
+          authorized: Boolean(session.authenticated),
+        });
+      } catch {
+        if (!active) return;
+        setAuthState({ checking: false, authorized: false });
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function handleAdminLogout() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    await logoutAdmin();
+  }
 
   const {
     currentUser,
@@ -609,32 +652,31 @@ export default function Admin() {
 
       {/* Bottom Admin Identity & Storefront Links */}
       <div className="space-y-3 border-t border-on-espresso/10 pt-5">
-        <div className="flex items-center justify-between rounded-2xl bg-on-espresso/6 p-3">
+        <div className="flex items-center justify-between gap-2 rounded-2xl bg-on-espresso/6 p-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-600/30 font-heading text-xs font-bold text-saffron">
-              {(currentUser?.name || 'ف').slice(0, 1)}
+              {(currentUser?.name || 'م').slice(0, 1)}
             </span>
             <div className="min-w-0">
               <p className="truncate font-heading text-xs font-bold text-on-espresso">
-                {isAdmin ? currentUser?.name : 'فرهاد ستوده'}
+                {currentUser?.name || 'مدیر فروشگاه'}
               </p>
-              <p className="text-[10px] text-on-espresso/55">
-                {isAdmin ? 'نشست مدیر ارشد فعال' : 'پیش‌نمایش مدیریتی'}
+              <p className="truncate text-[10px] text-on-espresso/55">
+                {isAdmin ? 'نشست مدیر فعال' : 'در حال احراز هویت'}
               </p>
             </div>
           </div>
-          {!isAdmin && (
-            <button
-              type="button"
-              onClick={() => {
-                signInDemo('admin');
-                notify('نشست مدیر ارشد فعال شد.');
-              }}
-              className="rounded-lg bg-saffron px-2 py-1 font-heading text-[10px] font-bold text-espresso cursor-pointer"
-            >
-              ورود مدیر
-            </button>
-          )}
+          <button
+            type="button"
+            disabled={loggingOut}
+            onClick={() => void handleAdminLogout()}
+            title="خروج از پنل مدیریت"
+            aria-label="خروج از پنل مدیریت"
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-on-espresso/20 bg-on-espresso/8 px-2.5 py-1.5 font-heading text-[10px] font-bold text-on-espresso/90 transition-colors hover:border-clay/60 hover:bg-clay/20 hover:text-cream disabled:opacity-60 cursor-pointer"
+          >
+            <LogOut size={12} />
+            <span>خروج</span>
+          </button>
         </div>
 
         <div className="grid grid-cols-2 gap-2 text-xs">
@@ -656,6 +698,30 @@ export default function Admin() {
       </div>
     </div>
   );
+
+  if (authState.checking) {
+    return (
+      <div
+        dir="rtl"
+        className="flex min-h-screen flex-col items-center justify-center gap-3 bg-paper px-6 text-center text-ink"
+      >
+        <Loader2 size={28} className="animate-spin text-brand-600" />
+        <p className="font-heading text-sm font-bold text-ink">
+          در حال بررسی دسترسی پنل مدیریت…
+        </p>
+      </div>
+    );
+  }
+
+  if (!authState.authorized) {
+    const returnTo = `${location.pathname}${location.search || ''}`;
+    return (
+      <Navigate
+        to={`${ROUTES.adminLogin}?redirect=${encodeURIComponent(returnTo)}`}
+        replace
+      />
+    );
+  }
 
   return (
     <div className="flex min-h-screen bg-paper text-ink">
@@ -747,6 +813,16 @@ export default function Admin() {
                 <span>مشاهده فروشگاه</span>
                 <ExternalLink size={13} />
               </Link>
+
+              <button
+                type="button"
+                disabled={loggingOut}
+                onClick={() => void handleAdminLogout()}
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-line bg-card px-3.5 py-2.5 font-heading text-xs font-bold text-muted transition-colors hover:border-clay hover:text-clay disabled:opacity-60 cursor-pointer shrink-0"
+              >
+                <LogOut size={14} />
+                <span className="hidden sm:inline">خروج</span>
+              </button>
             </div>
           </div>
         </header>
@@ -1779,6 +1855,14 @@ export default function Admin() {
                 </div>
               </form>
             </motion.div>
+          )}
+
+          {activeSection === 'categories' && (
+            <CategoriesSection notify={notify} />
+          )}
+
+          {activeSection === 'sections' && (
+            <HomeSectionsManager notify={notify} />
           )}
         </div>
       </div>

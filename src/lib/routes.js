@@ -19,6 +19,7 @@ const ACCOUNT_PAGE_FILES = {
   login: 'src/pages/Login.jsx',
   profile: 'src/pages/Profile.jsx',
   admin: 'src/pages/Admin.jsx',
+  adminLogin: 'src/pages/Admin/Login.jsx',
   story: 'src/pages/Story.jsx',
 };
 

@@ -54,7 +54,7 @@ const MATERIAL_STRIPS = [
     subtitle: 'سنگ طبیعی معدن',
     query: 'سنگ',
     image:
-      'https://api.joorchin.ai/assets/c53f287c-f23d-4ef6-a7c2-9e217351787a',
+      'https://api.joorchin.ai/assets/4023f0a6-b9cf-4dca-a162-07648a1a1aae',
   },
   {
     id: 'walnut',
@@ -62,7 +62,7 @@ const MATERIAL_STRIPS = [
     subtitle: 'نجاری ظریف کارگاهی',
     query: 'چوب',
     image:
-      'https://api.joorchin.ai/assets/06513788-6a77-4c9f-94e3-92dcf7388c94',
+      'https://api.joorchin.ai/assets/ddf3843d-4d8f-4130-b6f4-8cb4015f6077',
   },
   {
     id: 'ceramic',
@@ -70,7 +70,7 @@ const MATERIAL_STRIPS = [
     subtitle: 'چرخ‌کاری دست‌ساز',
     query: 'سفال',
     image:
-      'https://api.joorchin.ai/assets/7e72fb61-b727-4814-bb32-e1e6273ccad2',
+      'https://api.joorchin.ai/assets/79be0ccc-7885-4ad1-98ec-0c0c572f1460',
   },
   {
     id: 'linen',
@@ -78,7 +78,7 @@ const MATERIAL_STRIPS = [
     subtitle: 'رنگرزی گیاهی اصیل',
     query: 'کتان',
     image:
-      'https://api.joorchin.ai/assets/2cb1cda7-737c-4139-82f3-7a78906c88cc',
+      'https://api.joorchin.ai/assets/e88bd69f-a90c-4c8f-982c-c72d69326c64',
   },
 ];
 

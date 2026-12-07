@@ -14,28 +14,28 @@ export const PRODUCT_MEDIA_FALLBACKS = {
     hoverImage: 'https://api.joorchin.ai/assets/b5bcc277-fce9-49cd-bb2a-62a00091cc57',
   },
   'table-mirror': {
-    image: 'https://api.joorchin.ai/assets/9db2beb4-4d12-4aa0-8653-6cdc63bab4bd',
-    hoverImage: 'https://api.joorchin.ai/assets/21165eb0-142d-4bd0-9a77-04b99f42089a',
+    image: 'https://api.joorchin.ai/assets/1c444fab-c415-4fd1-990e-f7a1b8549a03',
+    hoverImage: 'https://api.joorchin.ai/assets/d6f68f7f-67c4-4b91-a5b4-cb88c4b96421',
   },
   'linen-tablecloth': {
-    image: 'https://api.joorchin.ai/assets/e4dcb077-7fbe-4e7b-a64a-272ef4c4288a',
-    hoverImage: 'https://api.joorchin.ai/assets/dd6849b7-13e3-4cde-a2f2-7e0ff63d4e74',
+    image: 'https://api.joorchin.ai/assets/23cb6fa3-4544-4381-9c41-24c378d2e6ba',
+    hoverImage: 'https://api.joorchin.ai/assets/a76ce9bf-3943-467a-bf7b-27b71dd2b45c',
   },
   'wall-print': {
     image: 'https://api.joorchin.ai/assets/aad8b6a6-d090-4fba-9fa8-8af7d92a6939',
     hoverImage: 'https://api.joorchin.ai/assets/51dc9c4f-f894-4713-a3bb-2066606d5ce1',
   },
   'small-vase': {
-    image: 'https://api.joorchin.ai/assets/1e7b8cd4-1d71-4eac-81eb-837a2a8cd149',
-    hoverImage: 'https://api.joorchin.ai/assets/122599e4-f6b7-4d3a-9e53-cc3cb1b24343',
+    image: 'https://api.joorchin.ai/assets/08a25504-7969-4a1e-9aae-b9b268f6dfc5',
+    hoverImage: 'https://api.joorchin.ai/assets/d8af8b9e-adce-496d-b77c-71037b905a52',
   },
   'scented-candle': {
-    image: 'https://api.joorchin.ai/assets/c7642ac6-56ba-45a5-a16d-80edf0e55740',
-    hoverImage: 'https://api.joorchin.ai/assets/213ef94c-4719-49fa-8009-365e710a422f',
+    image: 'https://api.joorchin.ai/assets/9ec8485c-6edb-4cd0-a770-da7ff789812e',
+    hoverImage: 'https://api.joorchin.ai/assets/d3562351-8f91-4647-9edd-d20b24d7a4dc',
   },
   'fabric-cushion': {
-    image: 'https://api.joorchin.ai/assets/dd6849b7-13e3-4cde-a2f2-7e0ff63d4e74',
-    hoverImage: 'https://api.joorchin.ai/assets/b9d243ed-5ccb-42fb-87ab-57bcc1cb8d6e',
+    image: 'https://api.joorchin.ai/assets/a76ce9bf-3943-467a-bf7b-27b71dd2b45c',
+    hoverImage: 'https://api.joorchin.ai/assets/227b3b1d-7a78-4f23-94c9-cd8ce5f36d68',
   },
   'wood-coaster': {
     image: 'https://api.joorchin.ai/assets/a8d2976d-9c99-4eb2-85c9-9444ce8e8cc9',
@@ -50,8 +50,8 @@ export const PRODUCT_MEDIA_FALLBACKS = {
     hoverImage: 'https://api.joorchin.ai/assets/585c5f4e-9a3e-46d2-b4a9-810ef7cc1530',
   },
   'desk-lamp': {
-    image: 'https://api.joorchin.ai/assets/9cf2fedc-3729-46dc-a231-d5b0ffbc6291',
-    hoverImage: 'https://api.joorchin.ai/assets/9cf2fedc-3729-46dc-a231-d5b0ffbc6291',
+    image: 'https://api.joorchin.ai/assets/eae50475-a70e-479c-9f21-4b87ae3383ca',
+    hoverImage: 'https://api.joorchin.ai/assets/eae50475-a70e-479c-9f21-4b87ae3383ca',
   },
   'storage-box': {
     image: 'https://api.joorchin.ai/assets/00ebdc36-4fdf-4a69-9e4f-3b70e01595ed',
@@ -66,8 +66,8 @@ export const PRODUCT_MEDIA_FALLBACKS = {
     hoverImage: 'https://api.joorchin.ai/assets/d6959dc3-dfb6-4665-9f2a-b74e1ccd4582',
   },
   'ceramic-mug': {
-    image: 'https://api.joorchin.ai/assets/89fc45d5-4f30-4bb4-bb5c-3eb9a6877e9c',
-    hoverImage: 'https://api.joorchin.ai/assets/122599e4-f6b7-4d3a-9e53-cc3cb1b24343',
+    image: 'https://api.joorchin.ai/assets/e4e61cd8-d73c-4c2a-ba54-ed41256509de',
+    hoverImage: 'https://api.joorchin.ai/assets/d8af8b9e-adce-496d-b77c-71037b905a52',
   },
   'mouse-pad': {
     image: 'https://api.joorchin.ai/assets/395fec05-4357-4a80-8844-afad57548d99',
@@ -82,8 +82,8 @@ export const PRODUCT_MEDIA_FALLBACKS = {
     hoverImage: 'https://api.joorchin.ai/assets/29ec27ad-e0d4-408f-bf48-c28b56c3aa95',
   },
   'leather-cardholder': {
-    image: 'https://api.joorchin.ai/assets/8cab1f29-abfd-472f-83c4-d9970ddeac27',
-    hoverImage: 'https://api.joorchin.ai/assets/8cab1f29-abfd-472f-83c4-d9970ddeac27',
+    image: 'https://api.joorchin.ai/assets/ce2a2c3e-58a9-4993-96c1-49a7b24780b3',
+    hoverImage: 'https://api.joorchin.ai/assets/ce2a2c3e-58a9-4993-96c1-49a7b24780b3',
   },
   'hardcover-notebook': {
     image: 'https://api.joorchin.ai/assets/a2d78719-8bca-4408-9044-215b62761ee9',
