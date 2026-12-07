@@ -114,6 +114,58 @@ export function getProductFallbackMedia(product) {
   }
 
   const title = product.title || '';
+  if (title.includes('مرمر') || title.includes('سینی')) {
+    return {
+      image: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=900&q=80&auto=format&fit=crop',
+      hoverImage: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80&auto=format&fit=crop',
+      extraImages: ['https://images.unsplash.com/photo-1618220179428-22790b461013?w=900&q=80&auto=format&fit=crop'],
+    };
+  }
+  if (title.includes('تراورتن') || title.includes('جلو مبلی')) {
+    return {
+      image: 'https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=900&q=80&auto=format&fit=crop',
+      hoverImage: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80&auto=format&fit=crop',
+      extraImages: ['https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80&auto=format&fit=crop'],
+    };
+  }
+  if (title.includes('بوکله') || title.includes('صندلی')) {
+    return {
+      image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80&auto=format&fit=crop',
+      hoverImage: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80&auto=format&fit=crop',
+      extraImages: ['https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=900&q=80&auto=format&fit=crop'],
+    };
+  }
+  if (title.includes('میز تحریر') || title.includes('گردو')) {
+    return {
+      image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=80&auto=format&fit=crop',
+      hoverImage: 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=900&q=80&auto=format&fit=crop',
+    };
+  }
+  if (title.includes('گوشواره') || title.includes('دستبند') || title.includes('انگشتر')) {
+    return {
+      image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=900&q=80&auto=format&fit=crop',
+      hoverImage: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=900&q=80&auto=format&fit=crop',
+      extraImages: ['https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=900&q=80&auto=format&fit=crop'],
+    };
+  }
+  if (title.includes('دیفیوزر')) {
+    return {
+      image: 'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=900&q=80&auto=format&fit=crop',
+      hoverImage: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=900&q=80&auto=format&fit=crop',
+    };
+  }
+  if (title.includes('فرش')) {
+    return {
+      image: 'https://images.unsplash.com/photo-1600166898405-da9535204843?w=900&q=80&auto=format&fit=crop',
+      hoverImage: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=900&q=80&auto=format&fit=crop',
+    };
+  }
+  if (title.includes('ظروف سرامیکی')) {
+    return {
+      image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=900&q=80&auto=format&fit=crop',
+      hoverImage: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=900&q=80&auto=format&fit=crop',
+    };
+  }
   if (title.includes('قاب')) return PRODUCT_MEDIA_FALLBACKS['wood-frame'];
   if (title.includes('حصیری') || title.includes('سبد')) return PRODUCT_MEDIA_FALLBACKS['wicker-basket'];
   if (title.includes('آینه')) return PRODUCT_MEDIA_FALLBACKS['table-mirror'];
@@ -214,13 +266,24 @@ export function resolveProductGallery(product, variant = null) {
 
   // Filter out any seed or SVG placeholders
   const validRealImages = rawList.filter((src) => !isSeedImage(src, product));
+  const fallback = getProductFallbackMedia(product) || DEFAULT_MEDIA_FALLBACK;
 
-  if (validRealImages.length > 0) {
+  if (validRealImages.length >= 2) {
     return validRealImages;
   }
 
+  if (validRealImages.length === 1) {
+    const merged = [...validRealImages];
+    const extras = [fallback.hoverImage, fallback.image, ...(fallback.extraImages || [])].filter(Boolean);
+    for (const img of extras) {
+      if (!merged.includes(img) && merged.length < 3) {
+        merged.push(img);
+      }
+    }
+    return merged;
+  }
+
   // If no real external images exist, look up editorial photography fallback
-  const fallback = getProductFallbackMedia(product) || DEFAULT_MEDIA_FALLBACK;
   const editorialList = [];
 
   if (variant?.image && typeof variant.image === 'string' && !isSeedImage(variant.image, product)) {

@@ -136,18 +136,23 @@ export default function ProductList() {
   // Categories query
   const { data: serverCategories = [] } = useCategories({ limit: 50 });
 
-  // Resolve URL `?category=` whether it is a MongoDB _id or a category slug (e.g. `living`)
-  const categoryId = useMemo(() => {
-    if (!categoryParam) return '';
+  const selectedCategoryObj = useMemo(() => {
+    if (!categoryParam) return null;
     const list = Array.isArray(serverCategories) ? serverCategories : [];
     const key = categoryParam.toLowerCase();
-    const match = list.find(
-      (c) =>
-        String(c._id || c.id || '') === categoryParam ||
-        String(c.slug || '').toLowerCase() === key,
+    return (
+      list.find(
+        (c) =>
+          String(c._id || c.id || '') === categoryParam ||
+          String(c.slug || '').toLowerCase() === key,
+      ) || null
     );
-    return match ? String(match._id || match.id) : categoryParam;
   }, [serverCategories, categoryParam]);
+
+  // Resolve URL `?category=` whether it is a MongoDB _id or a category slug (e.g. `living`)
+  const categoryId = selectedCategoryObj
+    ? String(selectedCategoryObj._id || selectedCategoryObj.id)
+    : categoryParam;
 
   // Facets query
   const { data: facets = [] } = useQuery({
@@ -176,10 +181,41 @@ export default function ProductList() {
     facets: 'true',
   });
 
-  const products = useMemo(() => {
+  const rawProducts = useMemo(() => {
     return searchResponse?.items ?? (Array.isArray(searchResponse) ? searchResponse : []);
   }, [searchResponse]);
-  const total = searchResponse?.total ?? (typeof searchResponse?.total === 'number' ? searchResponse.total : null);
+
+  const collectionSlug = String(selectedCategoryObj?.slug || '').toLowerCase();
+  const isCollectionSlug = collectionSlug === 'new' || collectionSlug === 'popular' || collectionSlug === 'seasonal';
+  const needsCollectionFallback = isCollectionSlug && !isLoading && rawProducts.length === 0 && !q;
+
+  const { data: fallbackCollectionRes } = useProductSearch(
+    {
+      sort: collectionSlug === 'new' ? '-created_at' : sort,
+      inStock: inStock ? 'true' : undefined,
+      limit: 18,
+    },
+    { enabled: needsCollectionFallback },
+  );
+
+  const products = useMemo(() => {
+    if (!needsCollectionFallback) return rawProducts;
+    const all = fallbackCollectionRes?.items ?? (Array.isArray(fallbackCollectionRes) ? fallbackCollectionRes : []);
+    if (collectionSlug === 'popular') {
+      const discounted = all.filter(
+        (p) => Number(p.compare_at_price ?? p.compareAtPrice ?? 0) > Number(p.price || 0),
+      );
+      return discounted.length > 0 ? discounted.slice(0, PAGE_SIZE) : all.slice(0, 6);
+    }
+    if (collectionSlug === 'new') {
+      return all.slice(0, 6);
+    }
+    return all.slice(0, 6);
+  }, [needsCollectionFallback, rawProducts, fallbackCollectionRes, collectionSlug]);
+
+  const total = needsCollectionFallback
+    ? products.length
+    : (searchResponse?.total ?? (typeof searchResponse?.total === 'number' ? searchResponse.total : null));
 
   // Merge server categories with distinct categories found in products
   const categories = useMemo(() => {
