@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import ProductCard from '@/components/ProductCard';
 
 function SkeletonCard() {
@@ -82,7 +83,10 @@ export default function ProductGrid({
 
   // Loaded grid with keepPreviousData behavior (subtle opacity while refetching)
   return (
-    <div
+    <motion.div
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.12 }}
       className={`grid gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 ${columns} transition-opacity duration-200 ${
         loading ? 'opacity-65 pointer-events-none' : 'opacity-100'
       }`}
@@ -95,6 +99,6 @@ export default function ProductGrid({
           priority={i < 4}
         />
       ))}
-    </div>
+    </motion.div>
   );
 }
