@@ -113,6 +113,10 @@ export default function AdminLogin() {
         const session = await fetchAdminSession();
         if (!active) return;
         if (session.authenticated && session.user) {
+          if (redirectParam && safeRedirect) {
+            navigate(safeRedirect, { replace: true });
+            return;
+          }
           setActiveAdmin(session.user);
         } else if (session.forbidden) {
           setError('نشست فعلی شما دسترسی مدیریت ندارد. لطفاً با حساب مدیر وارد شوید.');
@@ -124,7 +128,7 @@ export default function AdminLogin() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [navigate, redirectParam, safeRedirect]);
 
   // Countdown tick for OTP resend
   useEffect(() => {

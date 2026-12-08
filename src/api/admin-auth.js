@@ -52,12 +52,40 @@ function assertAppConfigured() {
   }
 }
 
-function hasAdminPrivilege(user, membership) {
-  if (!user && !membership) return false;
-  if (user?.isSiteOwner || user?.isJoorchinAdmin) return true;
-  const role = String(user?.role || '').toLowerCase();
-  if (STAFF_ROLES.has(role)) return true;
-  if (membership && (membership.status === 'active' || membership.roleId || membership.role || membership.id || membership._id)) {
+function decodeTokenClaims(token) {
+  try {
+    const part = String(token || '').split('.')[1];
+    if (!part) return null;
+    const base64 = part.replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(atob(base64));
+  } catch {
+    return null;
+  }
+}
+
+function hasAdminPrivilege(user, membership, claims) {
+  if (claims) {
+    const tokenKind = String(claims.tokenKind || '').toLowerCase();
+    const claimRole = String(claims.role || '').toLowerCase();
+    if (
+      tokenKind === 'site_admin' ||
+      claims.isSiteOwner ||
+      claims.isJoorchinAdmin ||
+      STAFF_ROLES.has(claimRole) ||
+      (Array.isArray(claims.roleIds) && claims.roleIds.length > 0)
+    ) {
+      return true;
+    }
+  }
+  if (user) {
+    if (user.isSiteOwner || user.isJoorchinAdmin) return true;
+    const role = String(user.role || '').toLowerCase();
+    if (STAFF_ROLES.has(role)) return true;
+  }
+  if (membership && typeof membership === 'object') {
+    if (membership.active === false || membership.status === 'inactive' || membership.status === 'revoked') {
+      return false;
+    }
     return true;
   }
   return false;
@@ -226,9 +254,16 @@ export async function fetchAdminSession() {
     return { authenticated: false, user: null, membership: null };
   }
 
+  const claims = decodeTokenClaims(token);
+  if (claims?.exp && claims.exp * 1000 <= Date.now()) {
+    joorchinClient.setToken('');
+    signOut();
+    return { authenticated: false, user: null, membership: null };
+  }
+
   try {
     const meRaw = await joorchinClient.auth.me();
-    const serverUser = meRaw?.user ?? meRaw ?? null;
+    const serverUser = meRaw?.user ?? meRaw?.data ?? meRaw ?? null;
 
     let membership = null;
     try {
@@ -237,7 +272,7 @@ export async function fetchAdminSession() {
       // Membership endpoint may return 403/404 for non-staff or owner tokens; handled below
     }
 
-    if (!hasAdminPrivilege(serverUser, membership)) {
+    if (!hasAdminPrivilege(serverUser, membership, claims)) {
       return {
         authenticated: false,
         forbidden: true,
@@ -246,7 +281,7 @@ export async function fetchAdminSession() {
       };
     }
 
-    const syncedUser = syncServerUser(serverUser, { isAdmin: true });
+    const syncedUser = syncServerUser(serverUser || claims, { isAdmin: true });
     return {
       authenticated: true,
       user: syncedUser,
@@ -258,6 +293,21 @@ export async function fetchAdminSession() {
     if (mapped?.status === 401) {
       joorchinClient.setToken('');
       signOut();
+      return {
+        authenticated: false,
+        forbidden: false,
+        user: null,
+        membership: null,
+      };
+    }
+    if (hasAdminPrivilege(null, null, claims)) {
+      const syncedUser = syncServerUser(claims, { isAdmin: true });
+      return {
+        authenticated: true,
+        user: syncedUser,
+        serverUser: claims,
+        membership: null,
+      };
     }
     return {
       authenticated: false,

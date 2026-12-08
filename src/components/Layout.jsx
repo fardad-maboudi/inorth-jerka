@@ -199,7 +199,11 @@ function Header({ drawer }) {
               </DropdownMenu>
             ) : (
               <Link
-                to={ROUTES.login}
+                to={
+                  location.pathname === ROUTES.login || location.pathname === ROUTES.adminLogin
+                    ? ROUTES.login
+                    : `${ROUTES.login}?redirect=${encodeURIComponent(`${location.pathname}${location.search || ''}`)}`
+                }
                 aria-label="ورود یا ثبت‌نام در روما"
                 title="ورود / ثبت‌نام"
                 className="grid size-10 place-items-center rounded-full border border-line bg-card/90 text-espresso backdrop-blur-xs transition-[background-color,border-color,color,transform] duration-150 ease-out hover:border-copper hover:text-copper active:scale-95"
@@ -269,7 +273,11 @@ function Header({ drawer }) {
                 ))}
                 <li>
                   <Link
-                    to={ROUTES.login}
+                    to={
+                      location.pathname === ROUTES.login || location.pathname === ROUTES.adminLogin
+                        ? ROUTES.login
+                        : `${ROUTES.login}?redirect=${encodeURIComponent(`${location.pathname}${location.search || ''}`)}`
+                    }
                     onClick={() => setMenuOpen(false)}
                     className="block py-3 text-sm font-bold text-brand-700"
                   >

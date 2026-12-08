@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -32,12 +32,24 @@ import {
   X,
 } from 'lucide-react';
 import {
+  createAddress,
+  deleteAddress,
   isValidPhone,
   isValidPostalCode,
   localPhone,
+  setDefaultAddress,
+  updateAddress,
+  useAddresses,
   useOrders,
   useShippingLocations,
 } from '@/api/plugins/ecommerce';
+import {
+  hasCustomerToken,
+  logoutCustomerApi,
+  updateCustomerProfileApi,
+  useCustomerProfile,
+  useInvalidateProfileData,
+} from '@/api/profile';
 import { useCartDrawer } from '@/components/cart-drawer-context';
 import {
   IRAN_PROVINCES_FALLBACK,
@@ -46,7 +58,6 @@ import {
   removeSavedPiece,
   saveCustomerAddress,
   signInDemo,
-  signOut,
   updateCustomerProfile,
   useAtelierStore,
 } from '@/lib/atelier-store';
@@ -127,23 +138,47 @@ function TactileSwitch({ checked, onChange, label, description }) {
 }
 
 export default function Profile() {
-  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const shouldReduceMotion = useReducedMotion();
   const { add } = useCart();
   const { openDrawer } = useCartDrawer();
 
   const {
-    isAuthenticated,
+    isAuthenticated: storeAuthenticated,
     activeProfileUser: user,
-    userAddresses,
+    userAddresses: localAddresses,
     userOrders,
     savedPieces,
   } = useAtelierStore();
 
-  // Optional live server orders when authenticated with a backend session
-  const { data: serverOrders } = useOrders({}, { enabled: isAuthenticated });
+  const hasBackendSession = hasCustomerToken();
+  const { data: serverUser } = useCustomerProfile();
+  const effectiveUser = serverUser || user;
+  const isAuthenticated = Boolean(hasBackendSession || storeAuthenticated);
+  const { invalidateAddresses, invalidateProfile } = useInvalidateProfileData();
+
+  // Live server orders & addresses when authenticated with a backend session
+  const { data: serverOrders } = useOrders({}, { enabled: hasBackendSession });
+  const { data: serverAddresses, refetch: refetchAddresses } = useAddresses({
+    enabled: hasBackendSession,
+  });
   const { data: shippingLocations } = useShippingLocations();
+
+  const effectiveAddresses = useMemo(() => {
+    if (!hasBackendSession) return localAddresses;
+    const rows = Array.isArray(serverAddresses) ? serverAddresses : [];
+    return rows.map((a) => ({
+      id: a._id || a.id,
+      label: a.label || 'نشانی منتخب',
+      name: a.name || a.fullName || '',
+      phone: a.phone || a.phoneNumber || '',
+      province: a.province || '',
+      city: a.city || '',
+      line1: a.line1 || a.address || '',
+      postalCode: a.postalCode || '',
+      isDefault: Boolean(a.isDefault),
+    }));
+  }, [hasBackendSession, serverAddresses, localAddresses]);
 
   const provinces = useMemo(() => {
     if (Array.isArray(shippingLocations?.provinces) && shippingLocations.provinces.length > 0) {
@@ -154,32 +189,38 @@ export default function Profile() {
 
   const mergedOrders = useMemo(() => {
     const serverList = Array.isArray(serverOrders) ? serverOrders : [];
-    const normalizedServer = serverList.map((ord) => ({
-      id: ord._id || ord.id || 'JRK-SRV',
-      createdAt: ord.created_at
-        ? new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          }).format(new Date(String(ord.created_at)))
-        : 'اخیر',
-      status: String(ord.fulfillmentStatus || ord.status || 'pending').toLowerCase(),
-      paymentMethod: ord.paymentMethod || 'درگاه آنلاین',
-      shippingMethod: ord.shipping?.name || 'ارسال استاندارد',
-      trackingNumber: ord.trackingNumber || '',
-      eta: ord.eta || '',
-      currency: ord.currency || 'IRT',
-      subtotal: Number(ord.subtotal || ord.total || 0),
-      discount: Number(ord.discount || 0),
-      shippingCost: Number(ord.shippingCost || 0),
-      total: Number(ord.total || 0),
-      addressLine: ord.address?.line1 || '',
-      city: ord.address?.city || '',
-      items: Array.isArray(ord.items) ? ord.items : [],
-    }));
+    const normalizedServer = serverList.map((ord) => {
+      const rawDate = ord.createdAt || ord.created_at;
+      const addr = ord.shippingAddress || ord.address || {};
+      return {
+        id: ord._id || ord.id || 'JRK-SRV',
+        orderNumber: ord.orderNumber || ord.code || ord._id || ord.id || 'JRK-SRV',
+        createdAt: rawDate
+          ? new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            }).format(new Date(String(rawDate)))
+          : 'اخیر',
+        status: String(ord.fulfillmentStatus || ord.status || 'pending').toLowerCase(),
+        paymentMethod: ord.paymentMethod || 'درگاه آنلاین',
+        shippingMethod: ord.shipping?.name || 'ارسال استاندارد',
+        trackingNumber: ord.trackingNumber || ord.trackingCode || '',
+        eta: ord.eta || '',
+        currency: ord.currency || 'IRT',
+        subtotal: Number(ord.subtotal || ord.total || ord.totalAmount || 0),
+        discount: Number(ord.discount || 0),
+        shippingCost: Number(ord.shippingCost || 0),
+        total: Number(ord.total ?? ord.totalAmount ?? ord.amount ?? 0),
+        addressLine: addr.line1 || ord.addressLine || '',
+        city: addr.city || ord.city || '',
+        items: Array.isArray(ord.items) ? ord.items : [],
+      };
+    });
+    if (hasBackendSession) return normalizedServer;
     const existingIds = new Set(normalizedServer.map((o) => o.id));
     return [...normalizedServer, ...userOrders.filter((o) => !existingIds.has(o.id))];
-  }, [serverOrders, userOrders]);
+  }, [serverOrders, userOrders, hasBackendSession]);
 
   const tabParam = searchParams.get('tab') || 'overview';
   const activeTab = PROFILE_TABS.some((t) => t.id === tabParam) ? tabParam : 'overview';
@@ -264,18 +305,20 @@ export default function Profile() {
     return found?.cities || [];
   }, [provinces, addrForm.province]);
 
+  const [savingAddress, setSavingAddress] = useState(false);
+
   function openNewAddressModal() {
     setAddressError('');
     setAddrForm({
       id: '',
       label: 'منزل',
-      name: user.name || '',
-      phone: localPhone(user.phone) || '',
+      name: effectiveUser.name || '',
+      phone: localPhone(effectiveUser.phone) || '',
       province: 'تهران',
       city: 'تهران',
       line1: '',
       postalCode: '',
-      isDefault: userAddresses.length === 0,
+      isDefault: effectiveAddresses.length === 0,
     });
     setAddressModalOpen(true);
   }
@@ -296,8 +339,9 @@ export default function Profile() {
     setAddressModalOpen(true);
   }
 
-  function handleSaveAddress(e) {
+  async function handleSaveAddress(e) {
     e.preventDefault();
+    if (savingAddress) return;
     setAddressError('');
     if (!addrForm.name.trim()) {
       setAddressError('نام تحویل‌گیرنده را وارد کنید.');
@@ -315,8 +359,66 @@ export default function Profile() {
       setAddressError('کد پستی باید ۱۰ رقم معتبر پستی ایران باشد (رقم‌های اول بدون ۰ و ۲).');
       return;
     }
+
+    if (hasBackendSession) {
+      setSavingAddress(true);
+      try {
+        const payload = {
+          label: addrForm.label.trim() || 'منزل',
+          name: addrForm.name.trim(),
+          phone: addrForm.phone,
+          province: addrForm.province,
+          city: addrForm.city,
+          line1: addrForm.line1.trim(),
+          postalCode: addrForm.postalCode.trim(),
+          isDefault: Boolean(addrForm.isDefault),
+        };
+        if (addrForm.id) {
+          await updateAddress(addrForm.id, payload);
+        } else {
+          await createAddress(payload);
+        }
+        await invalidateAddresses();
+        await refetchAddresses();
+        setAddressModalOpen(false);
+      } catch (err) {
+        setAddressError(err?.message || 'ذخیره نشانی در سرور انجام نشد.');
+      } finally {
+        setSavingAddress(false);
+      }
+      return;
+    }
+
     saveCustomerAddress(addrForm);
     setAddressModalOpen(false);
+  }
+
+  async function handleSetDefaultAddress(addressId) {
+    if (hasBackendSession) {
+      try {
+        await setDefaultAddress(addressId);
+        await invalidateAddresses();
+        await refetchAddresses();
+      } catch {
+        // Ignore transient error
+      }
+      return;
+    }
+    makeDefaultAddress(addressId);
+  }
+
+  async function handleDeleteAddress(addressId) {
+    if (hasBackendSession) {
+      try {
+        await deleteAddress(addressId);
+        await invalidateAddresses();
+        await refetchAddresses();
+      } catch {
+        // Ignore transient error
+      }
+      return;
+    }
+    removeCustomerAddress(addressId);
   }
 
   // Saved pieces add-to-cart state
@@ -334,40 +436,44 @@ export default function Profile() {
 
   // Settings form state (keyed to current user id)
   const [profileSaved, setProfileSaved] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [profileError, setProfileError] = useState('');
   const [settingsDraft, setSettingsDraft] = useState(() => ({
-    userId: user.id,
-    name: user.name || '',
-    phone: localPhone(user.phone) || '',
-    email: user.email || '',
-    nationalCode: user.nationalCode || '',
-    city: user.city || 'تهران',
-    iban: user.iban || '',
-    bio: user.bio || '',
-    newsletter: user.newsletter !== false,
-    smsAlerts: user.smsAlerts !== false,
-    vipOffers: user.vipOffers !== false,
+    userId: effectiveUser.id,
+    name: effectiveUser.name || '',
+    phone: localPhone(effectiveUser.phone) || '',
+    email: effectiveUser.email || '',
+    nationalCode: effectiveUser.nationalCode || '',
+    city: effectiveUser.city || 'تهران',
+    iban: effectiveUser.iban || '',
+    bio: effectiveUser.bio || '',
+    newsletter: effectiveUser.newsletter !== false,
+    smsAlerts: effectiveUser.smsAlerts !== false,
+    vipOffers: effectiveUser.vipOffers !== false,
   }));
 
-  if (settingsDraft.userId !== user.id) {
+  if (settingsDraft.userId !== effectiveUser.id) {
     setSettingsDraft({
-      userId: user.id,
-      name: user.name || '',
-      phone: localPhone(user.phone) || '',
-      email: user.email || '',
-      nationalCode: user.nationalCode || '',
-      city: user.city || 'تهران',
-      iban: user.iban || '',
-      bio: user.bio || '',
-      newsletter: user.newsletter !== false,
-      smsAlerts: user.smsAlerts !== false,
-      vipOffers: user.vipOffers !== false,
+      userId: effectiveUser.id,
+      name: effectiveUser.name || '',
+      phone: localPhone(effectiveUser.phone) || '',
+      email: effectiveUser.email || '',
+      nationalCode: effectiveUser.nationalCode || '',
+      city: effectiveUser.city || 'تهران',
+      iban: effectiveUser.iban || '',
+      bio: effectiveUser.bio || '',
+      newsletter: effectiveUser.newsletter !== false,
+      smsAlerts: effectiveUser.smsAlerts !== false,
+      vipOffers: effectiveUser.vipOffers !== false,
     });
   }
 
-  function handleSaveSettings(e) {
+  async function handleSaveSettings(e) {
     e.preventDefault();
-    updateCustomerProfile({
-      name: settingsDraft.name.trim() || user.name,
+    if (savingProfile) return;
+    setProfileError('');
+    const patch = {
+      name: settingsDraft.name.trim() || effectiveUser.name,
       phone: settingsDraft.phone,
       email: settingsDraft.email.trim(),
       nationalCode: settingsDraft.nationalCode.trim(),
@@ -377,12 +483,28 @@ export default function Profile() {
       newsletter: settingsDraft.newsletter,
       smsAlerts: settingsDraft.smsAlerts,
       vipOffers: settingsDraft.vipOffers,
-    });
+    };
+
+    updateCustomerProfile(patch);
+    if (hasBackendSession) {
+      setSavingProfile(true);
+      try {
+        await updateCustomerProfileApi(patch);
+        await invalidateProfile();
+      } catch (err) {
+        setProfileError(err?.message || 'ذخیره اطلاعات در سرور انجام نشد.');
+        setSavingProfile(false);
+        return;
+      } finally {
+        setSavingProfile(false);
+      }
+    }
     setProfileSaved(true);
     setTimeout(() => setProfileSaved(false), 2600);
   }
 
-  const defaultAddress = userAddresses.find((a) => a.isDefault) || userAddresses[0] || null;
+  const defaultAddress =
+    effectiveAddresses.find((a) => a.isDefault) || effectiveAddresses[0] || null;
 
   const panelMotion = shouldReduceMotion
     ? {}
@@ -420,7 +542,7 @@ export default function Profile() {
                   <User size={17} />
                 </span>
                 <p className="text-xs sm:text-sm text-on-moss/90">
-                  شما در حال مشاهده پیش‌نمایش حساب کاربری نمونه (<strong>{user.name}</strong>) هستید. برای همگام‌سازی شخصی وارد شوید.
+                  شما در حال مشاهده پیش‌نمایش حساب کاربری نمونه (<strong>{effectiveUser.name}</strong>) هستید. برای همگام‌سازی شخصی وارد شوید.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
@@ -446,7 +568,7 @@ export default function Profile() {
           <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
             <div className="flex items-center gap-4 sm:gap-5">
               <div className="grid size-16 sm:size-20 shrink-0 place-items-center rounded-3xl bg-copper-gradient font-heading text-2xl sm:text-3xl font-bold text-cream shadow-md ring-2 ring-on-moss/15">
-                {user.name?.slice(0, 1) || 'ژ'}
+                {effectiveUser.name?.slice(0, 1) || 'ژ'}
               </div>
               <div>
                 <p className="eyebrow text-saffron!" dir="ltr">
@@ -454,19 +576,16 @@ export default function Profile() {
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
                   <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-on-moss text-balance">
-                    {user.name}
+                    {effectiveUser.name}
                   </h1>
                   <span className="inline-flex items-center gap-1 rounded-full border border-saffron/40 bg-saffron/15 px-3 py-1 font-heading text-xs font-bold text-saffron">
                     <Award size={13} />
-                    <span>عضو {user.tier || 'روما'}</span>
+                    <span>عضو {effectiveUser.tier || 'روما'}</span>
                   </span>
                   {isAuthenticated && (
                     <button
                       type="button"
-                      onClick={() => {
-                        signOut();
-                        navigate(ROUTES.login);
-                      }}
+                      onClick={() => void logoutCustomerApi(ROUTES.login)}
                       className="inline-flex items-center gap-1.5 rounded-full border border-on-moss/25 bg-on-moss/10 px-3 py-1 font-heading text-xs font-bold text-on-moss transition-colors hover:bg-on-moss/20 active:scale-95 cursor-pointer"
                     >
                       <LogOut size={13} />
@@ -475,9 +594,9 @@ export default function Profile() {
                   )}
                 </div>
                 <p className="mt-1.5 text-xs sm:text-sm text-on-moss/70">
-                  <span dir="ltr">{localPhone(user.phone) || user.phone}</span>
-                  {user.city ? ` · ${user.city}` : ''}
-                  {user.joinedAt ? ` · عضویت از ${user.joinedAt}` : ''}
+                  <span dir="ltr">{localPhone(effectiveUser.phone) || effectiveUser.phone}</span>
+                  {effectiveUser.city ? ` · ${effectiveUser.city}` : ''}
+                  {effectiveUser.joinedAt ? ` · عضویت از ${effectiveUser.joinedAt}` : ''}
                 </p>
               </div>
             </div>
@@ -493,13 +612,13 @@ export default function Profile() {
               <div className="rounded-2xl border border-on-moss/14 bg-on-moss/8 px-3.5 py-3 sm:px-5 backdrop-blur-xs">
                 <span className="block text-[11px] text-on-moss/65">امتیاز باشگاه</span>
                 <strong className="mt-1 block font-heading text-base sm:text-xl font-bold text-saffron">
-                  {formatNumber(user.points || 0)}
+                  {formatNumber(effectiveUser.points || 0)}
                 </strong>
               </div>
               <div className="rounded-2xl border border-on-moss/14 bg-on-moss/8 px-3.5 py-3 sm:px-5 backdrop-blur-xs">
                 <span className="block text-[11px] text-on-moss/65">اعتبار کیف پول</span>
                 <strong className="mt-1 block font-heading text-sm sm:text-base font-bold text-on-moss">
-                  {formatMoney(user.walletBalance || 0, 'IRT')}
+                  {formatMoney(effectiveUser.walletBalance || 0, 'IRT')}
                 </strong>
               </div>
             </div>
@@ -522,7 +641,7 @@ export default function Profile() {
                 tab.id === 'orders'
                   ? mergedOrders.length
                   : tab.id === 'addresses'
-                    ? userAddresses.length
+                    ? effectiveAddresses.length
                     : tab.id === 'favorites'
                       ? savedPieces.length
                       : null;
@@ -575,10 +694,7 @@ export default function Profile() {
             {isAuthenticated ? (
               <button
                 type="button"
-                onClick={() => {
-                  signOut();
-                  navigate(ROUTES.login);
-                }}
+                onClick={() => void logoutCustomerApi(ROUTES.login)}
                 className="flex w-full items-center gap-2.5 rounded-2xl px-4 py-3 font-heading text-xs font-bold text-state-error-ink transition-colors hover:bg-clay-mist active:scale-[0.98] cursor-pointer"
               >
                 <LogOut size={16} />
@@ -746,12 +862,12 @@ export default function Profile() {
                     <div className="rounded-2xl border border-on-espresso/15 bg-on-espresso/8 px-4 py-3 text-center">
                       <span className="block text-[10px] text-on-espresso/60">کد اختصاصی عضویت</span>
                       <strong className="mt-0.5 block font-mono text-sm font-bold text-saffron" dir="ltr">
-                        {user.rewardCode || 'RUMA1405'}
+                        {effectiveUser.rewardCode || 'RUMA1405'}
                       </strong>
                     </div>
                     <button
                       type="button"
-                      onClick={() => copyText('reward', user.rewardCode || 'RUMA1405')}
+                      onClick={() => copyText('reward', effectiveUser.rewardCode || 'RUMA1405')}
                       className="inline-flex items-center gap-1.5 rounded-2xl bg-brand-600 px-4 py-3.5 font-heading text-xs font-bold text-cream transition-colors hover:bg-brand-700 active:scale-95 cursor-pointer"
                     >
                       {copiedKey === 'reward' ? (
@@ -845,24 +961,24 @@ export default function Profile() {
                     <dl className="mt-4 space-y-2.5 rounded-2xl border border-line/60 bg-paper/65 p-4 text-xs">
                       <div className="flex items-center gap-3">
                         <dt className="min-w-24 text-muted">نام کامل:</dt>
-                        <dd className="font-heading font-bold text-ink">{user.name}</dd>
+                        <dd className="font-heading font-bold text-ink">{effectiveUser.name}</dd>
                       </div>
                       <div className="flex items-center gap-3">
                         <dt className="min-w-24 text-muted">شماره همراه:</dt>
                         <dd className="font-medium text-ink" dir="ltr">
-                          {localPhone(user.phone) || user.phone}
+                          {localPhone(effectiveUser.phone) || effectiveUser.phone}
                         </dd>
                       </div>
                       <div className="flex items-center gap-3">
                         <dt className="min-w-24 text-muted">پست الکترونیک:</dt>
                         <dd className="font-medium text-ink" dir="ltr">
-                          {user.email || 'ثبت نشده'}
+                          {effectiveUser.email || 'ثبت نشده'}
                         </dd>
                       </div>
                       <div className="flex items-center gap-3">
                         <dt className="min-w-24 text-muted">شماره شبا:</dt>
                         <dd className="truncate font-mono text-[11px] text-ink" dir="ltr">
-                          {user.iban || 'ثبت نشده'}
+                          {effectiveUser.iban || 'ثبت نشده'}
                         </dd>
                       </div>
                     </dl>
@@ -1056,7 +1172,7 @@ export default function Profile() {
               </div>
 
               <div className="grid gap-5 md:grid-cols-2">
-                {userAddresses.map((addr) => (
+                {effectiveAddresses.map((addr) => (
                   <article
                     key={addr.id}
                     className={`flex flex-col justify-between rounded-3xl border p-5 sm:p-6 transition-colors ${
@@ -1112,7 +1228,7 @@ export default function Profile() {
                       {!addr.isDefault ? (
                         <button
                           type="button"
-                          onClick={() => makeDefaultAddress(addr.id)}
+                          onClick={() => void handleSetDefaultAddress(addr.id)}
                           className="font-heading text-xs font-bold text-brand-700 hover:text-brand-800 cursor-pointer"
                         >
                           تنظیم به عنوان پیش‌فرض
@@ -1136,7 +1252,7 @@ export default function Profile() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => removeCustomerAddress(addr.id)}
+                          onClick={() => void handleDeleteAddress(addr.id)}
                           aria-label={`حذف ${addr.label}`}
                           className="inline-flex items-center justify-center size-8 rounded-xl text-muted transition-colors hover:bg-clay-mist hover:text-state-error-ink cursor-pointer"
                         >
@@ -1405,13 +1521,24 @@ export default function Profile() {
                   />
                 </div>
 
+                {profileError && (
+                  <p role="alert" className="rounded-2xl border border-clay/40 bg-clay-mist px-4 py-3 text-xs font-medium text-state-error-ink">
+                    {profileError}
+                  </p>
+                )}
+
                 <div className="flex items-center justify-end gap-3 pt-2">
                   <button
                     type="submit"
+                    disabled={savingProfile}
                     className="btn-primary rounded-2xl px-8 py-3.5 font-heading text-sm font-bold"
                   >
-                    <Check size={16} />
-                    <span>ذخیره تغییرات پروفایل</span>
+                    {savingProfile ? (
+                      <Loader2 size={16} className="animate-spin" />
+                    ) : (
+                      <Check size={16} />
+                    )}
+                    <span>{savingProfile ? 'در حال ذخیره…' : 'ذخیره تغییرات پروفایل'}</span>
                   </button>
                 </div>
               </form>
