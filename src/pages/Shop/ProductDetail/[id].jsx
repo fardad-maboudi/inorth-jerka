@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { AnimatePresence, motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import {
   ChevronLeft,
@@ -136,6 +136,8 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
     mass: 0.4,
   });
 
+  const shouldReduceMotion = useReducedMotion();
+
   if (!images.length) {
     return (
       <div className="flex aspect-4/5 w-full items-center justify-center rounded-2xl border border-line bg-sand/50">
@@ -151,10 +153,10 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
     <>
       <motion.div
         ref={imageBlockRef}
-        style={{ y: isDesktop ? smoothY : 0 }}
-        className="relative w-full max-w-[390px] sm:max-w-[420px] flex flex-col items-center gap-4 will-change-transform"
+        style={{ y: shouldReduceMotion ? 0 : smoothY }}
+        className="flex flex-col gap-4 w-full will-change-transform"
       >
-        <div
+        <motion.div
           role="button"
           tabIndex={0}
           onClick={() => setIsModalOpen(true)}
@@ -165,32 +167,43 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
             }
           }}
           aria-label={`بزرگ‌نمایی تصویر ${title}`}
-          className="group relative aspect-4/5 w-[85%] sm:w-[82%] overflow-hidden rounded-2xl border border-line/70 bg-card shadow-sm transition-all duration-300 hover:shadow-md cursor-zoom-in focus-visible:outline-2 focus-visible:outline-brand-600"
+          initial={
+            shouldReduceMotion
+              ? { opacity: 0 }
+              : { opacity: 0, clipPath: 'inset(4% 2% 4% 2% round 24px)' }
+          }
+          animate={
+            shouldReduceMotion
+              ? { opacity: 1 }
+              : { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 24px)' }
+          }
+          transition={{ duration: shouldReduceMotion ? 0.2 : 0.7, ease: EASE }}
+          className="group relative aspect-square w-full overflow-hidden rounded-3xl border border-line bg-sand cursor-zoom-in focus-visible:outline-2 focus-visible:outline-copper"
         >
           <AnimatePresence mode="wait">
             <motion.img
               key={currentSrc}
               src={currentSrc}
               alt={title ? `${title} — تصویر ${safeIndex + 1}` : ''}
-              initial={{ opacity: 0, scale: 1.02 }}
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.03 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.28, ease: EASE }}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              transition={{ duration: shouldReduceMotion ? 0.15 : 0.32, ease: EASE }}
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
             />
           </AnimatePresence>
 
           {badges.length > 0 && (
-            <div className="pointer-events-none absolute start-3.5 top-3.5 z-10 flex flex-col gap-1.5">
+            <div className="pointer-events-none absolute start-4 top-4 z-10 flex flex-col gap-1.5">
               {badges.map((b) => (
                 <span
                   key={b.text}
-                  className={`rounded-full px-3 py-1 text-xs font-medium leading-none tracking-normal shadow-xs ${
+                  className={`rounded-full px-3.5 py-1 text-[11px] font-medium leading-none ${
                     b.variant === 'espresso'
-                      ? 'bg-moss-900 text-on-moss'
+                      ? 'bg-moss-band text-on-moss-band'
                       : b.variant === 'copper'
-                        ? 'bg-clay text-white'
-                        : 'bg-espresso/90 text-cream'
+                        ? 'bg-copper text-on-copper'
+                        : 'bg-card/90 backdrop-blur-sm border border-line text-espresso'
                   }`}
                 >
                   {b.text}
@@ -199,8 +212,8 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
             </div>
           )}
 
-          <div className="pointer-events-none absolute bottom-3 end-3 z-10 size-7 rounded-full bg-espresso/70 text-cream backdrop-blur-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-xs">
-            <ZoomIn size={13} />
+          <div className="pointer-events-none absolute bottom-3.5 end-3.5 z-10 size-8 rounded-full bg-espresso/75 text-on-espresso backdrop-blur-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+            <ZoomIn size={14} />
           </div>
 
           {images.length > 1 && (
@@ -209,7 +222,7 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
                 type="button"
                 onClick={handlePrev}
                 aria-label="تصویر قبلی"
-                className="absolute right-2 sm:right-2.5 top-1/2 -translate-y-1/2 z-20 size-8 sm:size-9 rounded-full bg-card/85 sm:bg-card/75 backdrop-blur-md text-ink border border-line/80 shadow-xs flex items-center justify-center transition-all duration-200 hover:bg-card hover:scale-110 active:scale-95 group-hover:opacity-100 opacity-90 sm:opacity-80"
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-20 size-9 rounded-full bg-card/85 backdrop-blur-md text-espresso border border-line flex items-center justify-center transition-transform duration-150 hover:scale-105 active:scale-95 opacity-90"
               >
                 <ChevronRight size={17} />
               </button>
@@ -218,21 +231,21 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
                 type="button"
                 onClick={handleNext}
                 aria-label="تصویر بعدی"
-                className="absolute left-2 sm:left-2.5 top-1/2 -translate-y-1/2 z-20 size-8 sm:size-9 rounded-full bg-card/85 sm:bg-card/75 backdrop-blur-md text-ink border border-line/80 shadow-xs flex items-center justify-center transition-all duration-200 hover:bg-card hover:scale-110 active:scale-95 group-hover:opacity-100 opacity-90 sm:opacity-80"
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-20 size-9 rounded-full bg-card/85 backdrop-blur-md text-espresso border border-line flex items-center justify-center transition-transform duration-150 hover:scale-105 active:scale-95 opacity-90"
               >
                 <ChevronLeft size={17} />
               </button>
             </>
           )}
-        </div>
+        </motion.div>
 
         {images.length > 1 && (
           <div
-            className="flex items-center justify-center flex-wrap gap-2.5 pt-1"
+            className="grid grid-cols-4 gap-3"
             role="tablist"
             aria-label="تصاویر محصول"
           >
-            {images.slice(0, 5).map((src, i) => {
+            {images.slice(0, 4).map((src, i) => {
               const isSelected = safeIndex === i;
               return (
                 <button
@@ -242,18 +255,25 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
                   onClick={() => setActive(i)}
                   aria-label={`نمایش تصویر ${i + 1} از ${title}`}
                   aria-selected={isSelected}
-                  className={`relative size-13 sm:size-14 overflow-hidden rounded-xl border bg-card p-0.5 transition-all duration-200 active:scale-95 ${
+                  className={`relative aspect-square overflow-hidden rounded-2xl bg-sand transition-[opacity,transform] duration-150 active:scale-95 ${
                     isSelected
-                      ? 'border-brand-600 ring-2 ring-brand-600/30 opacity-100 scale-105'
-                      : 'border-line/80 opacity-70 hover:opacity-100 hover:border-brand-400'
+                      ? 'opacity-100'
+                      : 'border border-line opacity-80 hover:opacity-100 hover:border-espresso'
                   }`}
                 >
                   <img
                     src={src}
                     alt=""
                     loading="lazy"
-                    className="h-full w-full rounded-[9px] object-cover"
+                    className="h-full w-full object-cover"
                   />
+                  {isSelected && (
+                    <motion.span
+                      layoutId="gallery-thumb-ring"
+                      transition={{ duration: shouldReduceMotion ? 0.1 : 0.25, ease: EASE }}
+                      className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-copper"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -710,15 +730,12 @@ function LoadedProduct({ product }) {
       </nav>
 
       {/* Main product showcase: 2 columns in desktop */}
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16 items-start lg:items-stretch">
+      <div className="grid gap-10 lg:grid-cols-12 items-start">
         {/* Column 1: Gallery */}
         <div
           ref={galleryContainerRef}
-          className="relative h-full min-h-[520px] lg:min-h-full rounded-3xl bg-sand/35 border border-line/70 p-5 sm:p-7 md:p-8 flex flex-col items-center justify-start overflow-hidden shadow-2xs"
+          className="lg:col-span-6"
         >
-          <div className="pointer-events-none absolute -top-12 -left-12 size-48 rounded-full bg-brand-400/10 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-12 -right-12 size-48 rounded-full bg-saffron/10 blur-2xl" />
-
           <Gallery
             images={galleryImages}
             title={product.title}
@@ -733,7 +750,7 @@ function LoadedProduct({ product }) {
           variants={staggerParent}
           initial="hidden"
           animate="show"
-          className="max-w-xl flex flex-col justify-between space-y-6"
+          className="lg:col-span-6 flex flex-col justify-between space-y-6"
         >
           <div>
             {/* Category + SKU row */}
@@ -831,9 +848,18 @@ function LoadedProduct({ product }) {
                 <div>
                   <span className="block text-[11px] text-muted mb-1">قیمت مصرف‌کننده</span>
                   <div className="flex flex-wrap items-baseline gap-3">
-                    <span className="font-heading text-2xl sm:text-3xl font-black text-ink">
-                      {formatPrice({ ...priceable, currency: activeCurrency })}
-                    </span>
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={String(priceable.price ?? priceable.amount ?? '')}
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.18, ease: EASE }}
+                        className="font-heading text-2xl sm:text-3xl font-black text-ink inline-block tabular-nums"
+                      >
+                        {formatPrice({ ...priceable, currency: activeCurrency })}
+                      </motion.span>
+                    </AnimatePresence>
                     {hasComparePrice && (
                       <span className="text-sm sm:text-base text-muted line-through font-display">
                         {formatMoney(comparePrice, activeCurrency)}
@@ -872,7 +898,7 @@ function LoadedProduct({ product }) {
             {variants.length > 0 && (
               <motion.div variants={fadeUp} className="mt-6">
                 <div className="mb-3 flex items-center justify-between">
-                  <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-muted">
+                  <h2 className="font-heading text-sm font-semibold text-espresso">
                     انتخاب گزینه و تنوع
                   </h2>
                   {variant?.sku && (
@@ -901,10 +927,10 @@ function LoadedProduct({ product }) {
                           setQty(1);
                         }}
                         aria-pressed={isSelected}
-                        className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm transition-all duration-200 active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed ${
+                        className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-150 active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed ${
                           isSelected
-                            ? 'border-espresso bg-espresso text-cream font-medium shadow-sm'
-                            : 'border-line/80 bg-card text-ink hover:border-brand-400 shadow-2xs'
+                            ? 'bg-espresso text-on-espresso'
+                            : 'border border-line bg-card text-on-card hover:border-espresso'
                         }`}
                       >
                         {swatchClass && (
@@ -967,25 +993,36 @@ function LoadedProduct({ product }) {
 
             {/* Quantity Stepper + Add to Cart CTA */}
             <motion.div variants={fadeUp} className="mt-2 flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center rounded-2xl border border-line/70 bg-card p-1 shadow-xs">
+              <div className="inline-flex items-center rounded-full border border-line bg-card p-1">
                 <button
                   type="button"
                   onClick={() => setQty((n) => Math.min(maxAddable, n + 1))}
                   aria-label="افزایش تعداد"
                   disabled={outOfStock || qty >= maxAddable}
-                  className="size-10 rounded-xl flex items-center justify-center text-muted transition-colors duration-150 hover:bg-sand/60 hover:text-ink active:scale-95 disabled:opacity-40"
+                  className="size-9 rounded-full flex items-center justify-center text-espresso transition-colors duration-150 hover:bg-sand active:scale-95 disabled:opacity-40"
                 >
                   <Plus size={15} />
                 </button>
-                <span className="min-w-10 text-center font-heading font-bold text-sm tabular-nums text-ink">
-                  {formatNumber(qty)}
+                <span className="min-w-10 text-center font-heading font-semibold text-sm tabular-nums text-espresso overflow-hidden inline-flex justify-center">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                      key={qty}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.14, ease: EASE }}
+                      className="inline-block"
+                    >
+                      {formatNumber(qty)}
+                    </motion.span>
+                  </AnimatePresence>
                 </span>
                 <button
                   type="button"
                   onClick={() => setQty((n) => Math.max(1, n - 1))}
                   aria-label="کاهش تعداد"
                   disabled={outOfStock || qty <= 1}
-                  className="size-10 rounded-xl flex items-center justify-center text-muted transition-colors duration-150 hover:bg-sand/60 hover:text-ink active:scale-95 disabled:opacity-40"
+                  className="size-9 rounded-full flex items-center justify-center text-espresso transition-colors duration-150 hover:bg-sand active:scale-95 disabled:opacity-40"
                 >
                   <Minus size={15} />
                 </button>
@@ -995,7 +1032,7 @@ function LoadedProduct({ product }) {
                 type="button"
                 onClick={handleAdd}
                 disabled={adding || outOfStock}
-                className="btn-primary min-h-[50px] flex-1 min-w-[200px] rounded-2xl font-heading font-bold text-sm sm:text-base shadow-md hover:shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2.5"
+                className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 rounded-full bg-espresso text-on-espresso px-7 py-3.5 text-sm font-semibold transition-colors duration-150 hover:bg-copper active:scale-[0.98] disabled:opacity-45"
               >
                 {outOfStock ? (
                   'ناموجود'
@@ -1058,17 +1095,17 @@ function LoadedProduct({ product }) {
             )}
 
             {/* Assurances strip */}
-            <motion.div variants={fadeUp} className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-line/70 pt-6">
+            <motion.div variants={fadeUp} className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
               {ASSURANCES.map(({ icon: Icon, title, text }) => (
                 <div
                   key={title}
-                  className="flex items-center gap-3 rounded-2xl border border-line/60 bg-sand/40 p-3 transition-colors hover:bg-sand/60"
+                  className="flex items-center gap-3 rounded-2xl border border-line bg-card p-3.5"
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-card border border-brand-400/30 text-brand-600 shadow-2xs">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-sand text-copper">
                     <Icon size={16} strokeWidth={1.8} />
                   </span>
                   <div>
-                    <h3 className="font-heading text-xs font-bold text-ink">{title}</h3>
+                    <h3 className="font-heading text-xs font-semibold text-espresso">{title}</h3>
                     <p className="text-[11px] text-muted line-clamp-1">{text}</p>
                   </div>
                 </div>
@@ -1117,7 +1154,15 @@ function LoadedProduct({ product }) {
 
           {/* Tab Panels */}
           <div className="p-6 sm:p-8 md:p-10">
-            {activeTab === 'intro' && (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: EASE }}
+              >
+                {activeTab === 'intro' && (
               <div className="grid gap-8 lg:grid-cols-3">
                 <div className="lg:col-span-2 space-y-5">
                   <h2 className="font-heading text-lg sm:text-xl font-bold text-ink">
@@ -1271,23 +1316,25 @@ function LoadedProduct({ product }) {
                 ))}
               </div>
             )}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>
 
       {/* Editorial consultation card */}
-      <div className="mx-auto mt-14 max-w-4xl rounded-3xl bg-copper-gradient p-6 sm:p-8 text-cream shadow-md flex flex-col sm:flex-row items-center justify-between gap-5">
+      <Reveal className="mx-auto mt-14 rounded-3xl bg-copper p-7 lg:p-8 text-on-copper flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="flex items-center gap-4 text-start">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/15 text-cream backdrop-blur-xs">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-on-copper/15 text-on-copper">
             <MessageCircleQuestion size={24} />
           </span>
           <div>
-            <h4 className="font-heading font-bold text-base sm:text-lg">نیاز به مشاوره در خرید دارید؟</h4>
-            <p className="text-xs sm:text-sm text-cream/85 mt-0.5">
-              کارشناسان روما آماده راهنمایی شما در انتخاب بهترین محصول متناسب با فضای شما هستند.
+            <h4 className="font-heading font-bold text-lg text-on-copper">نیاز به مشاوره در خرید یا ست کردن با فضای منزل دارید؟</h4>
+            <p className="text-sm text-on-copper/90 mt-1">
+              کارشناسان روما آماده راهنمایی شما در انتخاب بهترین ترکیب و ابعاد هستند.
             </p>
             {(storeSettings?.contactPhone || storeSettings?.contactEmail) && (
-              <p className="mt-1 text-xs text-cream/90" dir="ltr">
+              <p className="mt-1 text-xs text-on-copper/90" dir="ltr">
                 {[storeSettings.contactPhone, storeSettings.contactEmail].filter(Boolean).join(' • ')}
               </p>
             )}
@@ -1295,27 +1342,37 @@ function LoadedProduct({ product }) {
         </div>
         <Link
           to={ROUTES.shop}
-          className="shrink-0 rounded-full bg-cream text-espresso px-5 py-2.5 text-xs font-bold hover:bg-white active:scale-95 transition-all shadow-sm"
+          className="shrink-0 rounded-full bg-card text-espresso px-6 py-3 text-sm font-semibold hover:bg-saffron active:scale-95 transition-[background-color,transform] duration-150 ease-out"
         >
           مشاهده سایر محصولات
         </Link>
-      </div>
+      </Reveal>
 
       {/* Related products showcase */}
       {relatedProducts.length > 0 && (
-        <div className="mt-20 md:mt-24">
-          <Reveal className="mb-8 md:mb-10 text-start">
-            <p className="eyebrow" dir="ltr">
-              CURATED SELECTION
-            </p>
-            <h2 className="mt-2 font-heading text-2xl font-bold text-ink md:text-3xl">
-              محصولات مشابه و مکمل
-            </h2>
+        <div className="mt-16 md:mt-20">
+          <Reveal className="mb-6 flex items-end justify-between gap-4 text-start">
+            <div>
+              <p className="eyebrow" dir="ltr">
+                CURATED PAIRINGS
+              </p>
+              <h2 className="mt-1.5 font-heading text-[26px] lg:text-[34px] font-bold leading-[34px] lg:leading-[44px] text-espresso">
+                ست‌های پیشنهادی و محصولات مشابه
+              </h2>
+            </div>
+            <Link
+              to={ROUTES.shop}
+              className="link-underline text-sm font-semibold text-copper hover:text-espresso transition-colors duration-150"
+            >
+              مشاهده همه
+            </Link>
           </Reveal>
-          <ProductGrid
-            products={relatedProducts}
-            columns="grid-cols-2 lg:grid-cols-4"
-          />
+          <div className="rounded-3xl bg-sand p-4 sm:p-6 border border-line">
+            <ProductGrid
+              products={relatedProducts}
+              columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+            />
+          </div>
         </div>
       )}
     </div>

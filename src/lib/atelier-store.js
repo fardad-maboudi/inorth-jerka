@@ -4,7 +4,7 @@ import {
   formatIranianMobile,
   toLatinDigits,
 } from '@/api/auth';
-import { APP_ID, resolveApiUrl } from '@/api/joorchin';
+import { APP_ID, joorchinClient } from '@/api/joorchin';
 import { PRODUCT_MEDIA_FALLBACKS } from '@/lib/product-media';
 import { homeContent } from '@/pages/home.content';
 
@@ -733,33 +733,8 @@ function getSnapshot() {
   return readInitialState();
 }
 
-/** Try calling a live Joorchin auth endpoint with a fast timeout; return null when disabled/unreachable. */
-async function tryServerAuth(action, payload) {
-  if (!APP_ID || typeof fetch === 'undefined') return null;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 1800);
-  try {
-    const res = await fetch(resolveApiUrl(`/api/v1/apps/${APP_ID}/plugins/auth/${action}`), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-    const json = await res.json();
-    if (json?.token && typeof localStorage !== 'undefined') {
-      localStorage.setItem(USER_TOKEN_KEY, json.token);
-    }
-    return json;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 /**
- * Request a 5-digit OTP code for an Iranian mobile number.
+ * Request a 6-digit OTP code for an Iranian mobile number.
  */
 export async function requestOtpCode(rawPhone) {
   const canonical = normalizeIranianMobile(rawPhone);
@@ -767,9 +742,23 @@ export async function requestOtpCode(rawPhone) {
     throw new Error('شماره موبایل معتبر نیست. لطفاً شماره‌ای مانند ۰۹۱۲۳۴۵۶۷۸۹ وارد کنید.');
   }
 
-  const serverRes = await tryServerAuth('otp/request', { phone: canonical });
+  let serverRes = null;
+  if (APP_ID) {
+    try {
+      serverRes = await joorchinClient.auth.requestOtp(canonical);
+    } catch (err) {
+      if (err?.status === 429) {
+        throw new Error('تعداد درخواست‌ها زیاد است. لطفاً کمی بعد دوباره تلاش کنید.');
+      }
+      if (err?.status >= 400 && err?.status < 500) {
+        throw new Error(err?.message || 'ارسال کد تأیید انجام نشد.');
+      }
+      serverRes = null;
+    }
+  }
+
   const existing = readInitialState().users.find((u) => u.phone === canonical);
-  const demoCode = '48291';
+  const demoCode = '482916';
 
   pendingOtpChallenge = {
     phone: canonical,
@@ -784,7 +773,7 @@ export async function requestOtpCode(rawPhone) {
     displayPhone: formatIranianMobile(canonical),
     isExistingUser: Boolean(existing),
     existingName: existing?.name || '',
-    previewCode: serverRes ? null : demoCode,
+    previewCode: serverRes ? (serverRes.otp || serverRes.code || null) : demoCode,
     expiresInSeconds: 120,
   };
 }
@@ -798,11 +787,30 @@ export async function verifyOtpCode({ phone, code, name }) {
   if (!canonical) {
     throw new Error('شماره موبایل نامعتبر است.');
   }
-  if (cleanCode.length !== 5) {
-    throw new Error('کد تأیید ۵ رقمی را به صورت کامل وارد کنید.');
+  if (cleanCode.length !== 6) {
+    throw new Error('کد تأیید ۶ رقمی را به صورت کامل وارد کنید.');
   }
 
-  const serverRes = await tryServerAuth('otp/verify', { phone: canonical, code: cleanCode });
+  let serverRes = null;
+  if (APP_ID && pendingOtpChallenge?.serverBacked !== false) {
+    try {
+      serverRes = await joorchinClient.auth.verifyOtp({
+        phone: canonical,
+        otpCode: cleanCode,
+        fullName: name?.trim() || undefined,
+      });
+    } catch (err) {
+      if (err?.status === 429) {
+        throw new Error('تعداد تلاش‌های ناموفق زیاد است. لطفاً کمی بعد دوباره تلاش کنید.');
+      }
+      if (err?.status === 400 || err?.status === 401 || err?.status === 403) {
+        throw new Error('کد تأیید واردشده نادرست یا منقضی شده است.');
+      }
+      if (pendingOtpChallenge?.serverBacked) {
+        throw new Error('برقراری ارتباط با سرور احراز هویت ممکن نشد. لطفاً دوباره تلاش کنید.');
+      }
+    }
+  }
 
   if (!serverRes) {
     if (
@@ -812,7 +820,7 @@ export async function verifyOtpCode({ phone, code, name }) {
     ) {
       throw new Error('مهلت کد تأیید به پایان رسیده است. لطفاً کد جدید دریافت کنید.');
     }
-    if (pendingOtpChallenge && cleanCode !== pendingOtpChallenge.code && cleanCode !== '12345') {
+    if (pendingOtpChallenge && cleanCode !== pendingOtpChallenge.code && cleanCode !== '123456') {
       throw new Error('کد تأیید واردشده نادرست است. کد پیش‌نمایش را بررسی کنید.');
     }
   }
@@ -879,7 +887,13 @@ export async function signInWithPassword({ identifier, password }) {
   const normalizedMobile = normalizeIranianMobile(raw);
   const emailLower = raw.toLowerCase();
 
-  await tryServerAuth('login', { identifier: raw, password: pwd });
+  if (APP_ID && normalizedMobile) {
+    try {
+      await joorchinClient.auth.loginWithPassword(normalizedMobile, pwd);
+    } catch {
+      // Fall back to local demo store check when server password login is unavailable
+    }
+  }
 
   const state = readInitialState();
   const user = state.users.find(
@@ -929,13 +943,6 @@ export async function registerAccount({ name, phone, email, password }) {
   if (cleanEmail && state.users.some((u) => u.email?.toLowerCase() === cleanEmail)) {
     throw new Error('این ایمیل پیش‌تر ثبت شده است.');
   }
-
-  await tryServerAuth('register', {
-    name: cleanName,
-    phone: canonicalPhone,
-    email: cleanEmail,
-    password: pwd,
-  });
 
   const joinedAt = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
     month: 'long',
@@ -997,6 +1004,83 @@ export function signOut() {
     ...prev,
     currentUserId: null,
   }));
+}
+
+/**
+ * Sync a backend-authenticated user into the local atelier store so
+ * `currentUser`, `isAuthenticated`, and `isAdmin` reflect the live session.
+ */
+export function syncServerUser(serverUser, { isAdmin = false } = {}) {
+  if (!serverUser || typeof serverUser !== 'object') return null;
+
+  const rawId = serverUser.userId || serverUser.id || serverUser._id;
+  const canonicalPhone =
+    normalizeIranianMobile(serverUser.phoneNumber || serverUser.phone) ||
+    String(serverUser.phoneNumber || serverUser.phone || '');
+  const cleanEmail = String(serverUser.email || '').trim().toLowerCase();
+  const displayName =
+    String(serverUser.fullName || serverUser.name || serverUser.username || '').trim() ||
+    (isAdmin ? 'مدیر فروشگاه' : 'کاربر روما');
+  const nextRole = isAdmin ? 'admin' : serverUser.role || 'customer';
+
+  let synced = null;
+  commitState((prev) => {
+    const existing = prev.users.find(
+      (u) =>
+        (rawId && u.id === rawId) ||
+        (canonicalPhone && u.phone === canonicalPhone) ||
+        (cleanEmail && u.email?.toLowerCase() === cleanEmail),
+    );
+
+    if (existing) {
+      synced = {
+        ...existing,
+        role: nextRole,
+        name: displayName || existing.name,
+        phone: canonicalPhone || existing.phone,
+        email: cleanEmail || existing.email,
+      };
+      return {
+        ...prev,
+        currentUserId: synced.id,
+        users: prev.users.map((u) => (u.id === synced.id ? synced : u)),
+      };
+    }
+
+    const joinedAt = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+      month: 'long',
+      year: 'numeric',
+    }).format(new Date());
+
+    synced = {
+      id: rawId ? String(rawId) : `usr_${Math.random().toString(36).slice(2, 9)}`,
+      role: nextRole,
+      name: displayName,
+      email: cleanEmail,
+      phone: canonicalPhone,
+      tier: isAdmin ? 'مدیر' : 'نقره‌ای',
+      points: 0,
+      walletBalance: 0,
+      nationalCode: '',
+      city: 'تهران',
+      iban: '',
+      bio: '',
+      joinedAt,
+      newsletter: false,
+      smsAlerts: true,
+      vipOffers: false,
+      rewardCode: '',
+      adminNote: '',
+    };
+
+    return {
+      ...prev,
+      currentUserId: synced.id,
+      users: [synced, ...prev.users],
+    };
+  });
+
+  return synced;
 }
 
 export function updateCustomerProfile(patch) {
@@ -1168,8 +1252,14 @@ export function saveAdminProduct(productInput) {
     material: String(productInput.material || '').trim(),
     description: String(productInput.description || '').trim(),
     variants: Array.isArray(productInput.variants) ? productInput.variants : [],
+    images:
+      Array.isArray(productInput.images) && productInput.images.length > 0
+        ? productInput.images.filter(Boolean)
+        : [String(productInput.image || '').trim() || STUDIO_MEDIA_PRESETS[0].url],
     image:
-      String(productInput.image || '').trim() || STUDIO_MEDIA_PRESETS[0].url,
+      String(productInput.image || '').trim() ||
+      (Array.isArray(productInput.images) && productInput.images[0]) ||
+      STUDIO_MEDIA_PRESETS[0].url,
   };
 
   commitState((prev) => {

@@ -1,44 +1,64 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ShoppingBag, Menu, X, Check, User } from 'lucide-react';
+import { ShoppingBag, Menu, X, Check, User, LogOut } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
-import { useAtelierStore } from '@/lib/atelier-store';
+import { signOut, useAtelierStore } from '@/lib/atelier-store';
 import { ROUTES } from '@/lib/routes';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import CartDrawer from '@/components/CartDrawer';
 import { CartDrawerContext } from '@/components/cart-drawer-context';
 import { homeContent } from '@/pages/home.content';
+import { siteConfig } from '@/config/site';
 import EnamadSeal from '@/seo/EnamadSeal';
 
 const NAV_LINKS = [
   { to: ROUTES.home, label: 'صفحه اصلی' },
-  { to: ROUTES.shop, label: 'فروشگاه' },
-  { to: '/#story', label: 'داستان روما', hash: true },
-  { to: ROUTES.profile, label: 'حساب کاربری' },
-  { to: ROUTES.admin, label: 'پنل مدیریت' },
+  { to: ROUTES.shopIndex, label: 'فروشگاه' },
+  { to: ROUTES.productList, label: 'محصولات' },
+  { to: ROUTES.story, label: 'داستان روما' },
 ];
 
 function Wordmark({ tone = 'dark' }) {
   return (
     <Link
       to={ROUTES.home}
-      className="group flex flex-col items-center leading-none text-center"
+      className="group flex items-center gap-2.5 leading-none"
       aria-label="روما — صفحه اصلی"
     >
-      <span
-        className={`font-heading text-2xl md:text-2.5xl font-bold tracking-tight transition-colors ${
-          tone === 'light' ? 'text-on-espresso' : 'text-ink'
-        } group-hover:text-brand-600`}
-      >
-        روما
-      </span>
-      <span
-        className={`mt-1 font-display text-[10px] tracking-[0.45em] transition-colors ${
-          tone === 'light' ? 'text-neutral-400' : 'text-muted'
-        } group-hover:text-brand-600`}
-      >
-        RUMA
-      </span>
+      {siteConfig.logoUrl && (
+        <img
+          src={siteConfig.logoUrl}
+          alt="لوگوی روما"
+          width={44}
+          height={44}
+          className="size-10 sm:size-11 object-contain shrink-0 transition-transform duration-150 ease-out group-hover:scale-105"
+        />
+      )}
+      <div className="flex flex-col items-start">
+        <span
+          className={`font-heading text-xl sm:text-2xl font-bold transition-colors duration-150 ${
+            tone === 'light' ? 'text-on-espresso' : 'text-espresso'
+          } group-hover:text-copper`}
+        >
+          روما
+        </span>
+        <span
+          dir="ltr"
+          className={`mt-0.5 font-display text-[10px] tracking-[0.25em] transition-colors duration-150 ${
+            tone === 'light' ? 'text-on-espresso/60' : 'text-muted'
+          } group-hover:text-copper`}
+        >
+          RUMA
+        </span>
+      </div>
     </Link>
   );
 }
@@ -48,6 +68,7 @@ function Header({ drawer }) {
   const { currentUser, isAuthenticated, storeSettings } = useAtelierStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const isHome = location.pathname === '/' || location.pathname === ROUTES.home;
   const [scrolled, setScrolled] = useState(() => typeof window !== 'undefined' && window.scrollY > 20);
 
@@ -104,7 +125,7 @@ function Header({ drawer }) {
                           el.scrollIntoView({ behavior: 'smooth' });
                         }
                       }}
-                      className="link-underline text-sm font-medium text-neutral-800 transition-colors hover:text-brand-700"
+                      className="link-underline text-sm font-semibold text-muted transition-colors duration-150 hover:text-espresso"
                     >
                       {link.label}
                     </a>
@@ -115,8 +136,8 @@ function Header({ drawer }) {
                       to={link.to}
                       end={link.to === '/'}
                       className={({ isActive }) =>
-                        `link-underline text-sm font-medium transition-colors ${
-                          isActive ? 'text-brand-700' : 'text-neutral-800 hover:text-brand-700'
+                        `link-underline text-sm font-semibold transition-colors duration-150 ${
+                          isActive ? 'text-espresso border-b-2 border-copper pb-1' : 'text-muted hover:text-espresso'
                         }`
                       }
                     >
@@ -131,26 +152,63 @@ function Header({ drawer }) {
           {/* Inline-end: Account + Cart cluster */}
           <div className="flex items-center justify-end gap-1.5 sm:gap-2.5">
             {isAuthenticated && currentUser ? (
-              <Link
-                to={ROUTES.profile}
-                aria-label={`حساب کاربری ${currentUser.name}`}
-                className="flex items-center gap-2 rounded-full border border-line/80 bg-sand/75 py-1.5 ps-2 pe-3.5 text-xs sm:text-sm font-heading font-bold text-ink transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-brand-600 hover:bg-sand active:scale-95"
-              >
-                <span className="grid size-6 place-items-center rounded-full bg-brand-600 text-[11px] font-bold text-cream">
-                  {currentUser.name?.slice(0, 1) || 'ر'}
-                </span>
-                <span className="hidden sm:inline max-w-28 truncate leading-none">
-                  {currentUser.name}
-                </span>
-              </Link>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  aria-label={`حساب کاربری ${currentUser.name}`}
+                  title={currentUser.name}
+                  className="grid size-10 place-items-center rounded-full border border-line bg-sand text-espresso transition-[background-color,border-color,color,transform] duration-150 ease-out hover:border-copper hover:text-copper active:scale-95 cursor-pointer"
+                >
+                  <User size={18} strokeWidth={1.9} />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  className="min-w-56 rounded-2xl border-line bg-card p-1.5 text-ink shadow-lg"
+                >
+                  <DropdownMenuLabel className="px-3 py-2">
+                    <p className="font-heading text-sm font-bold text-espresso truncate">
+                      {currentUser.name}
+                    </p>
+                    {currentUser.phone && (
+                      <p dir="ltr" className="mt-0.5 text-right text-xs font-normal text-muted">
+                        {currentUser.phone}
+                      </p>
+                    )}
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator className="my-1 bg-line/70" />
+                  <DropdownMenuItem
+                    onSelect={() => navigate(ROUTES.profile)}
+                    className="gap-2.5 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-ink hover:bg-sand/80 focus:bg-sand/80 focus:text-espresso"
+                  >
+                    <User size={15} className="text-copper" />
+                    <span>پروفایل کاربری</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator className="my-1 bg-line/70" />
+                  <DropdownMenuItem
+                    onSelect={() => {
+                      signOut();
+                      if (location.pathname === ROUTES.profile || location.pathname === ROUTES.admin) {
+                        navigate(ROUTES.login);
+                      }
+                    }}
+                    className="gap-2.5 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-state-error-ink hover:bg-clay-mist focus:bg-clay-mist focus:text-state-error-ink"
+                  >
+                    <LogOut size={15} />
+                    <span>خروج از حساب کاربری</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             ) : (
               <Link
-                to={ROUTES.login}
+                to={
+                  location.pathname === ROUTES.login || location.pathname === ROUTES.adminLogin
+                    ? ROUTES.login
+                    : `${ROUTES.login}?redirect=${encodeURIComponent(`${location.pathname}${location.search || ''}`)}`
+                }
                 aria-label="ورود یا ثبت‌نام در روما"
-                className="flex items-center gap-1.5 rounded-full border border-line/80 bg-card/85 py-2 px-3 sm:py-2.5 sm:px-3.5 text-xs sm:text-sm font-heading font-bold text-ink backdrop-blur-xs transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-brand-600 hover:text-brand-700 active:scale-95"
+                title="ورود / ثبت‌نام"
+                className="grid size-10 place-items-center rounded-full border border-line bg-card/90 text-espresso backdrop-blur-xs transition-[background-color,border-color,color,transform] duration-150 ease-out hover:border-copper hover:text-copper active:scale-95"
               >
-                <User size={15} strokeWidth={1.9} className="text-brand-600" />
-                <span>ورود</span>
+                <User size={18} strokeWidth={1.9} className="text-copper" />
               </Link>
             )}
 
@@ -158,10 +216,10 @@ function Header({ drawer }) {
               type="button"
               onClick={drawer.openDrawer}
               aria-label={`سبد خرید، ${count} کالا`}
-              className="relative flex items-center gap-2 rounded-full bg-espresso py-2 px-3.5 sm:py-2.5 sm:pr-4 sm:pl-3 text-xs sm:text-sm font-bold text-cream transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#2b2620] active:scale-95 shadow-sm cursor-pointer"
+              className="relative flex items-center gap-2 rounded-full bg-espresso py-2 px-4 text-xs sm:text-sm font-semibold text-on-espresso transition-[background-color,transform] duration-150 ease-out hover:bg-copper active:scale-95 cursor-pointer"
             >
-              <span className="font-heading font-bold text-cream leading-none">سبد</span>
-              <ShoppingBag size={16} strokeWidth={2} className="text-cream" />
+              <ShoppingBag size={16} strokeWidth={1.9} className="text-on-espresso" />
+              <span className="font-heading font-semibold leading-none">سبد خرید</span>
               <AnimatePresence>
                 {count > 0 && (
                   <motion.span
@@ -169,8 +227,8 @@ function Header({ drawer }) {
                     initial={{ scale: 0.6, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.6, opacity: 0 }}
-                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full bg-brand-600 font-heading text-[10px] font-bold leading-none text-white ring-2 ring-paper shadow-xs"
+                    transition={{ duration: 0.15, ease: 'easeOut' }}
+                    className="grid size-5 place-items-center rounded-full bg-saffron text-on-saffron font-heading text-[11px] font-semibold leading-none tabular-nums"
                   >
                     {count.toLocaleString('fa-IR')}
                   </motion.span>
@@ -215,7 +273,11 @@ function Header({ drawer }) {
                 ))}
                 <li>
                   <Link
-                    to={ROUTES.login}
+                    to={
+                      location.pathname === ROUTES.login || location.pathname === ROUTES.adminLogin
+                        ? ROUTES.login
+                        : `${ROUTES.login}?redirect=${encodeURIComponent(`${location.pathname}${location.search || ''}`)}`
+                    }
                     onClick={() => setMenuOpen(false)}
                     className="block py-3 text-sm font-bold text-brand-700"
                   >
@@ -259,10 +321,10 @@ function Footer() {
     {
       title: 'روما',
       links: [
-        { label: 'داستان ما', to: '/#story', hash: true },
-        { label: 'هنرمندان', to: '/#story', hash: true },
-        { label: 'کارگاه‌ها', to: '/#story', hash: true },
-        { label: 'تماس', to: ROUTES.shop },
+        { label: 'داستان ما', to: ROUTES.story },
+        { label: 'هنرمندان', to: `${ROUTES.story}#pillars` },
+        { label: 'کارگاه‌ها', to: `${ROUTES.story}#atelier` },
+        { label: 'تماس', to: `${ROUTES.story}#atelier` },
       ],
     },
     {
@@ -277,16 +339,16 @@ function Footer() {
   ];
 
   return (
-    <footer className="relative bg-[#261d18] text-white overflow-hidden pt-14 sm:pt-20">
+    <footer className="relative bg-espresso text-on-espresso overflow-hidden pt-14 sm:pt-20">
       <div className="container-max">
         {/* Top: Newsletter Section */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-12">
           {/* Right (start): Eyebrow + Heading */}
           <div className="text-start">
-            <span className="text-[#d49a62] text-xs sm:text-sm font-medium tracking-normal">
+            <span className="text-saffron text-xs font-semibold">
               خبرنامه‌ی روما
             </span>
-            <h2 className="mt-2.5 font-heading text-xl sm:text-2xl md:text-3xl lg:text-[1.95rem] font-bold text-white leading-snug">
+            <h2 className="mt-2 font-heading text-xl sm:text-2xl font-bold text-on-espresso leading-snug">
               اولین نفری باشید که مجموعه‌ی تازه را می‌بیند.
             </h2>
           </div>
@@ -294,14 +356,14 @@ function Footer() {
           {/* Left (end): Pill Newsletter Form */}
           <div className="w-full sm:w-auto">
             {submitted ? (
-              <div className="flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-950/40 px-6 py-3 text-sm text-emerald-200">
-                <Check size={16} className="text-emerald-400" />
+              <div className="flex items-center gap-2.5 rounded-full border border-success/40 bg-success/20 px-6 py-3 text-sm text-on-espresso">
+                <Check size={16} className="text-saffron" />
                 <span>عضویت شما با موفقیت ثبت شد.</span>
               </div>
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="relative flex items-center w-full sm:w-[380px] md:w-[420px] rounded-full bg-white/[0.07] border border-white/10 p-1.5 backdrop-blur-xs transition-[border-color,box-shadow] focus-within:border-[#c0653d]/70 focus-within:ring-2 focus-within:ring-[#c0653d]/20 overflow-hidden"
+                className="relative flex items-center w-full sm:w-[380px] md:w-[420px] rounded-full bg-on-espresso/10 border border-on-espresso/20 p-1.5 backdrop-blur-xs transition-[border-color,box-shadow] focus-within:border-saffron focus-within:ring-2 focus-within:ring-saffron/25 overflow-hidden"
               >
                 <input
                   type="email"
@@ -310,11 +372,11 @@ function Footer() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ایمیل شما"
                   aria-label="نشانی ایمیل شما"
-                  className="min-w-0 flex-1 bg-transparent px-4 sm:px-5 py-2 text-sm text-white placeholder:text-neutral-400/80 outline-none border-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 focus-visible:ring-0 shadow-none text-start [&:-webkit-autofill]:[transition:background-color_5000s_ease-in-out_0s] [&:-webkit-autofill]:[-webkit-text-fill-color:white]"
+                  className="min-w-0 flex-1 bg-transparent px-4 sm:px-5 py-2 text-sm text-on-espresso placeholder:text-on-espresso/50 outline-none border-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 focus-visible:ring-0 shadow-none text-start [&:-webkit-autofill]:[transition:background-color_5000s_ease-in-out_0s] [&:-webkit-autofill]:[-webkit-text-fill-color:#F7F3EB]"
                 />
                 <button
                   type="submit"
-                  className="shrink-0 rounded-full bg-[#b85d38] hover:bg-[#c66841] active:scale-[0.97] px-6 py-2.5 text-xs sm:text-sm font-medium text-white transition-[background-color,transform] duration-200 cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c0653d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#261d18]"
+                  className="shrink-0 rounded-full bg-copper hover:bg-saffron hover:text-on-saffron active:scale-[0.97] px-6 py-2.5 text-xs sm:text-sm font-semibold text-on-copper transition-[background-color,color,transform] duration-150 ease-out cursor-pointer"
                 >
                   عضویت
                 </button>
@@ -324,16 +386,16 @@ function Footer() {
         </div>
 
         {/* Subtle Horizontal Divider */}
-        <div className="w-full border-t border-white/10 my-12 sm:my-16" />
+        <div className="w-full border-t border-on-espresso/15 my-12 sm:my-14" />
 
         {/* Middle: 3 Columns center aligned */}
         <div className="flex flex-wrap items-start justify-center gap-16 sm:gap-24 md:gap-32 lg:gap-36">
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title} className="flex flex-col items-center text-center min-w-[120px]">
-              <h4 className="font-heading text-sm font-semibold tracking-wide text-[#d49a62] text-center">
+              <h4 className="font-heading text-sm font-semibold text-saffron text-center">
                 {col.title}
               </h4>
-              <ul className="mt-4 space-y-3 sm:space-y-3.5 text-center">
+              <ul className="mt-4 space-y-3 text-center">
                 {col.links.map((link) => (
                   <li key={link.label} className="text-center">
                     {link.hash ? (
@@ -347,14 +409,14 @@ function Footer() {
                             el.scrollIntoView({ behavior: 'smooth' });
                           }
                         }}
-                        className="text-sm text-neutral-300/70 transition-colors duration-200 hover:text-white"
+                        className="text-sm text-on-espresso/80 transition-colors duration-150 hover:text-on-espresso"
                       >
                         {link.label}
                       </a>
                     ) : (
                       <Link
                         to={link.to}
-                        className="text-sm text-neutral-300/70 transition-colors duration-200 hover:text-white"
+                        className="text-sm text-on-espresso/80 transition-colors duration-150 hover:text-on-espresso"
                       >
                         {link.label}
                       </Link>
@@ -368,19 +430,19 @@ function Footer() {
 
         {/* Bottom Giant Watermark "RUMA" */}
         <div className="relative mt-8 sm:mt-12 -mb-4 sm:-mb-8 md:-mb-12 lg:-mb-14 select-none pointer-events-none overflow-hidden text-center">
-          <span className="block font-display text-[5.5rem] sm:text-[9.5rem] md:text-[13.5rem] lg:text-[17rem] xl:text-[20rem] font-bold tracking-[0.04em] leading-none text-white/[0.04] uppercase">
+          <span className="block font-display text-[5.5rem] sm:text-[9.5rem] md:text-[13.5rem] lg:text-[17rem] xl:text-[20rem] font-bold tracking-[0.04em] leading-none text-on-espresso/[0.04] uppercase">
             RUMA
           </span>
         </div>
       </div>
 
       {/* Subtle Trust & Copyright strip */}
-      <div className="relative z-10 border-t border-white/5 py-5 text-xs text-neutral-400/50">
+      <div className="relative z-10 border-t border-on-espresso/15 py-5 text-xs text-on-espresso/60">
         <div className="container-max flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start">
           <p>© {year.toLocaleString('fa-IR', { useGrouping: false })} روما — تمام حقوق محفوظ است.</p>
           <div className="flex items-center gap-6">
             <EnamadSeal />
-            <span className="font-display tracking-[0.25em] text-[10px] text-neutral-400/40">
+            <span dir="ltr" className="font-display tracking-[0.25em] text-[11px] text-on-espresso/50">
               RUMA · CRAFTED WITH CARE
             </span>
           </div>

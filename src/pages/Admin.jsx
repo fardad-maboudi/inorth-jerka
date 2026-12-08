@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   Area,
@@ -18,7 +18,10 @@ import {
   Edit3,
   ExternalLink,
   Eye,
+  FolderTree,
   LayoutDashboard,
+  Loader2,
+  LogOut,
   Menu,
   Minus,
   Package,
@@ -32,29 +35,43 @@ import {
   Trash2,
   TrendingUp,
   Truck,
+  Upload,
   User,
   Users,
   X,
 } from 'lucide-react';
 import {
-  createPluginRecord,
-  deletePluginRecord,
   updatePluginRecord,
+  uploadAsset,
+  resolveApiUrl,
 } from '@/api/joorchin';
-import { localPhone, useProducts } from '@/api/plugins/ecommerce';
 import {
-  adjustProductStock,
-  deleteAdminCoupon,
-  deleteAdminProduct,
-  REVENUE_SERIES,
-  saveAdminCoupon,
-  saveAdminProduct,
-  signInDemo,
+  deleteAdminCouponApi,
+  deleteAdminProductApi,
+  saveAdminCouponApi,
+  saveAdminProductApi,
+  saveAdminStoreSettingsApi,
+  toggleAdminCouponApi,
+  updateAdminOrderApi,
+  useAdminCategories,
+  useAdminCoupons,
+  useAdminCustomers,
+  useAdminOrders,
+  useAdminProducts,
+  useAdminShopStats,
+  useAdminStoreSettings,
+  useInvalidateAdminData,
+} from '@/api/admin-ecommerce';
+import UploadProgressButton from '@/components/ui/UploadProgressButton';
+import CategoriesSection from '@/components/admin/CategoriesSection';
+import HomeSectionsManager from '@/components/admin/HomeSectionsManager';
+import { localPhone } from '@/api/plugins/ecommerce';
+import {
+  fetchAdminSession,
+  logoutAdmin,
+} from '@/api/admin-auth';
+import {
   STUDIO_MEDIA_PRESETS,
-  toggleAdminCoupon,
-  toggleProductActive,
-  updateAdminCustomer,
-  updateAdminOrder,
   updateStoreSettings,
   useAtelierStore,
 } from '@/lib/atelier-store';
@@ -68,6 +85,8 @@ const ADMIN_SECTIONS = [
   { id: 'overview', label: 'پیشخوان و آمار فروش', icon: LayoutDashboard },
   { id: 'orders', label: 'سفارش‌ها و مرسولات', icon: ShoppingBag },
   { id: 'products', label: 'محصولات و موجودی', icon: Package },
+  { id: 'categories', label: 'دسته‌بندی‌ها', icon: FolderTree },
+  { id: 'sections', label: 'بخش‌های صفحه اصلی', icon: Sparkles },
   { id: 'customers', label: 'مشتریان و باشگاه', icon: Users },
   { id: 'settings', label: 'تخفیف‌ها و تنظیمات', icon: Settings },
 ];
@@ -96,21 +115,18 @@ const ORDER_STATUS_OPTIONS = [
   },
 ];
 
-const CATEGORY_BREAKDOWN = [
-  { name: 'نورپردازی و آباژور', share: 34, amount: 198000000, bar: 'bg-brand-600' },
-  { name: 'سفال و اشیای دکوراتیو', share: 28, amount: 164000000, bar: 'bg-moss-800' },
-  { name: 'منسوجات کتان و پشم', share: 22, amount: 129000000, bar: 'bg-saffron' },
-  { name: 'نشیمن، چوب و حصیر', share: 16, amount: 95000000, bar: 'bg-clay' },
-];
+const CATEGORY_BAR_TONES = ['bg-brand-600', 'bg-moss-800', 'bg-saffron', 'bg-clay'];
 
-const PRODUCT_CATEGORIES = [
-  'سفال و دکور',
-  'نورپردازی',
-  'منسوجات',
-  'دکور',
-  'نشیمن',
-  'روایح و شمع',
-];
+function formatJalaliDate(value) {
+  if (!value) return '—';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(date);
+}
 
 function statusMeta(status) {
   return (
@@ -160,56 +176,203 @@ function ChartTooltip({ active, payload, label }) {
 }
 
 export default function Admin() {
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const shouldReduceMotion = useReducedMotion();
+
+  const [authState, setAuthState] = useState({
+    checking: true,
+    authorized: false,
+  });
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const session = await fetchAdminSession();
+        if (!active) return;
+        setAuthState({
+          checking: false,
+          authorized: Boolean(session.authenticated),
+        });
+      } catch {
+        if (!active) return;
+        setAuthState({ checking: false, authorized: false });
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function handleAdminLogout() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    await logoutAdmin();
+  }
 
   const {
     currentUser,
     isAdmin,
-    users,
-    orders,
-    products: localProducts,
-    coupons,
     storeSettings,
   } = useAtelierStore();
 
-  // Pull live catalog rows if connected to a live Joorchin server
-  const { data: serverProducts } = useProducts({ limit: 40 });
+  const {
+    invalidateProducts,
+    invalidateOrders,
+    invalidateCustomers,
+    invalidateCoupons,
+    invalidateStoreSettings,
+  } = useInvalidateAdminData();
+
+  const { data: serverProducts } = useAdminProducts({ enabled: authState.authorized });
+  const { data: serverCategories } = useAdminCategories({ enabled: authState.authorized });
+  const { data: serverOrders } = useAdminOrders({ enabled: authState.authorized });
+  const { data: serverCustomers } = useAdminCustomers({ enabled: authState.authorized });
+  const { data: shopStats } = useAdminShopStats({ enabled: authState.authorized });
+  const { data: serverCoupons } = useAdminCoupons({ enabled: authState.authorized });
+  const { data: serverStoreSettings } = useAdminStoreSettings({ enabled: authState.authorized });
+
+  const categoriesList = useMemo(() => {
+    const rows = Array.isArray(serverCategories) ? serverCategories : [];
+    return rows.map((c) => ({
+      _id: c._id || c.id,
+      name: c.name || c.title || 'دسته‌بندی',
+      slug: c.slug || '',
+    }));
+  }, [serverCategories]);
+
+  const categoryNameById = useMemo(() => {
+    const map = new Map();
+    for (const c of categoriesList) {
+      if (c._id) map.set(String(c._id), c.name);
+      if (c.slug) map.set(String(c.slug), c.name);
+    }
+    return map;
+  }, [categoriesList]);
 
   const catalogProducts = useMemo(() => {
     const srv = Array.isArray(serverProducts) ? serverProducts : [];
-    const localIds = new Set(localProducts.map((p) => p._id || p.id));
-    const extras = srv
-      .filter((sp) => {
-        const sid = sp._id || sp.id;
-        return sid && !localIds.has(sid);
-      })
-      .map((sp) => {
-        const { image } = resolveProductMedia(sp);
-        return {
-          _id: sp._id || sp.id,
-          slug: sp.slug || '',
-          sku: sp.sku || `SRV-${String(sp._id || sp.id).slice(-4).toUpperCase()}`,
-          title: sp.title || 'محصول فروشگاه',
-          description: sp.description || '',
-          category:
-            sp.category?.title ||
-            sp.category?.name ||
-            (typeof sp.category === 'string' ? sp.category : 'دکور'),
-          price: Number(sp.price) || 0,
-          compareAtPrice: sp.compare_at_price ?? sp.compareAtPrice ?? null,
-          currency: sp.currency || 'IRR',
-          stock: sp.stock != null ? Number(sp.stock) : 8,
-          active: sp.active !== false,
-          isNew: Boolean(sp.is_new || sp.isNew),
-          color: sp.attributes?.color || 'کرم',
-          material: sp.attributes?.material || '',
-          variants: Array.isArray(sp.variants) ? sp.variants : [],
-          image,
-        };
-      });
-    return [...localProducts, ...extras];
-  }, [localProducts, serverProducts]);
+    return srv.map((sp) => {
+      const { image } = resolveProductMedia(sp);
+      const rawCat = sp.category;
+      const catId =
+        typeof rawCat === 'object' && rawCat
+          ? rawCat._id || rawCat.id || ''
+          : sp.categoryId || (typeof rawCat === 'string' && categoryNameById.has(rawCat) ? rawCat : '');
+      const catName =
+        (typeof rawCat === 'object' && rawCat ? rawCat.name || rawCat.title : '') ||
+        (catId ? categoryNameById.get(String(catId)) : '') ||
+        (typeof rawCat === 'string' ? rawCat : '') ||
+        'دکور';
+      return {
+        _id: sp._id || sp.id,
+        slug: sp.slug || '',
+        sku: sp.sku || `SRV-${String(sp._id || sp.id).slice(-4).toUpperCase()}`,
+        title: sp.title || 'محصول فروشگاه',
+        description: sp.description || '',
+        categoryId: catId ? String(catId) : '',
+        category: catName,
+        price: Number(sp.price) || 0,
+        compareAtPrice: sp.compare_at_price ?? sp.compareAtPrice ?? null,
+        currency: sp.currency || 'IRR',
+        stock: sp.stock != null ? Number(sp.stock) : 0,
+        active: sp.active !== false,
+        isNew: Boolean(sp.is_new || sp.isNew),
+        color: sp.attributes?.color || 'کرم',
+        material: sp.attributes?.material || '',
+        variants: Array.isArray(sp.variants) ? sp.variants : [],
+        images: Array.isArray(sp.images) && sp.images.length > 0 ? sp.images : [image],
+        image,
+      };
+    });
+  }, [serverProducts, categoryNameById]);
+
+  const liveOrders = useMemo(() => {
+    const rows = Array.isArray(serverOrders) ? serverOrders : [];
+    return rows.map((o) => {
+      const id = o._id || o.id;
+      const rawStatus = String(o.fulfillmentStatus || o.status || 'pending').toLowerCase();
+      const status = ORDER_STATUS_OPTIONS.some((s) => s.value === rawStatus)
+        ? rawStatus
+        : 'pending';
+      const rawDate = o.createdAt || o.created_at;
+      return {
+        id,
+        orderNumber: o.orderNumber || o.code || id,
+        userId: o.userId || o.customerId || o.customer?._id || '',
+        customerName:
+          o.customer?.fullName ||
+          o.customer?.name ||
+          o.shippingAddress?.fullName ||
+          o.address?.fullName ||
+          o.customerName ||
+          'مشتری',
+        customerPhone:
+          o.customer?.phoneNumber ||
+          o.customer?.phone ||
+          o.shippingAddress?.phone ||
+          o.address?.phone ||
+          o.customerPhone ||
+          '',
+        city: o.shippingAddress?.city || o.address?.city || o.city || '—',
+        addressLine: o.shippingAddress?.line1 || o.address?.line1 || o.addressLine || '',
+        postalCode: o.shippingAddress?.postalCode || o.address?.postalCode || o.postalCode || '',
+        createdAt: formatJalaliDate(rawDate),
+        rawCreatedAt: rawDate || null,
+        status,
+        paymentStatus: o.paymentStatus || 'paid',
+        total: Number(o.total ?? o.totalAmount ?? o.amount ?? 0),
+        currency: o.currency || 'IRR',
+        trackingNumber: o.trackingNumber || o.trackingCode || '',
+        eta: o.eta || '',
+        items: Array.isArray(o.items) ? o.items : [],
+      };
+    });
+  }, [serverOrders]);
+
+  const liveCustomers = useMemo(() => {
+    const rows = Array.isArray(serverCustomers) ? serverCustomers : [];
+    return rows.map((c) => ({
+      id: c._id || c.id || c.userId,
+      name: c.fullName || c.name || c.username || 'مشتری',
+      phone: c.phoneNumber || c.phone || '',
+      email: c.email || '',
+      city: c.city || c.defaultAddress?.city || '—',
+      tier: c.tier || 'عادی',
+      joinedAt: formatJalaliDate(c.createdAt || c.created_at),
+      newsletter: Boolean(c.newsletter),
+      adminNote: c.adminNote || c.note || '',
+    }));
+  }, [serverCustomers]);
+
+  const coupons = useMemo(() => {
+    const rows = Array.isArray(serverCoupons) ? serverCoupons : [];
+    return rows.map((c) => ({
+      id: c._id || c.id,
+      code: c.code || '',
+      title: c.title || c.description || '',
+      type: c.type || 'percent',
+      value: Number(c.value ?? c.amount ?? 0),
+      usedCount: Number(c.usedCount ?? 0),
+      maxUses: Number(c.maxUses ?? 0),
+      active: c.active !== false,
+    }));
+  }, [serverCoupons]);
+
+  const activeStoreSettingDoc = useMemo(() => {
+    const rows = Array.isArray(serverStoreSettings) ? serverStoreSettings : [];
+    return rows[0] || null;
+  }, [serverStoreSettings]);
+
+  const categoryFilterOptions = useMemo(() => {
+    const names = new Set(categoriesList.map((c) => c.name));
+    for (const p of catalogProducts) {
+      if (p.category) names.add(p.category);
+    }
+    return Array.from(names);
+  }, [categoriesList, catalogProducts]);
 
   const sectionParam = searchParams.get('section') || 'overview';
   const activeSection = ADMIN_SECTIONS.some((s) => s.id === sectionParam)
@@ -245,35 +408,133 @@ export default function Admin() {
     [],
   );
 
-  // KPI computations
+  // KPI computations (backed by server shopStats + live database lists)
   const kpis = useMemo(() => {
-    const validOrders = orders.filter((o) => o.status !== 'cancelled');
-    const totalRevenue = validOrders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
-    const pendingCount = orders.filter(
+    const validOrders = liveOrders.filter((o) => o.status !== 'cancelled');
+    const computedRevenue = validOrders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+    const totalRevenue =
+      typeof shopStats?.totalRevenue === 'number' ? shopStats.totalRevenue : computedRevenue;
+    const totalOrders =
+      typeof shopStats?.totalOrders === 'number'
+        ? shopStats.totalOrders
+        : (serverOrders?.total ?? liveOrders.length);
+    const pendingCount = liveOrders.filter(
       (o) => o.status === 'pending' || o.status === 'processing',
     ).length;
     const avgOrder = validOrders.length ? Math.round(totalRevenue / validOrders.length) : 0;
     const lowStockItems = catalogProducts.filter((p) => Number(p.stock) <= 3);
+    const totalProducts =
+      typeof serverProducts?.total === 'number' ? serverProducts.total : catalogProducts.length;
+    const totalCategories =
+      typeof serverCategories?.total === 'number'
+        ? serverCategories.total
+        : categoriesList.length;
+    const totalCustomers =
+      typeof serverCustomers?.total === 'number' ? serverCustomers.total : liveCustomers.length;
+
     return {
       totalRevenue,
-      totalOrders: orders.length,
+      totalOrders,
       pendingCount,
       avgOrder,
+      totalProducts,
       activeProducts: catalogProducts.filter((p) => p.active !== false).length,
+      totalCategories,
+      totalCustomers,
       lowStockItems,
     };
-  }, [orders, catalogProducts]);
+  }, [
+    liveOrders,
+    shopStats,
+    serverOrders,
+    catalogProducts,
+    serverProducts,
+    serverCategories,
+    categoriesList,
+    serverCustomers,
+    liveCustomers,
+  ]);
 
-  // Overview chart range
+  // Dynamic category breakdown from database categories & products
+  const categoryBreakdown = useMemo(() => {
+    const counts = new Map();
+    for (const c of categoriesList) {
+      counts.set(c.name, 0);
+    }
+    for (const p of catalogProducts) {
+      const name = p.category || 'دکور';
+      counts.set(name, (counts.get(name) || 0) + 1);
+    }
+    const total = Array.from(counts.values()).reduce((a, b) => a + b, 0);
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([name, count], idx) => ({
+        name,
+        count,
+        share: total > 0 ? Math.round((count / total) * 100) : 0,
+        bar: CATEGORY_BAR_TONES[idx % CATEGORY_BAR_TONES.length],
+      }));
+  }, [categoriesList, catalogProducts]);
+
+  // Overview chart range (computed from live orders)
   const [chartRange, setChartRange] = useState('7d');
-  const chartData = REVENUE_SERIES[chartRange] || REVENUE_SERIES['7d'];
+  const chartData = useMemo(() => {
+    const days = chartRange === '6m' ? 180 : chartRange === '30d' ? 30 : 7;
+    const now = new Date();
+    if (chartRange === '6m') {
+      const months = [];
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const label = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { month: 'short' }).format(d);
+        const monthOrders = liveOrders.filter((o) => {
+          if (!o.rawCreatedAt || o.status === 'cancelled') return false;
+          const od = new Date(o.rawCreatedAt);
+          return od.getFullYear() === d.getFullYear() && od.getMonth() === d.getMonth();
+        });
+        months.push({
+          label,
+          revenue: monthOrders.reduce((s, o) => s + (Number(o.total) || 0), 0),
+          orders: monthOrders.length,
+        });
+      }
+      return months;
+    }
+
+    const buckets = days === 30 ? 10 : 7;
+    const stepDays = days === 30 ? 3 : 1;
+    const series = [];
+    for (let i = buckets - 1; i >= 0; i--) {
+      const end = new Date(now);
+      end.setHours(23, 59, 59, 999);
+      end.setDate(end.getDate() - i * stepDays);
+      const start = new Date(end);
+      start.setDate(start.getDate() - (stepDays - 1));
+      start.setHours(0, 0, 0, 0);
+      const label = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+        day: 'numeric',
+        month: 'short',
+      }).format(end);
+      const bucketOrders = liveOrders.filter((o) => {
+        if (!o.rawCreatedAt || o.status === 'cancelled') return false;
+        const t = new Date(o.rawCreatedAt).getTime();
+        return t >= start.getTime() && t <= end.getTime();
+      });
+      series.push({
+        label,
+        revenue: bucketOrders.reduce((s, o) => s + (Number(o.total) || 0), 0),
+        orders: bucketOrders.length,
+      });
+    }
+    return series;
+  }, [liveOrders, chartRange]);
 
   // Orders management state
   const [orderStatusFilter, setOrderStatusFilter] = useState('all');
   const [selectedOrderId, setSelectedOrderId] = useState(null);
   const selectedOrder = useMemo(
-    () => orders.find((o) => o.id === selectedOrderId) || null,
-    [orders, selectedOrderId],
+    () => liveOrders.find((o) => o.id === selectedOrderId) || null,
+    [liveOrders, selectedOrderId],
   );
   const [trackingDraft, setTrackingDraft] = useState('');
   const [etaDraft, setEtaDraft] = useState('');
@@ -284,30 +545,46 @@ export default function Admin() {
     setEtaDraft(ord.eta || '');
   }
 
+  async function handleOrderUpdate(id, patch, message) {
+    try {
+      await updateAdminOrderApi(id, patch);
+      await invalidateOrders();
+      notify(message || 'وضعیت سفارش در سرور به‌روزرسانی شد.');
+    } catch (err) {
+      notify(err?.message || 'به‌روزرسانی سفارش انجام نشد.');
+    }
+  }
+
   const filteredOrders = useMemo(() => {
     const q = globalQuery.trim().toLowerCase();
-    return orders.filter((ord) => {
+    return liveOrders.filter((ord) => {
       if (orderStatusFilter !== 'all' && ord.status !== orderStatusFilter) return false;
       if (!q) return true;
       return (
         String(ord.id).toLowerCase().includes(q) ||
+        String(ord.orderNumber || '').toLowerCase().includes(q) ||
         String(ord.customerName || '').toLowerCase().includes(q) ||
         String(ord.city || '').toLowerCase().includes(q) ||
         String(ord.customerPhone || '').includes(q)
       );
     });
-  }, [orders, orderStatusFilter, globalQuery]);
+  }, [liveOrders, orderStatusFilter, globalQuery]);
 
   // Products management state
   const [stockFilter, setStockFilter] = useState('all');
   const [catFilter, setCatFilter] = useState('all');
   const [productModalOpen, setProductModalOpen] = useState(false);
+  const [savingProduct, setSavingProduct] = useState(false);
+  const fileInputRef = useRef(null);
+  const [uploadingAsset, setUploadingAsset] = useState(false);
+  const [uploadDone, setUploadDone] = useState(false);
+
   const [productDraft, setProductDraft] = useState({
     _id: '',
     sku: '',
     title: '',
     description: '',
-    category: 'سفال و دکور',
+    category: '',
     price: '18500000',
     compareAtPrice: '',
     currency: 'IRR',
@@ -315,18 +592,20 @@ export default function Admin() {
     color: 'کرم',
     material: '',
     variants: [],
+    images: [STUDIO_MEDIA_PRESETS[0].url],
     image: STUDIO_MEDIA_PRESETS[0].url,
     active: true,
     isNew: true,
   });
 
   function openCreateProductModal() {
+    const defaultCat = categoriesList[0]?.name || 'دکور';
     setProductDraft({
       _id: '',
       sku: `JRK-${Math.floor(200 + Math.random() * 799)}`,
       title: '',
       description: '',
-      category: 'سفال و دکور',
+      category: defaultCat,
       price: '19500000',
       compareAtPrice: '',
       currency: 'IRR',
@@ -334,6 +613,7 @@ export default function Admin() {
       color: 'کرم',
       material: 'ساخت دست در کارگاه روما',
       variants: [],
+      images: [STUDIO_MEDIA_PRESETS[0].url],
       image: STUDIO_MEDIA_PRESETS[0].url,
       active: true,
       isNew: true,
@@ -342,12 +622,16 @@ export default function Admin() {
   }
 
   function openEditProductModal(prod) {
+    const initialImages =
+      Array.isArray(prod.images) && prod.images.length > 0
+        ? prod.images
+        : [prod.image || STUDIO_MEDIA_PRESETS[0].url];
     setProductDraft({
       _id: prod._id || prod.id,
       sku: prod.sku || '',
       title: prod.title || '',
       description: prod.description || '',
-      category: prod.category || 'سفال و دکور',
+      category: prod.category || categoriesList[0]?.name || 'دکور',
       price: String(prod.price || 0),
       compareAtPrice: prod.compareAtPrice ? String(prod.compareAtPrice) : '',
       currency: prod.currency || 'IRR',
@@ -355,47 +639,124 @@ export default function Admin() {
       color: prod.color || 'کرم',
       material: prod.material || '',
       variants: Array.isArray(prod.variants) ? prod.variants : [],
-      image: prod.image || STUDIO_MEDIA_PRESETS[0].url,
+      images: initialImages,
+      image: initialImages[0] || STUDIO_MEDIA_PRESETS[0].url,
       active: prod.active !== false,
       isNew: Boolean(prod.isNew),
     });
     setProductModalOpen(true);
   }
 
-  async function handleSaveProduct(e) {
-    e.preventDefault();
-    if (!productDraft.title.trim()) return;
-    const isEdit = Boolean(productDraft._id);
-    const saved = saveAdminProduct(productDraft);
-    const serverPayload = {
-      title: saved.title,
-      sku: saved.sku,
-      description: saved.description,
-      price: saved.price,
-      ...(saved.compareAtPrice ? { compareAtPrice: saved.compareAtPrice } : {}),
-      currency: saved.currency,
-      stock: saved.stock,
-      active: saved.active,
-      ...(saved.variants.length > 0 ? { variants: saved.variants } : {}),
-    };
-    // Attempt optional server sync when owner session is active
-    if (isEdit) {
-      updatePluginRecord('ecommerce', 'product', saved._id, serverPayload).catch(() => {});
-    } else {
-      createPluginRecord('ecommerce', 'product', {
-        ...serverPayload,
-        images: [saved.image],
-      }).catch(() => {});
+  async function handleAssetUpload(e) {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+    setUploadingAsset(true);
+    setUploadDone(false);
+    try {
+      const uploadedUrls = [];
+      for (const file of files) {
+        const res = await uploadAsset(file, productDraft.title || file.name);
+        const rawUrl = res?.url || (res?.permalink ? `/api/v1/apps/${import.meta.env.VITE_APP_ID}/assets/${res.permalink}` : '');
+        const finalUrl = resolveApiUrl(rawUrl);
+        if (finalUrl) uploadedUrls.push(finalUrl);
+      }
+      if (uploadedUrls.length > 0) {
+        setProductDraft((d) => {
+          const merged = [...(d.images || []), ...uploadedUrls].filter(Boolean);
+          return {
+            ...d,
+            images: merged,
+            image: merged[0] || d.image,
+          };
+        });
+        setUploadDone(true);
+        setTimeout(() => setUploadDone(false), 1800);
+        notify(`${formatNumber(uploadedUrls.length)} تصویر در استودیو جیرچین آپلود شد.`);
+      }
+    } catch (err) {
+      notify(err?.message || 'آپلود تصویر انجام نشد. لطفاً از فعال بودن نشست مدیریت مطمئن شوید.');
+    } finally {
+      setUploadingAsset(false);
+      if (e.target) e.target.value = '';
     }
-    setProductModalOpen(false);
-    notify(isEdit ? 'مشخصات محصول به‌روزرسانی شد.' : 'محصول جدید به ویترین روما افزوده شد.');
   }
 
-  function handleRemoveProduct(prod) {
+  async function handleSaveProduct(e) {
+    e.preventDefault();
+    if (!productDraft.title.trim() || savingProduct) return;
+    setSavingProduct(true);
+    const isEdit = Boolean(productDraft._id);
+    const matchedCat = categoriesList.find((c) => c.name === productDraft.category);
+    const cleanImages = (productDraft.images || []).filter(Boolean);
+    const serverPayload = {
+      ...(isEdit ? { _id: productDraft._id } : {}),
+      title: productDraft.title.trim(),
+      sku: productDraft.sku.trim(),
+      description: productDraft.description.trim(),
+      ...(matchedCat?._id ? { category: matchedCat._id } : { category: productDraft.category }),
+      price: Number(productDraft.price) || 0,
+      ...(productDraft.compareAtPrice
+        ? { compareAtPrice: Number(productDraft.compareAtPrice) }
+        : {}),
+      currency: productDraft.currency || 'IRR',
+      stock: Math.max(0, Number(productDraft.stock) || 0),
+      active: Boolean(productDraft.active),
+      isNew: Boolean(productDraft.isNew),
+      attributes: {
+        ...(productDraft.color ? { color: productDraft.color } : {}),
+        ...(productDraft.material ? { material: productDraft.material } : {}),
+      },
+      images: cleanImages.length > 0 ? cleanImages : [productDraft.image].filter(Boolean),
+      ...(Array.isArray(productDraft.variants) && productDraft.variants.length > 0
+        ? { variants: productDraft.variants }
+        : {}),
+    };
+
+    try {
+      await saveAdminProductApi(serverPayload);
+      await invalidateProducts();
+      setProductModalOpen(false);
+      notify(isEdit ? 'محصول در پایگاه‌داده به‌روزرسانی شد.' : 'محصول جدید در پایگاه‌داده ثبت شد.');
+    } catch (err) {
+      notify(err?.message || 'ذخیره محصول با خطا مواجه شد.');
+    } finally {
+      setSavingProduct(false);
+    }
+  }
+
+  async function handleRemoveProduct(prod) {
     const id = prod._id || prod.id;
-    deleteAdminProduct(id);
-    deletePluginRecord('ecommerce', 'product', id).catch(() => {});
-    notify(`«${prod.title}» از فهرست حذف شد.`);
+    try {
+      await deleteAdminProductApi(id);
+      await invalidateProducts();
+      notify(`«${prod.title}» از پایگاه‌داده حذف شد.`);
+    } catch (err) {
+      notify(err?.message || 'حذف محصول انجام نشد.');
+    }
+  }
+
+  async function handleAdjustProductStock(prod, delta) {
+    const id = prod._id || prod.id;
+    const nextStock = Math.max(0, Number(prod.stock || 0) + delta);
+    try {
+      await updatePluginRecord('ecommerce', 'product', id, { stock: nextStock });
+      await invalidateProducts();
+      notify(`موجودی «${prod.title}» به ${formatNumber(nextStock)} عدد تغییر یافت.`);
+    } catch (err) {
+      notify(err?.message || 'به‌روزرسانی موجودی انجام نشد.');
+    }
+  }
+
+  async function handleToggleProductActive(prod) {
+    const id = prod._id || prod.id;
+    const nextActive = prod.active === false;
+    try {
+      await updatePluginRecord('ecommerce', 'product', id, { active: nextActive });
+      await invalidateProducts();
+      notify('وضعیت نمایش محصول در پایگاه‌داده تغییر کرد.');
+    } catch (err) {
+      notify(err?.message || 'تغییر وضعیت محصول انجام نشد.');
+    }
   }
 
   const filteredProducts = useMemo(() => {
@@ -418,9 +779,9 @@ export default function Admin() {
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const enrichedCustomers = useMemo(() => {
     const q = globalQuery.trim().toLowerCase();
-    return users
+    return liveCustomers
       .map((u) => {
-        const custOrders = orders.filter(
+        const custOrders = liveOrders.filter(
           (o) => o.userId === u.id || (u.phone && o.customerPhone === u.phone),
         );
         const totalSpend = custOrders
@@ -441,7 +802,17 @@ export default function Admin() {
           String(u.phone || '').includes(q)
         );
       });
-  }, [users, orders, globalQuery]);
+  }, [liveCustomers, liveOrders, globalQuery]);
+
+  async function handleUpdateCustomer(id, patch, message) {
+    try {
+      await updatePluginRecord('ecommerce', 'customer', id, patch);
+      await invalidateCustomers();
+      if (message) notify(message);
+    } catch (err) {
+      notify(err?.message || 'به‌روزرسانی اطلاعات مشتری انجام نشد.');
+    }
+  }
 
   // Coupons & store settings state
   const [couponForm, setCouponForm] = useState({
@@ -451,20 +822,69 @@ export default function Admin() {
     value: '15',
     maxUses: '50',
   });
-  const [settingsForm, setSettingsForm] = useState(() => ({ ...storeSettings }));
-
-  function handleAddCoupon(e) {
-    e.preventDefault();
-    if (!couponForm.code.trim()) return;
-    saveAdminCoupon(couponForm);
-    setCouponForm({ code: '', title: '', type: 'percent', value: '15', maxUses: '50' });
-    notify('کد تخفیف جدید ثبت و فعال شد.');
+  const [settingsDraft, setSettingsDraft] = useState(null);
+  const settingsForm = useMemo(
+    () => settingsDraft ?? { ...storeSettings, ...(activeStoreSettingDoc || {}) },
+    [settingsDraft, storeSettings, activeStoreSettingDoc],
+  );
+  function setSettingsForm(updater) {
+    setSettingsDraft((prev) => {
+      const base = prev ?? { ...storeSettings, ...(activeStoreSettingDoc || {}) };
+      return typeof updater === 'function' ? updater(base) : updater;
+    });
   }
 
-  function handleSaveStoreSettings(e) {
+  async function handleAddCoupon(e) {
+    e.preventDefault();
+    if (!couponForm.code.trim()) return;
+    try {
+      await saveAdminCouponApi({
+        code: couponForm.code.trim().toUpperCase(),
+        title: couponForm.title.trim() || `تخفیف ${couponForm.code.trim().toUpperCase()}`,
+        type: couponForm.type,
+        value: Number(couponForm.value) || 0,
+        maxUses: Number(couponForm.maxUses) || 50,
+        active: true,
+      });
+      await invalidateCoupons();
+      setCouponForm({ code: '', title: '', type: 'percent', value: '15', maxUses: '50' });
+      notify('کد تخفیف جدید در پایگاه‌داده ثبت شد.');
+    } catch (err) {
+      notify(err?.message || 'ثبت کد تخفیف انجام نشد.');
+    }
+  }
+
+  async function handleToggleCoupon(cpn) {
+    try {
+      await toggleAdminCouponApi(cpn.id, !cpn.active);
+      await invalidateCoupons();
+      notify('وضعیت کد تخفیف به‌روزرسانی شد.');
+    } catch (err) {
+      notify(err?.message || 'تغییر وضعیت کد تخفیف انجام نشد.');
+    }
+  }
+
+  async function handleDeleteCoupon(id) {
+    try {
+      await deleteAdminCouponApi(id);
+      await invalidateCoupons();
+      notify('کد تخفیف حذف شد.');
+    } catch (err) {
+      notify(err?.message || 'حذف کد تخفیف انجام نشد.');
+    }
+  }
+
+  async function handleSaveStoreSettings(e) {
     e.preventDefault();
     updateStoreSettings(settingsForm);
-    notify('تنظیمات ویترین و درگاه‌های فروشگاه ذخیره شد.');
+    try {
+      const existingId = activeStoreSettingDoc?._id || activeStoreSettingDoc?.id;
+      await saveAdminStoreSettingsApi(existingId, settingsForm);
+      await invalidateStoreSettings();
+      notify('تنظیمات فروشگاه در پایگاه‌داده ذخیره شد.');
+    } catch (err) {
+      notify(err?.message || 'ذخیره تنظیمات در سرور انجام نشد.');
+    }
   }
 
   const sectionTitle =
@@ -521,9 +941,13 @@ export default function Admin() {
             const badge =
               sec.id === 'orders' && kpis.pendingCount > 0
                 ? kpis.pendingCount
-                : sec.id === 'products' && kpis.lowStockItems.length > 0
-                  ? kpis.lowStockItems.length
-                  : null;
+                : sec.id === 'products'
+                  ? kpis.totalProducts
+                  : sec.id === 'categories'
+                    ? kpis.totalCategories
+                    : sec.id === 'customers'
+                      ? kpis.totalCustomers
+                      : null;
 
             return (
               <button
@@ -561,32 +985,31 @@ export default function Admin() {
 
       {/* Bottom Admin Identity & Storefront Links */}
       <div className="space-y-3 border-t border-on-espresso/10 pt-5">
-        <div className="flex items-center justify-between rounded-2xl bg-on-espresso/6 p-3">
+        <div className="flex items-center justify-between gap-2 rounded-2xl bg-on-espresso/6 p-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-600/30 font-heading text-xs font-bold text-saffron">
-              {(currentUser?.name || 'ف').slice(0, 1)}
+              {(currentUser?.name || 'م').slice(0, 1)}
             </span>
             <div className="min-w-0">
               <p className="truncate font-heading text-xs font-bold text-on-espresso">
-                {isAdmin ? currentUser?.name : 'فرهاد ستوده'}
+                {currentUser?.name || 'مدیر فروشگاه'}
               </p>
-              <p className="text-[10px] text-on-espresso/55">
-                {isAdmin ? 'نشست مدیر ارشد فعال' : 'پیش‌نمایش مدیریتی'}
+              <p className="truncate text-[10px] text-on-espresso/55">
+                {isAdmin ? 'نشست مدیر فعال' : 'در حال احراز هویت'}
               </p>
             </div>
           </div>
-          {!isAdmin && (
-            <button
-              type="button"
-              onClick={() => {
-                signInDemo('admin');
-                notify('نشست مدیر ارشد فعال شد.');
-              }}
-              className="rounded-lg bg-saffron px-2 py-1 font-heading text-[10px] font-bold text-espresso cursor-pointer"
-            >
-              ورود مدیر
-            </button>
-          )}
+          <button
+            type="button"
+            disabled={loggingOut}
+            onClick={() => void handleAdminLogout()}
+            title="خروج از پنل مدیریت"
+            aria-label="خروج از پنل مدیریت"
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-on-espresso/20 bg-on-espresso/8 px-2.5 py-1.5 font-heading text-[10px] font-bold text-on-espresso/90 transition-colors hover:border-clay/60 hover:bg-clay/20 hover:text-cream disabled:opacity-60 cursor-pointer"
+          >
+            <LogOut size={12} />
+            <span>خروج</span>
+          </button>
         </div>
 
         <div className="grid grid-cols-2 gap-2 text-xs">
@@ -608,6 +1031,30 @@ export default function Admin() {
       </div>
     </div>
   );
+
+  if (authState.checking) {
+    return (
+      <div
+        dir="rtl"
+        className="flex min-h-screen flex-col items-center justify-center gap-3 bg-paper px-6 text-center text-ink"
+      >
+        <Loader2 size={28} className="animate-spin text-brand-600" />
+        <p className="font-heading text-sm font-bold text-ink">
+          در حال بررسی دسترسی پنل مدیریت…
+        </p>
+      </div>
+    );
+  }
+
+  if (!authState.authorized) {
+    const returnTo = `${location.pathname}${location.search || ''}`;
+    return (
+      <Navigate
+        to={`${ROUTES.adminLogin}?redirect=${encodeURIComponent(returnTo)}`}
+        replace
+      />
+    );
+  }
 
   return (
     <div className="flex min-h-screen bg-paper text-ink">
@@ -699,6 +1146,16 @@ export default function Admin() {
                 <span>مشاهده فروشگاه</span>
                 <ExternalLink size={13} />
               </Link>
+
+              <button
+                type="button"
+                disabled={loggingOut}
+                onClick={() => void handleAdminLogout()}
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-line bg-card px-3.5 py-2.5 font-heading text-xs font-bold text-muted transition-colors hover:border-clay hover:text-clay disabled:opacity-60 cursor-pointer shrink-0"
+              >
+                <LogOut size={14} />
+                <span className="hidden sm:inline">خروج</span>
+              </button>
             </div>
           </div>
         </header>
@@ -824,16 +1281,17 @@ export default function Admin() {
                     </span>
                   </div>
                   <strong className="mt-3 block font-heading text-xl sm:text-2xl font-bold text-ink">
-                    {formatNumber(kpis.activeProducts)} اثر
+                    {formatNumber(kpis.activeProducts)} / {formatNumber(kpis.totalProducts)} اثر
                   </strong>
                   <span
                     className={`mt-2 inline-block text-xs font-medium ${
                       kpis.lowStockItems.length > 0 ? 'text-clay' : 'text-moss-800'
                     }`}
                   >
+                    {formatNumber(kpis.totalCategories)} دسته‌بندی ·{' '}
                     {kpis.lowStockItems.length > 0
-                      ? `${formatNumber(kpis.lowStockItems.length)} مورد کم‌موجودی کارگاه`
-                      : 'موجودی تمام آثار کامل است'}
+                      ? `${formatNumber(kpis.lowStockItems.length)} مورد کم‌موجودی`
+                      : 'موجودی کامل'}
                   </span>
                 </div>
               </section>
@@ -918,29 +1376,33 @@ export default function Admin() {
                 <section className="flex flex-col justify-between rounded-3xl border border-line/70 bg-card p-5 sm:p-7 shadow-xs">
                   <div>
                     <h3 className="font-heading text-base sm:text-lg font-bold text-ink">
-                      سهم فروش دسته‌بندی‌های روما
+                      توزیع محصولات در دسته‌بندی‌ها
                     </h3>
                     <p className="mt-0.5 text-xs text-muted">
-                      محبوب‌ترین گروه‌های کالایی در ۳۰ روز گذشته
+                      {formatNumber(kpis.totalCategories)} دسته‌بندی و {formatNumber(kpis.totalProducts)} محصول ثبت‌شده در پایگاه‌داده
                     </p>
 
                     <div className="mt-6 space-y-5">
-                      {CATEGORY_BREAKDOWN.map((cat) => (
-                        <div key={cat.name}>
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-heading font-bold text-ink">{cat.name}</span>
-                            <span className="text-muted">
-                              {formatNumber(cat.share)}٪ · {formatMoney(cat.amount, 'IRT')}
-                            </span>
+                      {categoryBreakdown.length === 0 ? (
+                        <p className="text-xs text-muted">هنوز محصول یا دسته‌بندی ثبت نشده است.</p>
+                      ) : (
+                        categoryBreakdown.map((cat) => (
+                          <div key={cat.name}>
+                            <div className="flex items-center justify-between text-xs">
+                              <span className="font-heading font-bold text-ink">{cat.name}</span>
+                              <span className="text-muted">
+                                {formatNumber(cat.share)}٪ · {formatNumber(cat.count)} اثر
+                              </span>
+                            </div>
+                            <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-sand">
+                              <div
+                                className={`h-full rounded-full ${cat.bar}`}
+                                style={{ width: `${cat.share}%` }}
+                              />
+                            </div>
                           </div>
-                          <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-sand">
-                            <div
-                              className={`h-full rounded-full ${cat.bar}`}
-                              style={{ width: `${cat.share}%` }}
-                            />
-                          </div>
-                        </div>
-                      ))}
+                        ))
+                      )}
                     </div>
                   </div>
 
@@ -980,40 +1442,48 @@ export default function Admin() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-line/60">
-                        {orders.slice(0, 5).map((ord) => {
-                          const st = statusMeta(ord.status);
-                          return (
-                            <tr key={ord.id} className="hover:bg-paper/60 transition-colors">
-                              <td className="py-3.5 font-heading font-bold text-ink" dir="ltr">
-                                {ord.id}
-                              </td>
-                              <td className="py-3.5">
-                                <span className="font-medium text-ink">{ord.customerName}</span>
-                                <span className="ms-1.5 text-[11px] text-muted">({ord.city})</span>
-                              </td>
-                              <td className="py-3.5 font-heading font-bold text-ink">
-                                {formatMoney(ord.total, ord.currency)}
-                              </td>
-                              <td className="py-3.5">
-                                <span
-                                  className={`inline-block rounded-full border px-2.5 py-0.5 font-heading text-[11px] font-bold ${st.badge}`}
-                                >
-                                  {st.label}
-                                </span>
-                              </td>
-                              <td className="py-3.5 text-end">
-                                <button
-                                  type="button"
-                                  onClick={() => openOrderInspector(ord)}
-                                  className="inline-flex items-center gap-1 rounded-xl border border-line bg-paper px-3 py-1.5 font-heading text-xs font-bold text-ink hover:border-brand-600 cursor-pointer"
-                                >
-                                  <Eye size={13} />
-                                  <span>بررسی</span>
-                                </button>
-                              </td>
-                            </tr>
-                          );
-                        })}
+                        {liveOrders.length === 0 ? (
+                          <tr>
+                            <td colSpan={5} className="py-8 text-center text-xs text-muted">
+                              هنوز سفارشی در پایگاه‌داده ثبت نشده است.
+                            </td>
+                          </tr>
+                        ) : (
+                          liveOrders.slice(0, 5).map((ord) => {
+                            const st = statusMeta(ord.status);
+                            return (
+                              <tr key={ord.id} className="hover:bg-paper/60 transition-colors">
+                                <td className="py-3.5 font-heading font-bold text-ink" dir="ltr">
+                                  {ord.orderNumber || ord.id}
+                                </td>
+                                <td className="py-3.5">
+                                  <span className="font-medium text-ink">{ord.customerName}</span>
+                                  <span className="ms-1.5 text-[11px] text-muted">({ord.city})</span>
+                                </td>
+                                <td className="py-3.5 font-heading font-bold text-ink">
+                                  {formatMoney(ord.total, ord.currency)}
+                                </td>
+                                <td className="py-3.5">
+                                  <span
+                                    className={`inline-block rounded-full border px-2.5 py-0.5 font-heading text-[11px] font-bold ${st.badge}`}
+                                  >
+                                    {st.label}
+                                  </span>
+                                </td>
+                                <td className="py-3.5 text-end">
+                                  <button
+                                    type="button"
+                                    onClick={() => openOrderInspector(ord)}
+                                    className="inline-flex items-center gap-1 rounded-xl border border-line bg-paper px-3 py-1.5 font-heading text-xs font-bold text-ink hover:border-brand-600 cursor-pointer"
+                                  >
+                                    <Eye size={13} />
+                                    <span>بررسی</span>
+                                  </button>
+                                </td>
+                              </tr>
+                            );
+                          })
+                        )}
                       </tbody>
                     </table>
                   </div>
@@ -1066,10 +1536,7 @@ export default function Admin() {
 
                             <button
                               type="button"
-                              onClick={() => {
-                                adjustProductStock(id, 5);
-                                notify(`موجودی «${item.title}» ۵ عدد افزایش یافت.`);
-                              }}
+                              onClick={() => void handleAdjustProductStock(item, 5)}
                               className="shrink-0 rounded-xl bg-espresso px-3 py-2 font-heading text-[11px] font-bold text-cream transition-colors hover:bg-brand-600 active:scale-95 cursor-pointer"
                             >
                               +۵ شارژ
@@ -1112,7 +1579,7 @@ export default function Admin() {
                 </div>
 
                 <span className="text-xs font-heading text-muted px-2">
-                  نمایش {formatNumber(filteredOrders.length)} از {formatNumber(orders.length)} سفارش
+                  نمایش {formatNumber(filteredOrders.length)} از {formatNumber(kpis.totalOrders)} سفارش
                 </span>
               </div>
 
@@ -1156,12 +1623,15 @@ export default function Admin() {
                           </td>
                           <td className="py-4 px-2">
                             <select
-                              aria-label={`تغییر وضعیت سفارش ${ord.id}`}
+                              aria-label={`تغییر وضعیت سفارش ${ord.orderNumber || ord.id}`}
                               value={ord.status}
                               onChange={(e) => {
                                 const nextStatus = e.target.value;
-                                updateAdminOrder(ord.id, { status: nextStatus });
-                                notify(`وضعیت سفارش ${ord.id} به‌روزرسانی شد.`);
+                                void handleOrderUpdate(
+                                  ord.id,
+                                  { status: nextStatus },
+                                  `وضعیت سفارش ${ord.orderNumber || ord.id} به‌روزرسانی شد.`,
+                                );
                               }}
                               className={`rounded-full border px-3 py-1 font-heading text-xs font-bold cursor-pointer ${st.badge}`}
                             >
@@ -1226,12 +1696,15 @@ export default function Admin() {
                     className="rounded-xl border border-line bg-card px-3 py-2 font-heading text-xs font-bold text-ink"
                   >
                     <option value="all">همه دسته‌بندی‌ها</option>
-                    {PRODUCT_CATEGORIES.map((c) => (
+                    {categoryFilterOptions.map((c) => (
                       <option key={c} value={c}>
                         {c}
                       </option>
                     ))}
                   </select>
+                  <span className="text-xs font-heading text-muted px-2">
+                    {formatNumber(filteredProducts.length)} از {formatNumber(kpis.totalProducts)} محصول
+                  </span>
                 </div>
 
                 <button
@@ -1334,7 +1807,7 @@ export default function Admin() {
                             <button
                               type="button"
                               aria-label="کاهش موجودی"
-                              onClick={() => adjustProductStock(id, -1)}
+                              onClick={() => void handleAdjustProductStock(prod, -1)}
                               className="grid size-7 place-items-center rounded-lg text-muted hover:bg-card hover:text-ink cursor-pointer"
                             >
                               <Minus size={13} />
@@ -1345,7 +1818,7 @@ export default function Admin() {
                             <button
                               type="button"
                               aria-label="افزایش موجودی"
-                              onClick={() => adjustProductStock(id, 1)}
+                              onClick={() => void handleAdjustProductStock(prod, 1)}
                               className="grid size-7 place-items-center rounded-lg text-muted hover:bg-card hover:text-ink cursor-pointer"
                             >
                               <Plus size={13} />
@@ -1358,10 +1831,7 @@ export default function Admin() {
                           <span className="text-xs text-muted">نمایش:</span>
                           <AdminSwitch
                             checked={prod.active !== false}
-                            onChange={() => {
-                              toggleProductActive(id);
-                              notify('وضعیت نمایش محصول تغییر کرد.');
-                            }}
+                            onChange={() => void handleToggleProductActive(prod)}
                             label={`نمایش ${prod.title} در فروشگاه`}
                           />
                         </div>
@@ -1402,14 +1872,14 @@ export default function Admin() {
                 <div className="rounded-3xl border border-line/70 bg-card p-5">
                   <span className="text-xs text-muted">کل اعضای ثبت‌نام‌شده</span>
                   <strong className="mt-2 block font-heading text-2xl font-bold text-ink">
-                    {formatNumber(users.length)} عضو
+                    {formatNumber(kpis.totalCustomers)} عضو
                   </strong>
                 </div>
                 <div className="rounded-3xl border border-line/70 bg-card p-5">
                   <span className="text-xs text-muted">اعضای سطح طلایی و مسی</span>
                   <strong className="mt-2 block font-heading text-2xl font-bold text-brand-700">
                     {formatNumber(
-                      users.filter((u) => u.tier === 'طلایی' || u.tier === 'مسی').length,
+                      liveCustomers.filter((u) => u.tier === 'طلایی' || u.tier === 'مسی').length,
                     )}{' '}
                     نفر
                   </strong>
@@ -1417,7 +1887,7 @@ export default function Admin() {
                 <div className="rounded-3xl border border-line/70 bg-card p-5">
                   <span className="text-xs text-muted">مشترکین خبرنامه فصل</span>
                   <strong className="mt-2 block font-heading text-2xl font-bold text-moss-800">
-                    {formatNumber(users.filter((u) => u.newsletter).length)} نفر
+                    {formatNumber(liveCustomers.filter((u) => u.newsletter).length)} نفر
                   </strong>
                 </div>
               </div>
@@ -1586,15 +2056,12 @@ export default function Admin() {
                       <div className="flex items-center gap-2">
                         <AdminSwitch
                           checked={cpn.active}
-                          onChange={() => toggleAdminCoupon(cpn.id)}
+                          onChange={() => void handleToggleCoupon(cpn)}
                           label={`فعال‌سازی کد ${cpn.code}`}
                         />
                         <button
                           type="button"
-                          onClick={() => {
-                            deleteAdminCoupon(cpn.id);
-                            notify('کد تخفیف حذف شد.');
-                          }}
+                          onClick={() => void handleDeleteCoupon(cpn.id)}
                           aria-label={`حذف کد ${cpn.code}`}
                           className="grid size-8 place-items-center rounded-xl text-muted hover:bg-clay-mist hover:text-state-error-ink cursor-pointer"
                         >
@@ -1732,6 +2199,14 @@ export default function Admin() {
               </form>
             </motion.div>
           )}
+
+          {activeSection === 'categories' && (
+            <CategoriesSection notify={notify} />
+          )}
+
+          {activeSection === 'sections' && (
+            <HomeSectionsManager notify={notify} />
+          )}
         </div>
       </div>
 
@@ -1818,12 +2293,14 @@ export default function Admin() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  updateAdminOrder(selectedOrder.id, {
-                    trackingNumber: trackingDraft.trim(),
-                    eta: etaDraft.trim(),
-                  });
-                  setSelectedOrderId(null);
-                  notify('کد رهگیری و وضعیت مرسوله ذخیره شد.');
+                  void handleOrderUpdate(
+                    selectedOrder.id,
+                    {
+                      trackingNumber: trackingDraft.trim(),
+                      eta: etaDraft.trim(),
+                    },
+                    'کد رهگیری و وضعیت مرسوله ذخیره شد.',
+                  ).then(() => setSelectedOrderId(null));
                 }}
                 className="space-y-4 border-t border-line pt-4"
               >
@@ -1833,7 +2310,7 @@ export default function Admin() {
                     <select
                       value={selectedOrder.status}
                       onChange={(e) =>
-                        updateAdminOrder(selectedOrder.id, { status: e.target.value })
+                        void handleOrderUpdate(selectedOrder.id, { status: e.target.value })
                       }
                       className="w-full rounded-2xl border border-line bg-paper px-3.5 py-2.5 text-xs font-heading font-bold text-ink"
                     >
@@ -1966,11 +2443,14 @@ export default function Admin() {
                         }
                         className="w-full rounded-2xl border border-line bg-paper/60 px-3 py-2.5 text-xs font-medium text-ink"
                       >
-                        {PRODUCT_CATEGORIES.map((c) => (
+                        {categoryFilterOptions.map((c) => (
                           <option key={c} value={c}>
                             {c}
                           </option>
                         ))}
+                        {productDraft.category && !categoryFilterOptions.includes(productDraft.category) && (
+                          <option value={productDraft.category}>{productDraft.category}</option>
+                        )}
                       </select>
                     </label>
 
@@ -2158,17 +2638,51 @@ export default function Admin() {
                     )}
                   </div>
 
-                  <div>
-                    <span className="mb-1.5 block text-xs font-medium text-ink">
-                      تصویر استودیویی (انتخاب سریع یا نشانی تصویر)
-                    </span>
-                    <div className="mb-2 flex flex-wrap gap-1.5">
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-ink">
+                        تصاویر محصول (آپلود به استودیو جیرچین یا نشانی تصویر)
+                      </span>
+                      <div>
+                        <input
+                          ref={fileInputRef}
+                          type="file"
+                          accept="image/*"
+                          multiple
+                          onChange={handleAssetUpload}
+                          className="hidden"
+                        />
+                        <UploadProgressButton
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => fileInputRef.current?.click()}
+                          pending={uploadingAsset}
+                          progress={uploadingAsset ? 70 : null}
+                          complete={uploadDone}
+                          idleLabel="آپلود تصویر"
+                          idleIcon={<Upload size={13} />}
+                          uploadLabel="در حال آپلود…"
+                          completeLabel="آپلود شد"
+                          locale="fa-IR"
+                          className="h-8 rounded-xl text-[11px]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
                       {STUDIO_MEDIA_PRESETS.map((preset) => (
                         <button
                           key={preset.id}
                           type="button"
                           onClick={() =>
-                            setProductDraft((d) => ({ ...d, image: preset.url }))
+                            setProductDraft((d) => ({
+                              ...d,
+                              image: preset.url,
+                              images: d.images?.includes(preset.url)
+                                ? d.images
+                                : [preset.url, ...(d.images || []).slice(1)],
+                            }))
                           }
                           className={`rounded-xl border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
                             productDraft.image === preset.url
@@ -2180,13 +2694,46 @@ export default function Admin() {
                         </button>
                       ))}
                     </div>
+
+                    {(productDraft.images || []).length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {productDraft.images.map((imgUrl, idx) => (
+                          <div key={imgUrl + idx} className="relative size-14 rounded-xl overflow-hidden border border-line bg-sand group">
+                            <img src={imgUrl} alt="" className="h-full w-full object-cover" />
+                            <button
+                              type="button"
+                              aria-label="حذف تصویر"
+                              onClick={() =>
+                                setProductDraft((d) => {
+                                  const next = (d.images || []).filter((_, i) => i !== idx);
+                                  return {
+                                    ...d,
+                                    images: next,
+                                    image: next[0] || '',
+                                  };
+                                })
+                              }
+                              className="absolute top-0.5 end-0.5 size-5 rounded-full bg-espresso/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                            >
+                              <X size={10} />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
                     <input
                       type="url"
                       dir="ltr"
                       value={productDraft.image}
-                      onChange={(e) =>
-                        setProductDraft((d) => ({ ...d, image: e.target.value }))
-                      }
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setProductDraft((d) => ({
+                          ...d,
+                          image: val,
+                          images: [val, ...(d.images || []).slice(1)].filter(Boolean),
+                        }));
+                      }}
                       className="w-full rounded-2xl border border-line bg-paper/60 px-3 py-2 text-left text-xs text-ink"
                     />
                   </div>
@@ -2313,9 +2860,12 @@ export default function Admin() {
                   value={selectedCustomer.tier || 'نقره‌ای'}
                   onChange={(e) => {
                     const tier = e.target.value;
-                    updateAdminCustomer(selectedCustomer.id, { tier });
                     setSelectedCustomer((c) => ({ ...c, tier }));
-                    notify('سطح عضویت مشتری به‌روزرسانی شد.');
+                    void handleUpdateCustomer(
+                      selectedCustomer.id,
+                      { tier },
+                      'سطح عضویت مشتری به‌روزرسانی شد.',
+                    );
                   }}
                   className="w-full rounded-2xl border border-line bg-paper px-3.5 py-2.5 text-xs font-heading font-bold text-ink"
                 >
@@ -2335,7 +2885,6 @@ export default function Admin() {
                   value={selectedCustomer.adminNote || ''}
                   onChange={(e) => {
                     const adminNote = e.target.value;
-                    updateAdminCustomer(selectedCustomer.id, { adminNote });
                     setSelectedCustomer((c) => ({ ...c, adminNote }));
                   }}
                   placeholder="توضیحات اختصاصی مشتری برای تیم بسته‌بندی…"
@@ -2346,7 +2895,12 @@ export default function Admin() {
               <div className="flex justify-end pt-2">
                 <button
                   type="button"
-                  onClick={() => setSelectedCustomer(null)}
+                  onClick={() => {
+                    void handleUpdateCustomer(selectedCustomer.id, {
+                      adminNote: selectedCustomer.adminNote || '',
+                    });
+                    setSelectedCustomer(null);
+                  }}
                   className="btn-primary rounded-2xl px-6 py-2.5 font-heading text-xs font-bold"
                 >
                   تأیید و بستن
