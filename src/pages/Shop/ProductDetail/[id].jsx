@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { AnimatePresence, motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import {
   ChevronLeft,
@@ -136,6 +136,8 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
     mass: 0.4,
   });
 
+  const shouldReduceMotion = useReducedMotion();
+
   if (!images.length) {
     return (
       <div className="flex aspect-4/5 w-full items-center justify-center rounded-2xl border border-line bg-sand/50">
@@ -149,11 +151,12 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
 
   return (
     <>
-      <div
+      <motion.div
         ref={imageBlockRef}
-        className="flex flex-col gap-4 w-full"
+        style={{ y: shouldReduceMotion ? 0 : smoothY }}
+        className="flex flex-col gap-4 w-full will-change-transform"
       >
-        <div
+        <motion.div
           role="button"
           tabIndex={0}
           onClick={() => setIsModalOpen(true)}
@@ -164,6 +167,17 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
             }
           }}
           aria-label={`بزرگ‌نمایی تصویر ${title}`}
+          initial={
+            shouldReduceMotion
+              ? { opacity: 0 }
+              : { opacity: 0, clipPath: 'inset(4% 2% 4% 2% round 24px)' }
+          }
+          animate={
+            shouldReduceMotion
+              ? { opacity: 1 }
+              : { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 24px)' }
+          }
+          transition={{ duration: shouldReduceMotion ? 0.2 : 0.7, ease: EASE }}
           className="group relative aspect-square w-full overflow-hidden rounded-3xl border border-line bg-sand cursor-zoom-in focus-visible:outline-2 focus-visible:outline-copper"
         >
           <AnimatePresence mode="wait">
@@ -171,11 +185,11 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
               key={currentSrc}
               src={currentSrc}
               alt={title ? `${title} — تصویر ${safeIndex + 1}` : ''}
-              initial={{ opacity: 0, scale: 1.02 }}
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.03 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.26, ease: [0.2, 0, 0, 1] }}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105"
+              transition={{ duration: shouldReduceMotion ? 0.15 : 0.32, ease: EASE }}
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
             />
           </AnimatePresence>
 
@@ -223,7 +237,7 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
               </button>
             </>
           )}
-        </div>
+        </motion.div>
 
         {images.length > 1 && (
           <div
@@ -241,9 +255,9 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
                   onClick={() => setActive(i)}
                   aria-label={`نمایش تصویر ${i + 1} از ${title}`}
                   aria-selected={isSelected}
-                  className={`relative aspect-square overflow-hidden rounded-2xl bg-sand transition-[border-color,opacity,transform] duration-150 active:scale-95 ${
+                  className={`relative aspect-square overflow-hidden rounded-2xl bg-sand transition-[opacity,transform] duration-150 active:scale-95 ${
                     isSelected
-                      ? 'border-2 border-copper opacity-100'
+                      ? 'opacity-100'
                       : 'border border-line opacity-80 hover:opacity-100 hover:border-espresso'
                   }`}
                 >
@@ -253,12 +267,19 @@ function Gallery({ images = [], title = '', badges = [], containerRef }) {
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
+                  {isSelected && (
+                    <motion.span
+                      layoutId="gallery-thumb-ring"
+                      transition={{ duration: shouldReduceMotion ? 0.1 : 0.25, ease: EASE }}
+                      className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-copper"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
         )}
-      </div>
+      </motion.div>
 
       <AnimatePresence>
         {isModalOpen && (
@@ -827,9 +848,18 @@ function LoadedProduct({ product }) {
                 <div>
                   <span className="block text-[11px] text-muted mb-1">قیمت مصرف‌کننده</span>
                   <div className="flex flex-wrap items-baseline gap-3">
-                    <span className="font-heading text-2xl sm:text-3xl font-black text-ink">
-                      {formatPrice({ ...priceable, currency: activeCurrency })}
-                    </span>
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={String(priceable.price ?? priceable.amount ?? '')}
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.18, ease: EASE }}
+                        className="font-heading text-2xl sm:text-3xl font-black text-ink inline-block tabular-nums"
+                      >
+                        {formatPrice({ ...priceable, currency: activeCurrency })}
+                      </motion.span>
+                    </AnimatePresence>
                     {hasComparePrice && (
                       <span className="text-sm sm:text-base text-muted line-through font-display">
                         {formatMoney(comparePrice, activeCurrency)}
@@ -973,8 +1003,19 @@ function LoadedProduct({ product }) {
                 >
                   <Plus size={15} />
                 </button>
-                <span className="min-w-10 text-center font-heading font-semibold text-sm tabular-nums text-espresso">
-                  {formatNumber(qty)}
+                <span className="min-w-10 text-center font-heading font-semibold text-sm tabular-nums text-espresso overflow-hidden inline-flex justify-center">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                      key={qty}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.14, ease: EASE }}
+                      className="inline-block"
+                    >
+                      {formatNumber(qty)}
+                    </motion.span>
+                  </AnimatePresence>
                 </span>
                 <button
                   type="button"
@@ -1113,7 +1154,15 @@ function LoadedProduct({ product }) {
 
           {/* Tab Panels */}
           <div className="p-6 sm:p-8 md:p-10">
-            {activeTab === 'intro' && (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: EASE }}
+              >
+                {activeTab === 'intro' && (
               <div className="grid gap-8 lg:grid-cols-3">
                 <div className="lg:col-span-2 space-y-5">
                   <h2 className="font-heading text-lg sm:text-xl font-bold text-ink">
@@ -1267,12 +1316,14 @@ function LoadedProduct({ product }) {
                 ))}
               </div>
             )}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>
 
       {/* Editorial consultation card */}
-      <div className="mx-auto mt-14 rounded-3xl bg-copper p-7 lg:p-8 text-on-copper flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <Reveal className="mx-auto mt-14 rounded-3xl bg-copper p-7 lg:p-8 text-on-copper flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="flex items-center gap-4 text-start">
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-on-copper/15 text-on-copper">
             <MessageCircleQuestion size={24} />
@@ -1295,7 +1346,7 @@ function LoadedProduct({ product }) {
         >
           مشاهده سایر محصولات
         </Link>
-      </div>
+      </Reveal>
 
       {/* Related products showcase */}
       {relatedProducts.length > 0 && (

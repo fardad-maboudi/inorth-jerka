@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useCallback, Fragment } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import {
   SlidersHorizontal,
@@ -28,6 +28,7 @@ import {
 } from '@/api/plugins/ecommerce';
 import ProductCard from '@/components/ProductCard';
 import Pagination from '@/components/Pagination';
+import Reveal from '@/components/Reveal';
 import { formatNumber } from '@/lib/money';
 import { EASE } from '@/lib/motion';
 import { ROUTES } from '@/lib/routes';
@@ -90,6 +91,7 @@ const CATEGORY_IMAGES = {
  * - Progress bar and full keyboard/touch accessibility
  */
 export default function ProductList() {
+  const shouldReduceMotion = useReducedMotion();
   const [params, setParams] = useSearchParams();
 
   // Read URL parameters
@@ -340,9 +342,28 @@ export default function ProductList() {
           <div className="pointer-events-none absolute -bottom-20 right-10 h-64 w-64 rounded-full bg-saffron/15 blur-3xl" />
 
           <div className="relative z-10 grid gap-8 md:grid-cols-[1.25fr_1fr] md:items-center">
-            <div>
+            <motion.div
+              initial="hidden"
+              animate="show"
+              variants={{
+                hidden: {},
+                show: {
+                  transition: {
+                    staggerChildren: shouldReduceMotion ? 0.02 : 0.06,
+                    delayChildren: 0.03,
+                  },
+                },
+              }}
+            >
               {/* Breadcrumbs inside hero */}
-              <nav aria-label="مسیر راهنما" className="flex items-center gap-1.5 text-xs text-on-moss-band/75">
+              <motion.nav
+                variants={{
+                  hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
+                }}
+                aria-label="مسیر راهنما"
+                className="flex items-center gap-1.5 text-xs text-on-moss-band/75"
+              >
                 <Link to={ROUTES.home} className="transition-colors hover:text-saffron">
                   خانه
                 </Link>
@@ -356,26 +377,56 @@ export default function ProductList() {
                     <span className="text-saffron font-semibold">{activeCategory.title}</span>
                   </>
                 )}
-              </nav>
+              </motion.nav>
 
               {/* Eyebrow */}
-              <p className="mt-5 text-xs font-semibold text-saffron">
+              <motion.p
+                variants={{
+                  hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
+                }}
+                className="mt-5 text-xs font-semibold text-saffron"
+              >
                 مجموعه‌ی پاییز و زمستان ۱۴۰۵
-              </p>
+              </motion.p>
 
-              {/* Title */}
-              <h1 className="mt-2.5 font-heading text-[32px] font-extrabold leading-[42px] lg:text-[44px] lg:leading-[56px] text-on-moss-band text-balance">
-                {activeCategory ? activeCategory.title : 'همه محصولات'}
+              {/* Title with masked line reveal */}
+              <h1 className="mt-2.5 font-heading text-[32px] font-extrabold leading-[42px] lg:text-[44px] lg:leading-[56px] text-on-moss-band text-balance overflow-hidden py-0.5">
+                <motion.span
+                  variants={{
+                    hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: '100%' },
+                    show: {
+                      opacity: 1,
+                      y: '0%',
+                      transition: { duration: shouldReduceMotion ? 0.25 : 0.65, ease: EASE },
+                    },
+                  }}
+                  className="block"
+                >
+                  {activeCategory ? activeCategory.title : 'همه محصولات'}
+                </motion.span>
               </h1>
 
               {/* Narrative description */}
-              <p className="mt-4 max-w-xl text-sm sm:text-base leading-7 text-on-moss-band/85">
+              <motion.p
+                variants={{
+                  hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
+                }}
+                className="mt-4 max-w-xl text-sm sm:text-base leading-7 text-on-moss-band/85"
+              >
                 اشیایی دست‌ساز از چوب، کتان و سفال؛ آراسته با رنگ‌های خاک، مس و زعفران برای خانه‌ای که
                 گرم، آرام و ماندگار است.
-              </p>
+              </motion.p>
 
               {/* Stat badges */}
-              <dl className="mt-7 flex flex-wrap gap-3">
+              <motion.dl
+                variants={{
+                  hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
+                }}
+                className="mt-7 flex flex-wrap gap-3"
+              >
                 <div className="rounded-2xl bg-on-moss-band/10 px-4 py-2.5 backdrop-blur-md border border-on-moss-band/15 flex items-center gap-2.5">
                   <dt className="font-heading text-lg font-bold text-saffron tabular-nums">{formatNumber(totalProductsCount)}</dt>
                   <dd className="text-[11px] font-medium text-on-moss-band/85">کالای منتخب</dd>
@@ -388,31 +439,69 @@ export default function ProductList() {
                   <dt className="font-heading text-lg font-bold text-saffron tabular-nums">۱۰۰٪</dt>
                   <dd className="text-[11px] font-medium text-on-moss-band/85">ضمانت اصالت و سلامت</dd>
                 </div>
-              </dl>
-            </div>
+              </motion.dl>
+            </motion.div>
 
-            {/* Desktop visual showcase */}
+            {/* Desktop visual showcase with aperture reveal */}
             <div className="relative hidden md:block">
-              <div className="relative aspect-5/4 w-full overflow-hidden rounded-2xl border border-cream/20 shadow-2xl">
-                <img
+              <motion.div
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, clipPath: 'inset(5% 3% 5% 3% round 16px)' }
+                }
+                animate={
+                  shouldReduceMotion
+                    ? { opacity: 1 }
+                    : { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 16px)' }
+                }
+                transition={{
+                  duration: shouldReduceMotion ? 0.25 : 0.75,
+                  delay: shouldReduceMotion ? 0 : 0.1,
+                  ease: EASE,
+                }}
+                className="relative aspect-5/4 w-full overflow-hidden rounded-2xl border border-cream/20 shadow-2xl"
+              >
+                <motion.img
                   src="https://api.joorchin.ai/assets/227b3b1d-7a78-4f23-94c9-cd8ce5f36d68"
                   alt="فضای نشیمن پاییزی با محصولات دست‌ساز روما"
-                  className="h-full w-full object-cover"
+                  initial={shouldReduceMotion ? false : { scale: 1.05 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 0.95, delay: 0.1, ease: EASE }}
+                  className="h-full w-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-moss-950/60 via-transparent to-transparent" />
-              </div>
+              </motion.div>
 
               {/* Floating saffron callout badge */}
-              <div className="absolute -bottom-4 start-6 -rotate-2 rounded-xl bg-saffron px-4 py-2.5 text-espresso shadow-xl">
+              <motion.div
+                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0.2 : 0.45,
+                  delay: shouldReduceMotion ? 0 : 0.28,
+                  ease: EASE,
+                }}
+                className="absolute -bottom-4 start-6 -rotate-2 rounded-xl bg-saffron px-4 py-2.5 text-espresso shadow-xl"
+              >
                 <p className="text-[10px] font-semibold">انتخاب فصل</p>
                 <p className="font-heading text-sm font-bold">دست‌سازهای ماندگار</p>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
 
         {/* 2. Overlapping Category Tiles Straddling Hero Boundary */}
-        <div className="relative z-10 -mt-8 sm:-mt-10 px-2 sm:px-6">
+        <motion.div
+          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: shouldReduceMotion ? 0.2 : 0.45,
+            delay: shouldReduceMotion ? 0 : 0.12,
+            ease: EASE,
+          }}
+          className="relative z-10 -mt-8 sm:-mt-10 px-2 sm:px-6"
+        >
           <div className="mx-auto flex flex-nowrap sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 overflow-x-auto no-scrollbar pb-2">
             {/* "All" Tile */}
             <button
@@ -482,7 +571,7 @@ export default function ProductList() {
               );
             })}
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* 3. Sticky Translucent Toolbar */}
@@ -568,18 +657,25 @@ export default function ProductList() {
                     role="radio"
                     aria-checked={active}
                     onClick={() => updateParams((next) => next.set('sort', s.value))}
-                    className={`group relative flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-98 ${
+                    className={`group relative flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-98 ${
                       active
-                        ? 'bg-espresso text-cream shadow-sm'
+                        ? 'text-cream'
                         : 'text-muted hover:text-ink hover:bg-sand/80'
                     }`}
                   >
+                    {active && (
+                      <motion.span
+                        layoutId="catalog-sort-pill"
+                        transition={{ duration: shouldReduceMotion ? 0.1 : 0.25, ease: EASE }}
+                        className="absolute inset-0 rounded-full bg-espresso shadow-sm"
+                      />
+                    )}
                     <Icon
                       size={12}
-                      className={active ? 'text-saffron' : 'text-muted group-hover:text-ink'}
+                      className={`relative z-10 ${active ? 'text-saffron' : 'text-muted group-hover:text-ink'}`}
                       aria-hidden="true"
                     />
-                    <span>{s.label}</span>
+                    <span className="relative z-10">{s.label}</span>
                   </button>
                 );
               })}
@@ -590,8 +686,15 @@ export default function ProductList() {
 
       <div className="container-max pt-6">
         {/* 4. Active Filter Chips Row */}
-        {hasFilters && (
-          <div className="mb-6 flex flex-wrap items-center gap-2">
+        <AnimatePresence>
+          {hasFilters && (
+            <motion.div
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: EASE }}
+              className="mb-6 flex flex-wrap items-center gap-2"
+            >
             <span className="text-xs text-muted me-1">فیلترهای فعال:</span>
 
             {q && (
@@ -695,8 +798,9 @@ export default function ProductList() {
               <RotateCcw size={12} />
               <span>پاک کردن همه</span>
             </button>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
 
         {/* 5. Main Catalog Layout: Layered Sand Sidebar + Products Grid */}
         <div id="catalog-results" className="grid gap-8 lg:grid-cols-[290px_1fr] items-start">
@@ -745,7 +849,7 @@ export default function ProductList() {
                     }`}
                   >
                     <span
-                      className={`pointer-events-none inline-block size-5 transform rounded-full bg-card shadow-sm transition-all duration-200 ease-in-out ${
+                      className={`pointer-events-none inline-block size-5 transform rounded-full bg-card shadow-sm transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         inStock ? '-translate-x-5' : 'translate-x-0'
                       }`}
                     />
@@ -969,12 +1073,17 @@ export default function ProductList() {
                 )}
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <motion.div
+                key={`${categoryId}-${sort}-${page}-${inStock}-${q}`}
+                initial="hidden"
+                animate="show"
+                className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3"
+              >
                 {products.map((product, i) => (
                   <Fragment key={product._id || product.id || i}>
                     {/* Editorial Break Banner after 6 products (Page 1) */}
                     {i === 6 && page === 1 && (
-                      <div className="bg-espresso col-span-full my-2 overflow-hidden rounded-3xl p-6 lg:p-8 text-on-espresso">
+                      <Reveal className="bg-espresso col-span-full my-2 overflow-hidden rounded-3xl p-6 lg:p-8 text-on-espresso">
                         <div className="grid items-center gap-6 md:grid-cols-12">
                           <div className="md:col-span-7">
                             <span className="text-xs font-semibold text-saffron">
@@ -989,10 +1098,13 @@ export default function ProductList() {
                             </p>
                             <Link
                               to={ROUTES.shop}
-                              className="mt-5 inline-flex items-center gap-2 rounded-full bg-saffron px-5 py-2.5 text-xs font-semibold text-on-saffron transition-colors duration-150 hover:bg-card active:scale-95"
+                              className="group mt-5 inline-flex items-center gap-2 rounded-full bg-saffron px-5 py-2.5 text-xs font-semibold text-on-saffron transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-card active:scale-95"
                             >
                               <span>دیدن منتخبان فصل</span>
-                              <ArrowLeft size={14} />
+                              <ArrowLeft
+                                size={14}
+                                className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                              />
                             </Link>
                           </div>
                           <div className="md:col-span-5 relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-moss-band">
@@ -1003,12 +1115,12 @@ export default function ProductList() {
                             />
                           </div>
                         </div>
-                      </div>
+                      </Reveal>
                     )}
 
                     {/* Design Tip Card after 10 products */}
                     {i === 10 && page === 1 && (
-                      <div className="col-span-full sm:col-span-2 rounded-2xl bg-saffron-mist text-on-saffron-mist p-7 border border-line flex flex-col justify-between">
+                      <Reveal className="col-span-full sm:col-span-2 rounded-2xl bg-saffron-mist text-on-saffron-mist p-7 border border-line flex flex-col justify-between">
                         <div>
                           <Quote size={28} className="fill-saffron text-saffron" />
                           <p className="mt-2 text-xs font-bold text-brand-900">نکته‌ی چیدمان روما</p>
@@ -1028,13 +1140,13 @@ export default function ProductList() {
                             <p className="text-[11px] text-muted">طراح داخلی و مشاور دکوراسیون روما</p>
                           </div>
                         </div>
-                      </div>
+                      </Reveal>
                     )}
 
                     <ProductCard product={product} index={i} priority={i < 4} />
                   </Fragment>
                 ))}
-              </div>
+              </motion.div>
             )}
 
             {/* 6. Catalog Progress Bar & Pagination */}
@@ -1046,9 +1158,14 @@ export default function ProductList() {
                     <strong className="text-ink font-display">{formatNumber(totalProductsCount)}</strong> کالا
                   </p>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-sand-deep">
-                    <div
-                      className="bg-brand-600 h-full rounded-full transition-all duration-500 ease-out"
-                      style={{ width: `${Math.min(100, (displayedCount / totalProductsCount) * 100)}%` }}
+                    <motion.div
+                      initial={{ scaleX: 0 }}
+                      whileInView={{
+                        scaleX: Math.min(1, displayedCount / totalProductsCount),
+                      }}
+                      viewport={{ once: true, amount: 0.5 }}
+                      transition={{ duration: shouldReduceMotion ? 0.15 : 0.65, ease: EASE }}
+                      className="bg-brand-600 h-full w-full origin-right rounded-full"
                     />
                   </div>
                 </div>
@@ -1074,7 +1191,7 @@ export default function ProductList() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: shouldReduceMotion ? 0.12 : 0.2, ease: EASE }}
               onClick={() => setMobileFiltersOpen(false)}
               className="fixed inset-0 z-50 bg-espresso/50 backdrop-blur-sm lg:hidden"
               aria-hidden="true"
@@ -1084,10 +1201,10 @@ export default function ProductList() {
               role="dialog"
               aria-modal="true"
               aria-label="فیلترهای کاتالوگ"
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              exit={{ y: '100%' }}
-              transition={{ duration: 0.35, ease: EASE }}
+              initial={shouldReduceMotion ? { opacity: 0 } : { y: '100%' }}
+              animate={shouldReduceMotion ? { opacity: 1 } : { y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { y: '100%' }}
+              transition={{ duration: shouldReduceMotion ? 0.15 : 0.35, ease: EASE }}
               className="fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col rounded-t-3xl border-t border-line bg-card shadow-2xl overscroll-contain lg:hidden"
             >
               <div className="mx-auto mt-2.5 h-1.5 w-12 rounded-full bg-sand-deep select-none" aria-hidden="true" />
@@ -1165,7 +1282,7 @@ export default function ProductList() {
                       }`}
                     >
                       <span
-                        className={`pointer-events-none inline-block size-5 transform rounded-full bg-card shadow-sm transition-all duration-200 ${
+                        className={`pointer-events-none inline-block size-5 transform rounded-full bg-card shadow-sm transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           inStock ? '-translate-x-5' : 'translate-x-0'
                         }`}
                       />
@@ -1252,7 +1369,7 @@ export default function ProductList() {
                                 className="flex flex-col items-center gap-1.5"
                               >
                                 <span
-                                  className={`grid size-9 place-items-center rounded-full ring-1 ring-espresso/15 transition-all ${swatch.bg} ${
+                                  className={`grid size-9 place-items-center rounded-full ring-1 ring-espresso/15 transition-[transform,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${swatch.bg} ${
                                     active ? 'ring-2 ring-espresso ring-offset-2 ring-offset-sand scale-105 shadow-sm' : ''
                                   }`}
                                 >

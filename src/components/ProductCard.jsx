@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Plus, Loader2, Check, Star } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { useCartDrawer } from '@/components/cart-drawer-context';
@@ -57,6 +57,7 @@ const COLOR_MAP = {
  * - Zero wishlist button (per explicit user instruction)
  */
 export default function ProductCard({ product, index = 0, priority = false }) {
+  const shouldReduceMotion = useReducedMotion();
   const { add } = useCart();
   const { openDrawer } = useCartDrawer();
   const [adding, setAdding] = useState(false);
@@ -134,12 +135,27 @@ export default function ProductCard({ product, index = 0, priority = false }) {
     }
   }
 
+  const cardVariants = shouldReduceMotion
+    ? {
+        hidden: { opacity: 0 },
+        show: { opacity: 1, transition: { duration: 0.25, ease: EASE } },
+      }
+    : {
+        hidden: { opacity: 0, y: 16 },
+        show: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.4,
+            ease: EASE,
+            delay: Math.min(index, 6) * 0.04,
+          },
+        },
+      };
+
   return (
     <motion.article
-      variants={{
-        hidden: { opacity: 0, y: 20 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.26, ease: [0.2, 0, 0, 1], delay: index * 0.04 } },
-      }}
+      variants={cardVariants}
       className="group relative flex flex-col justify-between h-full rounded-2xl bg-card text-on-card p-3 border border-line hover:border-copper transition-[border-color,transform] duration-150 ease-out"
     >
       {/* Top click target: Image + Info */}
@@ -154,7 +170,7 @@ export default function ProductCard({ product, index = 0, priority = false }) {
               fetchPriority={priority ? 'high' : 'auto'}
               width={800}
               height={1000}
-              className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+              className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
             />
           ) : (
             <MediaFallback title={product.title} />
